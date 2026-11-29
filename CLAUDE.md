@@ -27,6 +27,10 @@ app is renamed to Out We Go. After pulling `main`:
      indentation, so that only the new `oauth_client` entries show in the diff.
    - Commit and push `google-services.json` on a branch and open a PR.
 4. Try "Continue with Apple / Google" on the login screen.
+5. Try a trip on your own (create one, invite nobody): it should speak to
+   "you", show no veto, no new poll and no shared packing tab, and the costs
+   should be a plain spending log. Then let someone join and check that the
+   group features come back. Also open "Set travel dates" in dark mode.
 
 What else changed:
 - The trip screen has an **Overview** tab (formerly "Plan") with step-by-step
@@ -34,6 +38,20 @@ What else changed:
 - A Google/Apple sign-in whose email already has a password account asks for
   the password once and links both (`link_account_dialog.dart`).
 - Open release items for sign-in are in `POSSIBLE_ERRORS.md` 9.6.
+- **Solo trips:** a trip with one member (`GroupModel.isSolo`) is a personal
+  planner; a friend joining turns the group features on. No separate mode,
+  no data change. Keep this in mind when you add a group feature: decide
+  what it shows alone.
+- After creating a trip, the celebration screen offers "Start swiping" first.
+- Fixed: the date range picker was unreadable in dark mode on the trips tab
+  (it took the dark tab page). Full-screen pickers opened from a
+  `DarkTabPage` need `builder: withAppTheme` (`app/theme.dart`).
+- **Invite links are moving to `join.outwego.de/<CODE>`** (Firebase custom
+  domain on Hosting site `travelapp-31255`, CNAME `join` at Hostinger,
+  added to Auth's authorized domains). The page already accepts both
+  `/<CODE>` and `/join/<CODE>`; old `travelapp-31255.web.app/join/…` links
+  keep working. Hamid switches `AppConfig.inviteBaseUrl` once the SSL
+  certificate is live. Nothing to do for you.
 
 ## Stack
 Flutter · Riverpod 3 · Firebase (Auth, Firestore, Storage, Hosting) · GoRouter 17 · Mapbox Maps · share_plus · audioplayers · flutter_local_notifications · firebase_messaging · flutter_dotenv

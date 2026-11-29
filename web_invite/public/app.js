@@ -153,7 +153,8 @@ function formatDay(ts) {
 
 // ---------------------------------------------------------------- firebase
 
-const code = (location.pathname.match(/\/join\/([A-Za-z0-9]{4,12})\/?$/) || [])[1]?.toUpperCase();
+// join.outwego.de/<CODE>, and older links as /join/<CODE>.
+const code = (location.pathname.match(/^\/(?:join\/)?(?!join\/?$)([A-Za-z0-9]{4,12})\/?$/) || [])[1]?.toUpperCase();
 
 let db;
 let auth;
