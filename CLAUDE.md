@@ -17,9 +17,15 @@ app is renamed to Out We Go. After pulling `main`:
    Apple**. This links `ios/Runner/Runner.entitlements`. Do not commit
    `project.pbxproj` (house rule).
 3. Google sign-in on Android debug builds only works with keystores registered
-   in Firebase. Send Hamid the SHA-1 and SHA-256 of your debug keystore:
-   `keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android`
-   (these fingerprints are not secret).
+   in Firebase. Ozan is a project member, so register yours yourself (these
+   fingerprints are not secret):
+   - Read them: `keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android`
+     (use `/opt/homebrew/opt/openjdk@21/bin/keytool` if `keytool` finds no Java).
+   - Add both, one call each: `firebase apps:android:sha:create 1:531891096536:android:e9afdd38e890557ad880ad <SHA> --project travelapp-31255`
+   - Refresh the config: `firebase apps:sdkconfig ANDROID 1:531891096536:android:e9afdd38e890557ad880ad --project travelapp-31255`,
+     save it as `android/app/google-services.json` with 2-space JSON
+     indentation, so that only the new `oauth_client` entries show in the diff.
+   - Commit and push `google-services.json` on a branch and open a PR.
 4. Try "Continue with Apple / Google" on the login screen.
 
 What else changed:
