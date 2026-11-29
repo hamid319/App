@@ -145,6 +145,17 @@ class DarkTabPage extends StatelessWidget {
   }
 }
 
+/// Full-screen pickers (date range) opened from a [DarkTabPage] would take
+/// its dark page as their background while their text stays dark for the
+/// cream cards, so nothing is readable. Pass this as their `builder` to give
+/// them the app's normal theme back.
+Widget withAppTheme(BuildContext context, Widget? child) => Theme(
+      data: Theme.of(context).brightness == Brightness.dark
+          ? AppTheme.dark
+          : AppTheme.light,
+      child: child!,
+    );
+
 class _DarkTabMarker extends InheritedWidget {
   const _DarkTabMarker({required super.child});
 

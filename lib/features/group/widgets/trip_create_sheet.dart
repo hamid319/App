@@ -88,6 +88,7 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
       firstDate: today,
       lastDate: today.add(const Duration(days: 730)),
       initialDateRange: _dates,
+      builder: withAppTheme,
     );
     if (picked != null && mounted) setState(() => _dates = picked);
   }

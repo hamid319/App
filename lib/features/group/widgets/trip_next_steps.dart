@@ -90,6 +90,7 @@ Future<void> pickTripDates(
     context: context,
     firstDate: today,
     lastDate: today.add(const Duration(days: 730)),
+    builder: withAppTheme,
   );
   if (picked == null || !context.mounted) return;
   try {
