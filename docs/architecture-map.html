@@ -138,7 +138,7 @@ const S = {
   repo:     { x: 418, y: 370, n: "Datenzugriff", t: "Repositories", what: "Der einzige Teil der App, der mit der Datenbank spricht. So bleibt klar, wo gelesen und geschrieben wird, und das hält die Kosten im Griff.", where: "Auf dem Handy.", cost: ["free", "gratis"], code: "lib/features/*/data" },
   local:    { x: 418, y: 500, n: "Auf dem Gerät", t: "Cache + Einstellungen", what: "Zwischenspeicher für den Offline-Modus, Sprache, Dark Mode, Heimatstadt und die Banner-Pause.", where: "Auf dem Handy, verlässt es nie.", cost: ["free", "gratis"], code: "lib/core/services" },
   sensors:  { x: 418, y: 620, n: "Kamera & GPS", t: "Handy-Hardware", what: "Standort für „in der Nähe“ und den Stempel-Check-in, Kamera für Kassenzettel und Tagebuch.", where: "Im Handy.", cost: ["free", "gratis"], code: "lib/core/services" },
-  auth:     { x: 680, y: 150, n: "Login", t: "Firebase Auth", what: "Prüft E-Mail und Passwort. Wir sehen Passwörter nie. Auch Gäste bekommen hier eine anonyme Kennung.", where: "Google Cloud.", cost: ["free", "gratis"], code: "lib/features/auth", note: "Gratis bis 50.000 aktive Nutzer im Monat." },
+  auth:     { x: 680, y: 150, n: "Login", t: "Firebase Auth", what: "Prüft E-Mail und Passwort oder die Bestätigung von Google bzw. Apple. Wir sehen Passwörter nie. Auch Gäste bekommen hier eine anonyme Kennung.", where: "Google Cloud.", cost: ["free", "gratis"], code: "lib/features/auth", note: "Gratis bis 50.000 aktive Nutzer im Monat." },
   appcheck: { x: 864, y: 150, n: "Türsteher", t: "App Check", what: "Lässt nur unsere echte App an die KI. Sonst könnte jemand unseren Zugang kopieren und auf unsere Kosten benutzen.", where: "Google Cloud.", cost: ["free", "gratis"], code: "lib/main.dart" },
   gemini:   { x: 864, y: 260, n: "Gemini KI", t: "Firebase AI Logic", what: "Liest Kassenzettel Zeile für Zeile aus und übersetzt Fotos im Sprachführer.", where: "Google Cloud.", cost: ["pay", "pro Nutzung"], code: "lib/features/group (Kosten)", note: "Kostet pro Scan einen kleinen Betrag, darum der Türsteher." },
   firestore:{ x: 700, y: 330, r: 20, n: "Datenbank", t: "Firestore", what: "Das Herz: Nutzer, Reisen, Stimmen, Ausgaben, Tagebuch, Orte und Kacheln. Jedes Lesen und Schreiben wird gezählt.", where: "Google Cloud.", cost: ["cheap", "pro Lesen/Schreiben"], code: "firestore.rules", note: "Größter Kostenhebel. Deshalb Kacheln statt tausender Einzel-Orte." },
@@ -253,6 +253,13 @@ const LINES = [
     ["firestore", "Dein Profil wird geladen: Name, Favoriten, Reisen."],
     ["local", "Einiges wird auf dem Handy gemerkt, damit es offline geht."],
     ["ui", "Du bist drin."] ] },
+  { id: "social", c: "--l-login", n: "Mit Google/Apple", steps: [
+    ["ui", "Du tippst „Weiter mit Apple“ (nur iPhone) oder „Weiter mit Google“."],
+    ["logic", "Das Handy zeigt das Apple- bzw. Google-Fenster; du bestätigst dort. Wir sehen kein Passwort."],
+    ["auth", "Firebase prüft die Bestätigung. Beim ersten Mal entsteht dein Konto; warst du Gast, wird der Gast zum Konto und behält alles."],
+    ["repo", "Der Datenzugriff legt beim ersten Mal dein Profil an (Apple schickt den Namen nur dieses eine Mal)."],
+    ["firestore", "Dein Profil wird geladen oder neu gespeichert."],
+    ["ui", "Du landest bei „Reisen“."] ] },
 ];
 
 const NS = "http://www.w3.org/2000/svg";

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:outwego/app/routes.dart';
 import 'package:outwego/core/services/auth_service.dart';
 import 'package:outwego/core/services/firestore_service.dart';
+import 'package:outwego/core/services/social_sign_in_service.dart';
 import 'package:outwego/features/auth/logic/auth_controller.dart';
 import 'package:outwego/features/profile/data/profile_repository.dart';
 import 'package:outwego/main_providers.dart';
@@ -29,7 +30,30 @@ class _FakeUser implements User {
   final String? displayName;
 
   @override
+  Future<void> reload() async {}
+
+  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeUserCredential implements UserCredential {
+  _FakeUserCredential(this.user);
+
+  @override
+  final User? user;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeSocialSignIn extends SocialSignInService {
+  SocialCredential? result;
+
+  @override
+  Future<SocialCredential?> signIn(SocialProvider provider) async => result;
+
+  @override
+  Future<void> signOut() async {}
 }
 
 class _FakeAuthService implements AuthService {
@@ -41,6 +65,35 @@ class _FakeAuthService implements AuthService {
   User? _user;
   int linkCalls = 0;
   int registerCalls = 0;
+  int credentialLinkCalls = 0;
+
+  /// Thrown by [linkGuestWithCredential], e.g. credential-already-in-use.
+  FirebaseAuthException? linkCredentialError;
+
+  /// The email of the Google/Apple account, and the UID Firebase gives it.
+  String socialEmail = 'social@b.com';
+  String socialUid = 'social-uid';
+
+  @override
+  Future<UserCredential> signInWithCredential(AuthCredential credential) async {
+    _user = _FakeUser(uid: socialUid, isAnonymous: false, email: socialEmail);
+    return _FakeUserCredential(_user);
+  }
+
+  @override
+  Future<UserCredential> linkGuestWithCredential(
+      AuthCredential credential) async {
+    credentialLinkCalls++;
+    if (linkCredentialError != null) throw linkCredentialError!;
+    _user = _FakeUser(uid: _user!.uid, isAnonymous: false, email: socialEmail);
+    return _FakeUserCredential(_user);
+  }
+
+  @override
+  Future<void> reauthenticateWithCredential(AuthCredential credential) async {}
+
+  @override
+  Future<void> revokeAppleToken(String authorizationCode) async {}
 
   @override
   User? get currentUser => _user;
@@ -79,10 +132,18 @@ class _FakeAuthService implements AuthService {
   }
 
   @override
-  Future<void> updateDisplayName(String displayName) async {}
+  Future<void> updateDisplayName(String displayName) async {
+    final u = _user!;
+    _user = _FakeUser(
+        uid: u.uid,
+        isAnonymous: u.isAnonymous,
+        email: u.email,
+        displayName: displayName);
+  }
 
   @override
-  Future<void> sendPasswordResetEmail(String email, {String? languageCode}) async {}
+  Future<void> sendPasswordResetEmail(String email,
+      {String? languageCode}) async {}
 
   @override
   Future<void> reauthenticateWithPassword(String password) async {}
@@ -171,10 +232,12 @@ void main() {
 
   group('AuthController guest mode', () {
     late FakeFirebaseFirestore db;
+    late _FakeSocialSignIn social;
 
     ProviderContainer makeContainer(_FakeAuthService auth) {
       final container = ProviderContainer(overrides: [
         authServiceProvider.overrideWithValue(auth),
+        socialSignInServiceProvider.overrideWithValue(social),
         profileRepositoryProvider.overrideWithValue(
           ProfileRepository(_FakeFirestoreService(db)),
         ),
@@ -183,7 +246,127 @@ void main() {
       return container;
     }
 
-    setUp(() => db = FakeFirebaseFirestore());
+    setUp(() {
+      db = FakeFirebaseFirestore();
+      social = _FakeSocialSignIn();
+    });
+
+    SocialCredential apple({String? name}) => SocialCredential(
+          provider: SocialProvider.apple,
+          credential: OAuthProvider('apple.com').credential(idToken: 't'),
+          displayName: name,
+          email: 'social@b.com',
+          appleAuthorizationCode: 'code',
+        );
+
+    test('Apple as guest links the account and keeps UID, favorites, name',
+        () async {
+      final auth = _FakeAuthService();
+      final container = makeContainer(auth);
+      await container.read(authControllerProvider.future);
+      await db.collection('users').doc('guest-uid').update({
+        'favorites': FieldValue.arrayUnion(['place-1']),
+      });
+      social.result = apple(name: 'Alex Kim');
+
+      await container
+          .read(authControllerProvider.notifier)
+          .signInWith(SocialProvider.apple);
+
+      final user = container.read(authControllerProvider).value!;
+      expect(auth.credentialLinkCalls, 1);
+      expect(user.uid, 'guest-uid');
+      expect(user.isAnonymous, isFalse);
+      expect(user.favorites, ['place-1']);
+      expect(user.displayName, 'Alex Kim');
+      final data = (await db.doc('users/guest-uid').get()).data()!;
+      expect(data['email'], 'social@b.com');
+      expect(data['displayName'], 'Alex Kim');
+      expect(
+          (await db.doc('publicProfiles/guest-uid').get()).get('displayName'),
+          'Alex Kim');
+    });
+
+    test('Google without a session creates the profile on first sign-in',
+        () async {
+      final auth = _FakeAuthService(
+          anonymousError: FirebaseAuthException(code: 'operation-not-allowed'));
+      final container = makeContainer(auth);
+      expect(await container.read(authControllerProvider.future), isNull);
+      social.result = SocialCredential(
+        provider: SocialProvider.google,
+        credential: GoogleAuthProvider.credential(idToken: 't'),
+        displayName: 'Gina',
+        email: 'social@b.com',
+      );
+
+      await container
+          .read(authControllerProvider.notifier)
+          .signInWith(SocialProvider.google);
+
+      final user = container.read(authControllerProvider).value!;
+      expect(user.uid, 'social-uid');
+      expect(user.displayName, 'Gina');
+      final data = (await db.doc('users/social-uid').get()).data()!;
+      expect(data['uid'], 'social-uid');
+      expect(data['email'], 'social@b.com');
+      expect(data['displayName'], 'Gina');
+    });
+
+    test('a returning account keeps its profile name and favorites', () async {
+      await db.collection('users').doc('social-uid').set({
+        'uid': 'social-uid',
+        'email': 'social@b.com',
+        'displayName': 'Renamed',
+        'favorites': ['p9'],
+      });
+      final auth = _FakeAuthService(
+          anonymousError: FirebaseAuthException(code: 'operation-not-allowed'));
+      final container = makeContainer(auth);
+      await container.read(authControllerProvider.future);
+      social.result = apple(name: 'Apple Name');
+
+      await container
+          .read(authControllerProvider.notifier)
+          .signInWith(SocialProvider.apple);
+
+      final user = container.read(authControllerProvider).value!;
+      expect(user.displayName, 'Renamed');
+      expect(user.favorites, ['p9']);
+    });
+
+    test('a guest whose Apple ID already has an account signs into it',
+        () async {
+      final auth = _FakeAuthService()
+        ..linkCredentialError =
+            FirebaseAuthException(code: 'credential-already-in-use');
+      final container = makeContainer(auth);
+      await container.read(authControllerProvider.future);
+      social.result = apple();
+
+      await container
+          .read(authControllerProvider.notifier)
+          .signInWith(SocialProvider.apple);
+
+      final user = container.read(authControllerProvider).value!;
+      expect(user.uid, 'social-uid');
+      expect(user.isAnonymous, isFalse);
+    });
+
+    test('closing the sign-in sheet keeps the guest session, no error',
+        () async {
+      final container = makeContainer(_FakeAuthService());
+      await container.read(authControllerProvider.future);
+
+      await container
+          .read(authControllerProvider.notifier)
+          .signInWith(SocialProvider.google);
+
+      final state = container.read(authControllerProvider);
+      expect(state.hasError, isFalse);
+      expect(state.value!.uid, 'guest-uid');
+      expect(state.value!.isAnonymous, isTrue);
+    });
 
     test('signs in anonymously and creates the guest profile', () async {
       final container = makeContainer(_FakeAuthService());
@@ -245,7 +428,8 @@ void main() {
       expect(user.uid, 'guest-uid');
       expect(user.isAnonymous, isFalse);
       expect(user.favorites, ['place-1']);
-      final data = (await db.collection('users').doc('guest-uid').get()).data()!;
+      final data =
+          (await db.collection('users').doc('guest-uid').get()).data()!;
       expect(data['email'], 'a@b.com');
       expect(data['displayName'], 'Alex');
       expect(data['favorites'], ['place-1']);
@@ -264,8 +448,7 @@ void main() {
       expect(user.isAnonymous, isFalse);
     });
 
-    test('merging profile fields never wipes favorites',
-        () async {
+    test('merging profile fields never wipes favorites', () async {
       final repo = ProfileRepository(_FakeFirestoreService(db));
       await db.collection('users').doc('guest-uid').set({
         'uid': 'guest-uid',
@@ -276,21 +459,28 @@ void main() {
 
       await repo.upsertUserProfile('guest-uid', {'email': ''});
 
-      final data = (await db.collection('users').doc('guest-uid').get()).data()!;
+      final data =
+          (await db.collection('users').doc('guest-uid').get()).data()!;
       expect(data['favorites'], ['place-1']);
     });
 
-    test('PayPal stays private and legacy public copies are removed',
-        () async {
+    test('PayPal stays private and legacy public copies are removed', () async {
       final repo = ProfileRepository(_FakeFirestoreService(db));
-      await db.collection('users').doc('u1').set({'uid': 'u1', 'email': 'a@b.c'});
-      await db.collection('publicProfiles').doc('u1').set({'paypalHandle': 'old'});
+      await db
+          .collection('users')
+          .doc('u1')
+          .set({'uid': 'u1', 'email': 'a@b.c'});
+      await db
+          .collection('publicProfiles')
+          .doc('u1')
+          .set({'paypalHandle': 'old'});
 
       await repo.updateUserProfile(
           'u1', {'displayName': 'Ana', 'favorites': <String>[]});
       await repo.upsertUserProfile('u1', {'paypalHandle': 'ana', 'email': 'x'});
 
-      final public = (await db.collection('publicProfiles').doc('u1').get()).data();
+      final public =
+          (await db.collection('publicProfiles').doc('u1').get()).data();
       expect(public, {'displayName': 'Ana'});
       expect((await db.doc('users/u1').get()).get('paypalHandle'), 'ana');
       final read = await repo.getPublicProfile('u1');

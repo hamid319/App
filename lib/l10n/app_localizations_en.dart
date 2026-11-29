@@ -268,6 +268,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginFailed => 'Login failed. Please try again.';
 
   @override
+  String continueWithProvider(String provider) {
+    return 'Continue with $provider';
+  }
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get authAccountExistsOtherMethod =>
+      'This email already has an Out We Go account. Log in with your email and password.';
+
+  @override
   String get signupFailed => 'Sign-up failed. Please try again.';
 
   @override
@@ -2045,6 +2057,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteAccountPasswordBody =>
       'For your security, please enter your password again to delete your account.';
+
+  @override
+  String get deleteAccountReauthTitle => 'Confirm it\'s you';
+
+  @override
+  String deleteAccountReauthBody(String provider) {
+    return 'For your security, confirm with $provider once more. Your account is deleted right after.';
+  }
+
+  @override
+  String deleteAccountReauthButton(String provider) {
+    return 'Confirm with $provider';
+  }
 
   @override
   String get deleteAccountInProgress => 'Deleting your account…';

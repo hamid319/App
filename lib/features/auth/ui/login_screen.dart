@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../logic/auth_controller.dart';
+import '../widgets/social_sign_in_buttons.dart';
 import '../../../common/widgets/ticket.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../l10n/l10n.dart';
@@ -78,6 +79,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                 ),
                 const SizedBox(height: 28),
+                const SocialSignInButtons(),
+                const SizedBox(height: AppSizes.space24),
                 Ticket(
                   raised: true,
                   padding: const EdgeInsets.all(AppSizes.space16 + 4),
@@ -212,6 +215,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           return context.l10n.authNetwork;
         case 'invalid-credential':
           return context.l10n.authInvalidCredential;
+        case 'account-exists-with-different-credential':
+        case 'email-already-in-use':
+          return context.l10n.authAccountExistsOtherMethod;
         default:
           return context.l10n.loginFailed;
       }

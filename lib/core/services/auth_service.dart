@@ -47,6 +47,36 @@ class AuthService {
     return cred.user;
   }
 
+  /// Signs in with a Google or Apple credential; creates the Firebase user
+  /// on the first sign-in.
+  Future<UserCredential> signInWithCredential(AuthCredential credential) =>
+      _auth.signInWithCredential(credential);
+
+  /// Turns the signed-in guest into a Google or Apple account, keeping the
+  /// UID. Throws `credential-already-in-use` when that Google or Apple
+  /// account already has its own Firebase user.
+  Future<UserCredential> linkGuestWithCredential(
+      AuthCredential credential) async {
+    final user = _auth.currentUser;
+    if (user == null) {
+      throw StateError('No guest session to upgrade.');
+    }
+    return user.linkWithCredential(credential);
+  }
+
+  /// Confirms the signed-in Google or Apple account again (before deletion).
+  Future<void> reauthenticateWithCredential(AuthCredential credential) async {
+    final user = _auth.currentUser;
+    if (user == null) throw StateError('Not authenticated');
+    await user.reauthenticateWithCredential(credential);
+  }
+
+  /// Revokes the user's Apple tokens, so the app disappears from "Apps using
+  /// Apple ID". Needs the Apple provider's code flow (Services ID, key) set
+  /// up in the Firebase console.
+  Future<void> revokeAppleToken(String authorizationCode) =>
+      _auth.revokeTokenWithAuthorizationCode(authorizationCode);
+
   /// Sends Firebase's password reset email. [languageCode] sets the language
   /// of the email (e.g. "de"); the link opens Firebase's reset page.
   Future<void> sendPasswordResetEmail(

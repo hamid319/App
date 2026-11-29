@@ -4,6 +4,7 @@ import 'core/services/calendar_service.dart';
 import 'core/services/firestore_service.dart';
 import 'core/services/location_service.dart';
 import 'core/services/push_service.dart';
+import 'core/services/social_sign_in_service.dart';
 import 'core/services/trip_reminder_service.dart';
 import 'common/models/group_model.dart';
 import 'features/group/data/packing_repository.dart';
@@ -12,6 +13,10 @@ import 'features/profile/data/profile_repository.dart';
 import 'features/swipe/data/places_repository.dart';
 
 final authServiceProvider = Provider<AuthService>((ref) => AuthService());
+
+/// Native Google and Apple sign-in sheets (see [SocialSignInService]).
+final socialSignInServiceProvider =
+    Provider<SocialSignInService>((ref) => SocialSignInService());
 final firestoreServiceProvider =
     Provider<FirestoreService>((ref) => FirestoreService());
 final locationServiceProvider =

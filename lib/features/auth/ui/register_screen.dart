@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/errors/user_message.dart';
 import '../logic/auth_controller.dart';
+import '../widgets/social_sign_in_buttons.dart';
 import '../../../common/widgets/ticket.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../l10n/l10n.dart';
@@ -64,6 +65,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       ),
                 ),
                 const SizedBox(height: 28),
+                const SocialSignInButtons(),
+                const SizedBox(height: AppSizes.space24),
                 Ticket(
                   raised: true,
                   padding: const EdgeInsets.all(AppSizes.space16 + 4),

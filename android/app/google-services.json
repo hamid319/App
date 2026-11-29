@@ -12,7 +12,20 @@
           "package_name": "com.hozanstudio.outwego"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "531891096536-l8j7kd8rae5igq0kgpjr8q9mecniicgh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hozanstudio.outwego",
+            "certificate_hash": "aa137ca20079ec285d6fd42b277b5b1021c75fbe"
+          }
+        },
+        {
+          "client_id": "531891096536-imo19ut9a777oesjn4t0qlk37jelmja2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCeiu539Qs6-V2Hsc4h-Zby5ARu3OkBX6w"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "531891096536-imo19ut9a777oesjn4t0qlk37jelmja2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "531891096536-u0efoccsrk04dso8k3hdauhkdl4bi463.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.hozanstudio.outwego"
+              }
+            }
+          ]
         }
       }
     }

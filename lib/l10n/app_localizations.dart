@@ -578,6 +578,24 @@ abstract class AppLocalizations {
   /// **'Login failed. Please try again.'**
   String get loginFailed;
 
+  /// No description provided for @continueWithProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with {provider}'**
+  String continueWithProvider(String provider);
+
+  /// No description provided for @orDivider.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get orDivider;
+
+  /// No description provided for @authAccountExistsOtherMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an Out We Go account. Log in with your email and password.'**
+  String get authAccountExistsOtherMethod;
+
   /// No description provided for @signupFailed.
   ///
   /// In en, this message translates to:
@@ -3631,6 +3649,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For your security, please enter your password again to delete your account.'**
   String get deleteAccountPasswordBody;
+
+  /// No description provided for @deleteAccountReauthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you'**
+  String get deleteAccountReauthTitle;
+
+  /// No description provided for @deleteAccountReauthBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For your security, confirm with {provider} once more. Your account is deleted right after.'**
+  String deleteAccountReauthBody(String provider);
+
+  /// No description provided for @deleteAccountReauthButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm with {provider}'**
+  String deleteAccountReauthButton(String provider);
 
   /// No description provided for @deleteAccountInProgress.
   ///
