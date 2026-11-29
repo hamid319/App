@@ -13,6 +13,7 @@ import '../../../l10n/l10n.dart';
 import '../../auth/logic/auth_controller.dart';
 import '../logic/swipe_hint_controller.dart';
 import '../logic/trip_controller.dart';
+import '../widgets/trip_members_sheet.dart';
 import '../widgets/trip_ui.dart';
 
 /// The trip's swipe deck. Always open: every member swipes through the
@@ -36,6 +37,9 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
   String? _last;
 
   String get _groupId => widget.groupId;
+
+  void _toWishlist() =>
+      context.canPop() ? context.pop() : context.go('/trip/$_groupId');
 
   void _vote(PlaceModel place, SwipeVote vote, String uid) {
     final l10n = context.l10n;
@@ -209,14 +213,33 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
         title: l10n.tripSwipeNoPlaces,
       );
     } else if (deck.isEmpty) {
+      // Alone, every like is already a match; inviting is what comes next.
+      final alone = trip != null && trip.members.length < 2;
       body = _DeckMessage(
         icon: Icons.check_circle_outline,
         title: l10n.tripSwipeDone,
-        body: l10n.tripSwipeDoneBody,
-        action: FilledButton(
-          onPressed: () =>
-              context.canPop() ? context.pop() : context.go('/trip/$_groupId'),
-          child: Text(l10n.tripSwipeToWishlist),
+        body: alone ? l10n.tripSwipeDoneAloneBody : l10n.tripSwipeDoneBody,
+        action: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (alone) ...[
+              FilledButton.icon(
+                onPressed: () => copyTripInvite(context, trip),
+                icon: const Icon(Icons.person_add_alt_1_rounded, size: 20),
+                label: Text(l10n.tripInviteFriends),
+              ),
+              const SizedBox(height: 8),
+            ],
+            alone
+                ? OutlinedButton(
+                    onPressed: _toWishlist,
+                    child: Text(l10n.tripSwipeToWishlist),
+                  )
+                : FilledButton(
+                    onPressed: _toWishlist,
+                    child: Text(l10n.tripSwipeToWishlist),
+                  ),
+          ],
         ),
       );
     } else {

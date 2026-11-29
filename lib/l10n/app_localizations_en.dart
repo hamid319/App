@@ -2410,6 +2410,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Matches land on the trip\'s wishlist as the others swipe.';
 
   @override
+  String get tripSwipeDoneAloneBody =>
+      'Your likes are already on the wishlist. Invite friends to decide together.';
+
+  @override
   String get tripSwipeToWishlist => 'To the wishlist';
 
   @override

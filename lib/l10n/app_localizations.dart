@@ -4220,6 +4220,12 @@ abstract class AppLocalizations {
   /// **'Matches land on the trip\'s wishlist as the others swipe.'**
   String get tripSwipeDoneBody;
 
+  /// No description provided for @tripSwipeDoneAloneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your likes are already on the wishlist. Invite friends to decide together.'**
+  String get tripSwipeDoneAloneBody;
+
   /// No description provided for @tripSwipeToWishlist.
   ///
   /// In en, this message translates to:

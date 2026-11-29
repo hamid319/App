@@ -1185,6 +1185,7 @@
   "tripSwipeMatchContinue": "Keep swiping",
   "tripSwipeDone": "You've seen every place",
   "tripSwipeDoneBody": "Matches land on the trip's wishlist as the others swipe.",
+  "tripSwipeDoneAloneBody": "Your likes are already on the wishlist. Invite friends to decide together.",
   "tripSwipeToWishlist": "To the wishlist",
   "tripSwipeNoPlaces": "No places for this city yet.",
   "passportTapToOpen": "Tap to open",

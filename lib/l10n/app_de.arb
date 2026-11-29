@@ -687,6 +687,7 @@
   "tripSwipeMatchContinue": "Weiter swipen",
   "tripSwipeDone": "Du hast alle Orte gesehen",
   "tripSwipeDoneBody": "Matches landen auf der Wunschliste, sobald die anderen swipen.",
+  "tripSwipeDoneAloneBody": "Deine Likes stehen schon auf der Wunschliste. Lade Freunde ein, dann entscheidet ihr gemeinsam.",
   "tripSwipeToWishlist": "Zur Wunschliste",
   "tripSwipeNoPlaces": "Für diese Stadt gibt es noch keine Orte.",
   "passportTapToOpen": "Zum Öffnen tippen",

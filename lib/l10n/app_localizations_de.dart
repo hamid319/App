@@ -2443,6 +2443,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Matches landen auf der Wunschliste, sobald die anderen swipen.';
 
   @override
+  String get tripSwipeDoneAloneBody =>
+      'Deine Likes stehen schon auf der Wunschliste. Lade Freunde ein, dann entscheidet ihr gemeinsam.';
+
+  @override
   String get tripSwipeToWishlist => 'Zur Wunschliste';
 
   @override
