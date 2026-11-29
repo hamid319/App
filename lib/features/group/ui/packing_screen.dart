@@ -126,16 +126,23 @@ class _PackingBodyState extends ConsumerState<_PackingBody> {
           progress: progressMap,
         ),
         const SizedBox(height: AppSizes.space16),
-        TripSegmentedControl(
-          segments: [
-            TripSegment(l10n.packingMine),
-            TripSegment(l10n.packingShared),
-          ],
-          selected: _tab,
-          onSelected: (i) => setState(() => _tab = i),
-        ),
-        const SizedBox(height: AppSizes.space16),
-        if (_tab == 0) ..._mineSection(mine) else ..._sharedSection(shared),
+        // "Things one brings for all" needs others; alone it only shows
+        // when items are left from when the trip had more members.
+        if (!_trip.isSolo || shared.isNotEmpty) ...[
+          TripSegmentedControl(
+            segments: [
+              TripSegment(l10n.packingMine),
+              TripSegment(l10n.packingShared),
+            ],
+            selected: _tab,
+            onSelected: (i) => setState(() => _tab = i),
+          ),
+          const SizedBox(height: AppSizes.space16),
+        ],
+        if (_tab == 0 || (_trip.isSolo && shared.isEmpty))
+          ..._mineSection(mine)
+        else
+          ..._sharedSection(shared),
       ],
     );
   }

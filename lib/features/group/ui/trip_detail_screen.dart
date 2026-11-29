@@ -310,14 +310,16 @@ class _PlanBody extends ConsumerWidget {
                   _PollCard(group: group, poll: poll, uid: uid),
                   const SizedBox(height: 12),
                 ],
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    onPressed: () => showPollSheet(context, group.groupId),
-                    icon: const Icon(Icons.how_to_vote_outlined, size: 20),
-                    label: Text(l10n.tripNewPoll),
+                // Polls need others to vote; alone only older ones show.
+                if (!group.isSolo)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: () => showPollSheet(context, group.groupId),
+                      icon: const Icon(Icons.how_to_vote_outlined, size: 20),
+                      label: Text(l10n.tripNewPoll),
+                    ),
                   ),
-                ),
                 const SizedBox(height: 16),
                 TripSectionHeader(l10n.tripSectionOnTheWay),
                 const SizedBox(height: 8),
@@ -547,7 +549,10 @@ class _WishlistState extends ConsumerState<_Wishlist> {
             Icon(Icons.lightbulb_outline_rounded, color: scheme.primary),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(l10n.tripWishlistEmpty,
+              child: Text(
+                  (widget.group.isSolo
+                      ? l10n.tripWishlistEmptySolo
+                      : l10n.tripWishlistEmpty),
                   style: text.bodyMedium
                       ?.copyWith(color: scheme.onSurfaceVariant)),
             ),
@@ -832,8 +837,10 @@ class _PackingRow extends ConsumerWidget {
     return _ActionRow(
       icon: Icons.luggage_rounded,
       title: l10n.packingTitle,
-      subtitle: l10n.packingRowSubtitle(
-          progress[uid]?.percent ?? 0, ready, group.members.length),
+      subtitle: group.isSolo
+          ? l10n.packingYouProgress(progress[uid]?.percent ?? 0)
+          : l10n.packingRowSubtitle(
+              progress[uid]?.percent ?? 0, ready, group.members.length),
       onTap: () => context.push('/trip/${group.groupId}/packing'),
     );
   }

@@ -231,42 +231,46 @@ class _ExpenseSheetState extends ConsumerState<_ExpenseSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
-            _Label(l10n.tripExpensePaidBy),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final (i, m) in members.indexed)
-                  ChoiceChip(
-                    label: Text(name(i)),
-                    selected: _paidBy == m,
-                    onSelected: (_) => setState(() => _paidBy = m),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            _Label(l10n.tripExpenseSplitWith),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final (i, m) in members.indexed)
-                  FilterChip(
-                    label: Text(name(i)),
-                    selected: _participants.contains(m),
-                    onSelected: (on) => setState(() =>
-                        on ? _participants.add(m) : _participants.remove(m)),
-                  ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(
-              perPerson == null
-                  ? l10n.tripExpenseSplitEqually
-                  : l10n.tripExpensePerPerson(formatCents(perPerson, locale)),
-              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-            ),
+            // Alone you paid it and it is yours: nothing to choose.
+            if (!widget.group.isSolo) ...[
+              const SizedBox(height: 16),
+              _Label(l10n.tripExpensePaidBy),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (i, m) in members.indexed)
+                    ChoiceChip(
+                      label: Text(name(i)),
+                      selected: _paidBy == m,
+                      onSelected: (_) => setState(() => _paidBy = m),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              _Label(l10n.tripExpenseSplitWith),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (i, m) in members.indexed)
+                    FilterChip(
+                      label: Text(name(i)),
+                      selected: _participants.contains(m),
+                      onSelected: (on) => setState(() =>
+                          on ? _participants.add(m) : _participants.remove(m)),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                perPerson == null
+                    ? l10n.tripExpenseSplitEqually
+                    : l10n.tripExpensePerPerson(formatCents(perPerson, locale)),
+                style:
+                    text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+              ),
+            ],
             if (_error != null) ...[
               const SizedBox(height: 8),
               Text(_error!,

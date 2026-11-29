@@ -175,7 +175,9 @@ class _JournalBody extends ConsumerWidget {
                     textAlign: TextAlign.center, style: text.titleLarge),
                 const SizedBox(height: 6),
                 Text(
-                  l10n.journalEmptyBody,
+                  group.isSolo
+                      ? l10n.journalEmptyBodySolo
+                      : l10n.journalEmptyBody,
                   textAlign: TextAlign.center,
                   style:
                       text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),

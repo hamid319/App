@@ -175,9 +175,12 @@ class TripsScreen extends ConsumerWidget {
   }
 
   Future<void> _create(BuildContext context, {PopularCity? city}) async {
-    final id = await showCreateTripSheet(context, city: city);
-    // The sheet already celebrated the new trip.
-    if (id != null && context.mounted) unawaited(context.push('/trip/$id'));
+    final created = await showCreateTripSheet(context, city: city);
+    // The sheet already celebrated the new trip. "Start swiping" opens the
+    // deck on top of the trip, so back leads to its overview.
+    if (created == null || !context.mounted) return;
+    unawaited(context.push('/trip/${created.id}'));
+    if (created.swipe) unawaited(context.push('/trip/${created.id}/swipe'));
   }
 
   Future<void> _join(BuildContext context, WidgetRef ref) async {

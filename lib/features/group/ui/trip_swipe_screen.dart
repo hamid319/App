@@ -274,7 +274,11 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
       appBar: AppBar(
         title: Text(trip?.location?.cityName ?? l10n.tripSwipeTitle),
         actions: [
-          if (current != null && places.hasValue && swipes.hasValue)
+          // A veto only means something against the others' likes.
+          if (current != null &&
+              places.hasValue &&
+              swipes.hasValue &&
+              !(trip?.isSolo ?? false))
             TextButton.icon(
               onPressed: () => _veto(current, mine?.veto, places.value!),
               style: TextButton.styleFrom(

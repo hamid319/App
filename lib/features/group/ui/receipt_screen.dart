@@ -107,6 +107,8 @@ class _ReceiptBody extends ConsumerWidget {
     final toClaim = expense.items.where((i) => !i.forAll).toList();
     final forAll = expense.items.where((i) => i.forAll).toList();
     final open = openItems(expense, claims).length;
+    // Alone there is nothing to take or share: just the receipt's lines.
+    final solo = group.isSolo && canClaim;
     final muted = text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant);
 
     return ListView(
@@ -119,11 +121,13 @@ class _ReceiptBody extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(canClaim ? l10n.receiptYourShare : l10n.receiptTotal,
+              Text(
+                  canClaim && !solo ? l10n.receiptYourShare : l10n.receiptTotal,
                   style: muted),
               const SizedBox(height: 2),
               Text(
-                money(canClaim ? shares[uid] ?? 0 : expense.amountCents),
+                money(
+                    canClaim && !solo ? shares[uid] ?? 0 : expense.amountCents),
                 style: text.displaySmall?.copyWith(fontSize: 40),
               ),
               const SizedBox(height: 6),
@@ -141,7 +145,24 @@ class _ReceiptBody extends ConsumerWidget {
             ],
           ),
         ),
-        if (toClaim.isNotEmpty) ...[
+        if (solo) ...[
+          const SizedBox(height: 20),
+          Text(l10n.receiptItemsSolo, style: text.titleLarge),
+          const SizedBox(height: 8),
+          InsetGroup(
+            children: [
+              for (final item in expense.items)
+                _PlainRow(
+                    title: item.name,
+                    subtitle: item.original,
+                    amount: money(item.amountCents)),
+              if (expense.tipCents > 0)
+                _PlainRow(
+                    title: l10n.receiptTip, amount: money(expense.tipCents)),
+            ],
+          ),
+        ],
+        if (!solo && toClaim.isNotEmpty) ...[
           const SizedBox(height: 20),
           Row(
             children: [
@@ -177,7 +198,7 @@ class _ReceiptBody extends ConsumerWidget {
             ],
           ),
         ],
-        if (forAll.isNotEmpty || expense.tipCents > 0) ...[
+        if (!solo && (forAll.isNotEmpty || expense.tipCents > 0)) ...[
           const SizedBox(height: 20),
           Text(l10n.receiptSharedByAll, style: text.titleLarge),
           const SizedBox(height: 8),
@@ -194,16 +215,18 @@ class _ReceiptBody extends ConsumerWidget {
             ],
           ),
         ],
-        const SizedBox(height: 16),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.info_outline_rounded,
-                size: 18, color: scheme.onSurfaceVariant),
-            const SizedBox(width: 8),
-            Expanded(child: Text(l10n.receiptUnclaimedNote, style: muted)),
-          ],
-        ),
+        if (!solo) ...[
+          const SizedBox(height: 16),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.info_outline_rounded,
+                  size: 18, color: scheme.onSurfaceVariant),
+              const SizedBox(width: 8),
+              Expanded(child: Text(l10n.receiptUnclaimedNote, style: muted)),
+            ],
+          ),
+        ],
       ],
     );
   }

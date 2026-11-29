@@ -1735,6 +1735,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripStepsOptional => 'Optional';
 
   @override
+  String get tripStepsTitleSolo => 'How this trip works';
+
+  @override
+  String get tripGuideSwipeBodySolo =>
+      'Swipe through places at your destination: right if you like one, left if not. What you like lands on the wishlist.';
+
+  @override
+  String get tripStepWishlistBodySolo =>
+      'Collect at least 3 places: by swiping, with search or with \"+ Idea\".';
+
+  @override
+  String get tripStepPlanBodySolo =>
+      'The app spreads your wishlist over the trip days, with a route on the map. You can change everything afterwards.';
+
+  @override
+  String get tripStepsDoneBodySolo =>
+      'Your day plan is ready. The map shows each day with its route.';
+
+  @override
+  String get tripStepPlanNeedsDatesSolo =>
+      'Set your travel dates first, otherwise everything lands on one day.';
+
+  @override
+  String get tripMapNoPlanBodySolo =>
+      'Your day plan appears here with its route once you have created it. This is how you get there:';
+
+  @override
+  String get tripWishlistEmptySolo =>
+      'Collect what you want to see and do. Ideas with a place go into the day plan.';
+
+  @override
+  String get tripExpensesEmptySolo =>
+      'No expenses yet. Add what you spend on the trip to keep track of your budget.';
+
+  @override
+  String get journalEmptyBodySolo =>
+      'Add the first photo or note of your trip.';
+
+  @override
+  String get recapPlacesSolo => 'Your places';
+
+  @override
+  String get tripSpentSolo => 'You spent';
+
+  @override
+  String get receiptItemsSolo => 'Items';
+
+  @override
+  String get tripCreatedSwipe => 'Start swiping';
+
+  @override
   String get tripStepPlanNeedsDates =>
       'Set your travel dates first, otherwise everything lands on one day.';
 

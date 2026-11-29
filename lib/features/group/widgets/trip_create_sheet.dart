@@ -17,9 +17,10 @@ import 'trip_ui.dart';
 
 /// Sheet to plan a new trip: name, city and optional dates (also from a
 /// calendar event), optionally with [city] already picked. Returns the new
-/// trip's group id, or null.
-Future<String?> showCreateTripSheet(BuildContext context, {PopularCity? city}) {
-  return showModalBottomSheet<String>(
+/// trip's group id and whether to start swiping, or null.
+Future<({String id, bool swipe})?> showCreateTripSheet(BuildContext context,
+    {PopularCity? city}) {
+  return showModalBottomSheet<({String id, bool swipe})>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
@@ -129,13 +130,13 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
       return;
     }
     final id = ref.read(selectedGroupIdProvider);
-    await showTripCreatedCelebration(
+    final swipe = await showTripCreatedCelebration(
       context,
       cityName: city.nameFor(Localizations.localeOf(context).languageCode),
       stickerSeed: stampSeed(location.cityId),
     );
     if (!mounted) return;
-    Navigator.of(context).pop(id);
+    Navigator.of(context).pop(id == null ? null : (id: id, swipe: swipe));
   }
 
   @override

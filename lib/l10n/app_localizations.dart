@@ -3152,6 +3152,90 @@ abstract class AppLocalizations {
   /// **'Optional'**
   String get tripStepsOptional;
 
+  /// No description provided for @tripStepsTitleSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'How this trip works'**
+  String get tripStepsTitleSolo;
+
+  /// No description provided for @tripGuideSwipeBodySolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe through places at your destination: right if you like one, left if not. What you like lands on the wishlist.'**
+  String get tripGuideSwipeBodySolo;
+
+  /// No description provided for @tripStepWishlistBodySolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect at least 3 places: by swiping, with search or with \"+ Idea\".'**
+  String get tripStepWishlistBodySolo;
+
+  /// No description provided for @tripStepPlanBodySolo.
+  ///
+  /// In en, this message translates to:
+  /// **'The app spreads your wishlist over the trip days, with a route on the map. You can change everything afterwards.'**
+  String get tripStepPlanBodySolo;
+
+  /// No description provided for @tripStepsDoneBodySolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day plan is ready. The map shows each day with its route.'**
+  String get tripStepsDoneBodySolo;
+
+  /// No description provided for @tripStepPlanNeedsDatesSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your travel dates first, otherwise everything lands on one day.'**
+  String get tripStepPlanNeedsDatesSolo;
+
+  /// No description provided for @tripMapNoPlanBodySolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day plan appears here with its route once you have created it. This is how you get there:'**
+  String get tripMapNoPlanBodySolo;
+
+  /// No description provided for @tripWishlistEmptySolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect what you want to see and do. Ideas with a place go into the day plan.'**
+  String get tripWishlistEmptySolo;
+
+  /// No description provided for @tripExpensesEmptySolo.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses yet. Add what you spend on the trip to keep track of your budget.'**
+  String get tripExpensesEmptySolo;
+
+  /// No description provided for @journalEmptyBodySolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first photo or note of your trip.'**
+  String get journalEmptyBodySolo;
+
+  /// No description provided for @recapPlacesSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your places'**
+  String get recapPlacesSolo;
+
+  /// No description provided for @tripSpentSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'You spent'**
+  String get tripSpentSolo;
+
+  /// No description provided for @receiptItemsSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get receiptItemsSolo;
+
+  /// No description provided for @tripCreatedSwipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Start swiping'**
+  String get tripCreatedSwipe;
+
   /// No description provided for @tripStepPlanNeedsDates.
   ///
   /// In en, this message translates to:

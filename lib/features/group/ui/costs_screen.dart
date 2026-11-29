@@ -149,6 +149,8 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
         transfers.where((t) => t.from == uid || t.to == uid).toList();
     final otherTransfers =
         transfers.where((t) => t.from != uid && t.to != uid).toList();
+    // Alone the screen is a spending log: what you spent, no balances.
+    final solo = group.isSolo;
 
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -189,23 +191,27 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                mine > 0
-                    ? l10n.tripYouGet
-                    : mine < 0
-                        ? l10n.tripYouOwe
-                        : l10n.tripAllSettled,
+                solo
+                    ? l10n.tripSpentSolo
+                    : mine > 0
+                        ? l10n.tripYouGet
+                        : mine < 0
+                            ? l10n.tripYouOwe
+                            : l10n.tripAllSettled,
                 style:
                     text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: 2),
               Text(
-                money(mine.abs()),
+                money(solo ? total : mine.abs()),
                 style: text.displaySmall?.copyWith(
                   fontSize: 40,
-                  color: mine > 0 ? context.swipeColors.like : scheme.onSurface,
+                  color: !solo && mine > 0
+                      ? context.swipeColors.like
+                      : scheme.onSurface,
                 ),
               ),
-              if (transfers.isNotEmpty) ...[
+              if (!solo && transfers.isNotEmpty) ...[
                 const SizedBox(height: 14),
                 for (final t in [...myTransfers, ...otherTransfers])
                   Padding(
@@ -229,7 +235,7 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
                     ),
                   ),
               ],
-              if (myTransfers.isNotEmpty) ...[
+              if (!solo && myTransfers.isNotEmpty) ...[
                 const SizedBox(height: 6),
                 _PaypalButton(
                   group: group,
@@ -275,7 +281,7 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
         if (expenses.isEmpty)
           TripCard(
             child: Text(
-              l10n.tripExpensesEmpty,
+              solo ? l10n.tripExpensesEmptySolo : l10n.tripExpensesEmpty,
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
           )
@@ -325,8 +331,10 @@ class _PaypalButton extends ConsumerWidget {
     if (owing.isNotEmpty) {
       // Pay the biggest creditor first.
       final t = owing.first;
-      final handle = ref.watch(tripPaymentHandleProvider(
-          (groupId: group.groupId, uid: t.to))).asData?.value;
+      final handle = ref
+          .watch(tripPaymentHandleProvider((groupId: group.groupId, uid: t.to)))
+          .asData
+          ?.value;
       final uri = paypalMeUri(handle, t.amountCents);
       if (uri == null) return const SizedBox.shrink();
       return OutlinedButton(
@@ -398,18 +406,22 @@ class _ExpenseRow extends ConsumerWidget {
     final payer =
         expense.paidBy == uid ? l10n.tripYouPaid : name(expense.paidBy);
     final everyone = group.members.every(expense.participants.contains);
-    final split = expense.isReceipt
-        ? l10n.receiptOpenLines(openLines)
-        : everyone
-            ? l10n.tripSplitEqually
-            : expense.participants.length == 1
-                ? l10n.tripSplitOnlyFor(expense.participants.first == uid
-                    ? l10n.tripYou
-                    : name(expense.participants.first))
-                : l10n.tripSplitPeople(expense.participants.length);
+    final split = group.isSolo
+        ? null
+        : expense.isReceipt
+            ? l10n.receiptOpenLines(openLines)
+            : everyone
+                ? l10n.tripSplitEqually
+                : expense.participants.length == 1
+                    ? l10n.tripSplitOnlyFor(expense.participants.first == uid
+                        ? l10n.tripYou
+                        : name(expense.participants.first))
+                    : l10n.tripSplitPeople(expense.participants.length);
     final fill = [colors.sky, colors.peach, colors.mint][tone];
 
     final mine = expense.isEditableBy(uid);
+    final ownSolo =
+        group.isSolo && expense.paidBy == uid && expense.createdBy == uid;
     final addedBy = mine
         ? l10n.tripExpenseAddedByYou
         : l10n.tripExpenseAddedBy(name(expense.createdBy));
@@ -450,21 +462,25 @@ class _ExpenseRow extends ConsumerWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: text.titleMedium?.copyWith(fontSize: 16)),
-                  const SizedBox(height: 2),
-                  Text(
-                    [payer, split].join(' · '),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.labelSmall
-                        ?.copyWith(color: scheme.onSurfaceVariant),
-                  ),
-                  Text(
-                    addedBy,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.labelSmall
-                        ?.copyWith(color: scheme.onSurfaceVariant),
-                  ),
+                  // Alone, "you paid, added by you" says nothing; older
+                  // expenses from a former member still name them.
+                  if (!ownSolo) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      [payer, if (split != null) split].join(' · '),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.labelSmall
+                          ?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
+                    Text(
+                      addedBy,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.labelSmall
+                          ?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
+                  ],
                 ],
               ),
             ),

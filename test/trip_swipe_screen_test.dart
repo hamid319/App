@@ -24,8 +24,8 @@ class _NoHint extends SwipeHintController {
   Future<bool> build() async => false;
 }
 
-Future<void> _pumpFinishedDeck(
-    WidgetTester tester, List<String> members) async {
+Future<void> _pumpDeck(WidgetTester tester, List<String> members,
+    {bool finished = true}) async {
   final group = GroupModel(
     groupId: 'g1',
     groupName: 'Trip',
@@ -41,9 +41,10 @@ Future<void> _pumpFinishedDeck(
       tripSwipePlacesProvider.overrideWith((ref, id) async => const [
             PlaceModel(id: 'p1', name: 'Oceanarium', lat: 38.76, lng: -9.09),
           ]),
-      // Every place answered: the deck is finished.
-      tripSwipesProvider.overrideWith((ref, id) => Stream.value(const [
-            MemberSwipes(uid: 'me', votes: {'p1': SwipeVote.like}),
+      // With a vote for every place the deck is finished.
+      tripSwipesProvider.overrideWith((ref, id) => Stream.value([
+            if (finished)
+              const MemberSwipes(uid: 'me', votes: {'p1': SwipeVote.like}),
           ])),
     ],
     child: MaterialApp(
@@ -60,7 +61,7 @@ Future<void> _pumpFinishedDeck(
 void main() {
   testWidgets('alone, the finished deck offers to invite friends',
       (tester) async {
-    await _pumpFinishedDeck(tester, const ['me']);
+    await _pumpDeck(tester, const ['me']);
 
     expect(find.textContaining('already on the wishlist'), findsOneWidget);
     expect(find.text('Invite friends'), findsOneWidget);
@@ -69,9 +70,19 @@ void main() {
 
   testWidgets('in a group, the finished deck waits for the others',
       (tester) async {
-    await _pumpFinishedDeck(tester, const ['me', 'lea']);
+    await _pumpDeck(tester, const ['me', 'lea']);
 
     expect(find.text('Invite friends'), findsNothing);
     expect(find.text('To the wishlist'), findsOneWidget);
+  });
+
+  testWidgets('alone there is no veto', (tester) async {
+    await _pumpDeck(tester, const ['me'], finished: false);
+    expect(find.text('Veto'), findsNothing);
+  });
+
+  testWidgets('in a group the veto is offered', (tester) async {
+    await _pumpDeck(tester, const ['me', 'lea'], finished: false);
+    expect(find.text('Veto'), findsOneWidget);
   });
 }

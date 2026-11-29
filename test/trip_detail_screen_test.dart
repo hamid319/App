@@ -190,4 +190,27 @@ void main() {
     expect(find.text('Jetzt swipen'), findsOneWidget);
     expect(find.text('1 von 2 haben abgestimmt'), findsOneWidget);
   });
+
+  testWidgets('alone the overview speaks to you and has no new poll',
+      (tester) async {
+    await _pump(
+      tester,
+      locale: const Locale('de'),
+      group: GroupModel(
+        groupId: 'g1',
+        groupName: 'Weekend trip',
+        members: const ['me'],
+        ownerUid: 'me',
+        tripStart: DateTime(2026, 10, 29),
+        tripEnd: DateTime(2026, 10, 31),
+        invite: const GroupInvite(code: 'ABC123'),
+      ),
+    );
+
+    expect(find.text('So planst du deine Reise'), findsOneWidget);
+    expect(find.text('So plant ihr eure Reise'), findsNothing);
+    expect(find.text('Neue Abstimmung'), findsNothing);
+    // Inviting stays possible, as an optional step.
+    expect(find.text('Freunde einladen'), findsOneWidget);
+  });
 }

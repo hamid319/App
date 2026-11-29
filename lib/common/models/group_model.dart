@@ -82,6 +82,11 @@ class GroupModel {
   final String groupId;
   final String? groupName;
   final List<String> members;
+
+  /// Only one person on the trip. The trip screens then speak to "you"
+  /// instead of a group and hide what needs others (veto, polls, splitting).
+  /// A friend joining turns the group features on.
+  bool get isSolo => members.length < 2;
   final List<String> sharedFavorites;
   final DateTime? createdAt;
 

@@ -224,7 +224,10 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                     Text(l10n.tripNoPlanTitle,
                         textAlign: TextAlign.center, style: text.headlineSmall),
                     const SizedBox(height: 8),
-                    Text(l10n.tripMapNoPlanBody,
+                    Text(
+                        group.isSolo
+                            ? l10n.tripMapNoPlanBodySolo
+                            : l10n.tripMapNoPlanBody,
                         textAlign: TextAlign.center,
                         style: text.bodyMedium
                             ?.copyWith(color: scheme.onSurfaceVariant)),

@@ -14,12 +14,14 @@ import '../../../l10n/l10n.dart';
 /// (with the new city sticker) lies on the ground, the duck dashes in, skids
 /// to a stop, picks it up, balances on one leg while it swings the pack onto
 /// its back, and runs off the screen.
-Future<void> showTripCreatedCelebration(
+///
+/// Completes with true when the user chose to start swiping right away.
+Future<bool> showTripCreatedCelebration(
   BuildContext context, {
   required String cityName,
   required int stickerSeed,
-}) {
-  return showGeneralDialog<void>(
+}) async {
+  final swipe = await showGeneralDialog<bool>(
     context: context,
     useRootNavigator: true,
     barrierDismissible: false,
@@ -28,11 +30,12 @@ Future<void> showTripCreatedCelebration(
     pageBuilder: (dialogContext, _, __) => _TripCreated(
       cityName: cityName,
       stickerSeed: stickerSeed,
-      onDone: () => Navigator.of(dialogContext).pop(),
+      onDone: (swipe) => Navigator.of(dialogContext).pop(swipe),
     ),
     transitionBuilder: (_, animation, __, child) =>
         FadeTransition(opacity: animation, child: child),
   );
+  return swipe ?? false;
 }
 
 class _TripCreated extends StatefulWidget {
@@ -44,7 +47,7 @@ class _TripCreated extends StatefulWidget {
 
   final String cityName;
   final int stickerSeed;
-  final VoidCallback onDone;
+  final ValueChanged<bool> onDone;
 
   @override
   State<_TripCreated> createState() => _TripCreatedState();
@@ -168,12 +171,19 @@ class _TripCreatedState extends State<_TripCreated>
               const Spacer(),
               FadeTransition(
                 opacity: _text,
-                child: SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: widget.onDone,
-                    child: Text(l10n.tripCreatedOpen),
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ElevatedButton(
+                      onPressed: () => widget.onDone(true),
+                      child: Text(l10n.tripCreatedSwipe),
+                    ),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => widget.onDone(false),
+                      child: Text(l10n.tripCreatedOpen),
+                    ),
+                  ],
                 ),
               ),
             ],

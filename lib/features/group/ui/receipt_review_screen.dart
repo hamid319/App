@@ -334,8 +334,11 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
           ],
         ),
         const SizedBox(height: 12),
-        Text(l10n.receiptForAllHint, style: muted),
-        const SizedBox(height: 8),
+        // "For all" only matters when others take their own lines.
+        if (!widget.group.isSolo) ...[
+          Text(l10n.receiptForAllHint, style: muted),
+          const SizedBox(height: 8),
+        ],
         InsetGroup(
           children: [
             for (final line in _lines)
@@ -359,12 +362,14 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
                       ),
                       const SizedBox(width: 8),
                       Text(_money(line.amount), style: text.bodyLarge),
-                      const SizedBox(width: 8),
-                      FilterChip(
-                        label: Text(l10n.receiptForAll),
-                        selected: line.forAll,
-                        onSelected: (on) => setState(() => line.forAll = on),
-                      ),
+                      if (!widget.group.isSolo) ...[
+                        const SizedBox(width: 8),
+                        FilterChip(
+                          label: Text(l10n.receiptForAll),
+                          selected: line.forAll,
+                          onSelected: (on) => setState(() => line.forAll = on),
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -450,37 +455,39 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
             ],
           ),
         ],
-        const SizedBox(height: 16),
-        Text(l10n.tripExpensePaidBy, style: muted),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final (i, m) in members.indexed)
-              ChoiceChip(
-                label: Text(name(i)),
-                selected: _paidBy == m,
-                onSelected: (_) => setState(() => _paidBy = m),
-              ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        Text(l10n.tripExpenseSplitWith, style: muted),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final (i, m) in members.indexed)
-              FilterChip(
-                label: Text(name(i)),
-                selected: _participants.contains(m),
-                onSelected: (on) => setState(
-                    () => on ? _participants.add(m) : _participants.remove(m)),
-              ),
-          ],
-        ),
+        if (!widget.group.isSolo) ...[
+          const SizedBox(height: 16),
+          Text(l10n.tripExpensePaidBy, style: muted),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (i, m) in members.indexed)
+                ChoiceChip(
+                  label: Text(name(i)),
+                  selected: _paidBy == m,
+                  onSelected: (_) => setState(() => _paidBy = m),
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(l10n.tripExpenseSplitWith, style: muted),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (i, m) in members.indexed)
+                FilterChip(
+                  label: Text(name(i)),
+                  selected: _participants.contains(m),
+                  onSelected: (on) => setState(() =>
+                      on ? _participants.add(m) : _participants.remove(m)),
+                ),
+            ],
+          ),
+        ],
         if (_error != null) ...[
           const SizedBox(height: 12),
           Text(_error!, style: text.bodyMedium?.copyWith(color: scheme.error)),

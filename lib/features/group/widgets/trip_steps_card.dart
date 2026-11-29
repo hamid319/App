@@ -59,11 +59,13 @@ class TripStepsCard extends ConsumerWidget {
     ];
     final current = core.where((s) => !steps[s]!).firstOrNull;
     final needsDates = group.tripStart == null && group.ownerUid == uid;
+    final solo = group.isSolo;
     final done = core.where((s) => steps[s]!).length;
 
     if (current == null) {
       return InsetGroup(children: [
         _Done(
+          solo: group.isSolo,
           onOpenMap: () => context.push('/trip/$id/day/0'),
           showInvite: !steps[TripPackStep.friends]!,
           onInvite: () => copyTripInvite(context, group),
@@ -76,26 +78,28 @@ class TripStepsCard extends ConsumerWidget {
       final (title, body, button, onPressed) = switch (s) {
         TripPackStep.swipe => (
             l10n.tripStepSwipeTitle,
-            l10n.tripGuideSwipeBody,
+            solo ? l10n.tripGuideSwipeBodySolo : l10n.tripGuideSwipeBody,
             l10n.tripStepSwipeButton,
             () => context.push('/trip/$id/swipe'),
           ),
         TripPackStep.wishlist => (
             l10n.tripStepWishlistTitle,
-            l10n.tripStepWishlistBody,
+            solo ? l10n.tripStepWishlistBodySolo : l10n.tripStepWishlistBody,
             l10n.tripStepWishlistButton,
             () => context.push('/trip/$id/search'),
           ),
         // Without dates the plan has a single day; the owner sets them first.
         TripPackStep.dayPlan when needsDates => (
             l10n.tripStepPlanTitle,
-            l10n.tripStepPlanNeedsDates,
+            solo
+                ? l10n.tripStepPlanNeedsDatesSolo
+                : l10n.tripStepPlanNeedsDates,
             l10n.tripStepDates,
             () => pickTripDates(context, ref, group),
           ),
         TripPackStep.dayPlan => (
             l10n.tripStepPlanTitle,
-            l10n.tripStepPlanBody,
+            solo ? l10n.tripStepPlanBodySolo : l10n.tripStepPlanBody,
             l10n.tripBuildPlan(plannable),
             plannable == 0 ? null : onBuildPlan,
           ),
@@ -149,7 +153,9 @@ class TripStepsCard extends ConsumerWidget {
               ),
               const SizedBox(width: AppSizes.space12),
               Expanded(
-                child: Text(l10n.tripStepsTitle, style: text.titleMedium),
+                child: Text(
+                    solo ? l10n.tripStepsTitleSolo : l10n.tripStepsTitle,
+                    style: text.titleMedium),
               ),
               Text(
                 l10n.tripStepsProgress(done, core.length),
@@ -295,11 +301,13 @@ class _StepRow extends StatelessWidget {
 
 class _Done extends StatelessWidget {
   const _Done({
+    required this.solo,
     required this.onOpenMap,
     required this.showInvite,
     required this.onInvite,
   });
 
+  final bool solo;
   final VoidCallback onOpenMap;
   final bool showInvite;
   final VoidCallback onInvite;
@@ -324,7 +332,7 @@ class _Done extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 4),
-          Text(l10n.tripStepsDoneBody,
+          Text(solo ? l10n.tripStepsDoneBodySolo : l10n.tripStepsDoneBody,
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
           const SizedBox(height: AppSizes.space12),
           Wrap(

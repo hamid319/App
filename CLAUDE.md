@@ -170,6 +170,9 @@ swipe deck with super-like, one veto per member and matches on the
 wishlist, password reset, onboarding, dark mode, account deletion, iOS
 privacy manifest, sign-in with Google (iOS + Android) and Apple (iOS only;
 `core/services/social_sign_in_service.dart`, a guest is linked in place).
+Solo trips: a trip with one member (`GroupModel.isSolo`) speaks to "you",
+hides veto, new polls and the shared packing list, and shows costs as a
+spending log; a friend joining turns the group features on. No separate mode.
 
 Not started or open:
 - FCM push on iOS: needs the Apple Developer account, an APNs key in the

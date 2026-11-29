@@ -1764,6 +1764,57 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tripStepsOptional => 'Optional';
 
   @override
+  String get tripStepsTitleSolo => 'So planst du deine Reise';
+
+  @override
+  String get tripGuideSwipeBodySolo =>
+      'Wisch durch Orte am Reiseziel: nach rechts, wenn dir einer gefällt, nach links, wenn nicht. Was dir gefällt, landet auf der Wunschliste.';
+
+  @override
+  String get tripStepWishlistBodySolo =>
+      'Sammle mindestens 3 Orte: durch Swipen, über die Suche oder mit „+ Idee“.';
+
+  @override
+  String get tripStepPlanBodySolo =>
+      'Die App verteilt deine Wunschorte auf die Reisetage, mit Route auf der Karte. Danach kannst du alles ändern.';
+
+  @override
+  String get tripStepsDoneBodySolo =>
+      'Dein Tagesplan steht. Auf der Karte siehst du jeden Tag mit Route.';
+
+  @override
+  String get tripStepPlanNeedsDatesSolo =>
+      'Leg zuerst fest, wann du reist, sonst landet alles an einem Tag.';
+
+  @override
+  String get tripMapNoPlanBodySolo =>
+      'Hier erscheint dein Tagesplan mit Route, sobald du ihn erstellt hast. So kommst du dahin:';
+
+  @override
+  String get tripWishlistEmptySolo =>
+      'Sammle, was du sehen und machen willst. Ideen mit Ort kommen in den Tagesplan.';
+
+  @override
+  String get tripExpensesEmptySolo =>
+      'Noch keine Ausgaben. Trag ein, was du auf der Reise ausgibst, dann behältst du dein Budget im Blick.';
+
+  @override
+  String get journalEmptyBodySolo =>
+      'Halte das erste Foto oder die erste Notiz deiner Reise fest.';
+
+  @override
+  String get recapPlacesSolo => 'Deine Orte';
+
+  @override
+  String get tripSpentSolo => 'Du hast ausgegeben';
+
+  @override
+  String get receiptItemsSolo => 'Positionen';
+
+  @override
+  String get tripCreatedSwipe => 'Jetzt swipen';
+
+  @override
   String get tripStepPlanNeedsDates =>
       'Legt zuerst fest, wann ihr reist, sonst landet alles an einem Tag.';
 
