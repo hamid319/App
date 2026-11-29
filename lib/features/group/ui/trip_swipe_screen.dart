@@ -11,7 +11,9 @@ import '../../../common/widgets/ticket.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../../auth/logic/auth_controller.dart';
+import '../logic/swipe_hint_controller.dart';
 import '../logic/trip_controller.dart';
+import '../widgets/trip_members_sheet.dart';
 import '../widgets/trip_ui.dart';
 
 /// The trip's swipe deck. Always open: every member swipes through the
@@ -35,6 +37,9 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
   String? _last;
 
   String get _groupId => widget.groupId;
+
+  void _toWishlist() =>
+      context.canPop() ? context.pop() : context.go('/trip/$_groupId');
 
   void _vote(PlaceModel place, SwipeVote vote, String uid) {
     final l10n = context.l10n;
@@ -208,19 +213,39 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
         title: l10n.tripSwipeNoPlaces,
       );
     } else if (deck.isEmpty) {
+      // Alone, every like is already a match; inviting is what comes next.
+      final alone = trip != null && trip.members.length < 2;
       body = _DeckMessage(
         icon: Icons.check_circle_outline,
         title: l10n.tripSwipeDone,
-        body: l10n.tripSwipeDoneBody,
-        action: FilledButton(
-          onPressed: () =>
-              context.canPop() ? context.pop() : context.go('/trip/$_groupId'),
-          child: Text(l10n.tripSwipeToWishlist),
+        body: alone ? l10n.tripSwipeDoneAloneBody : l10n.tripSwipeDoneBody,
+        action: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (alone) ...[
+              FilledButton.icon(
+                onPressed: () => copyTripInvite(context, trip),
+                icon: const Icon(Icons.person_add_alt_1_rounded, size: 20),
+                label: Text(l10n.tripInviteFriends),
+              ),
+              const SizedBox(height: 8),
+            ],
+            alone
+                ? OutlinedButton(
+                    onPressed: _toWishlist,
+                    child: Text(l10n.tripSwipeToWishlist),
+                  )
+                : FilledButton(
+                    onPressed: _toWishlist,
+                    child: Text(l10n.tripSwipeToWishlist),
+                  ),
+          ],
         ),
       );
     } else {
       final current = deck.first;
-      body = SwipeDeck(
+      final showHint = ref.watch(swipeHintProvider).value ?? false;
+      final cards = SwipeDeck(
         place: current,
         nextPlace: deck.length > 1 ? deck[1] : null,
         later: deck.skip(2).take(2).toList(),
@@ -231,6 +256,17 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
         onUndo: _undo,
         canUndo: _last != null,
       );
+      body = showHint
+          ? Column(
+              children: [
+                _SwipeHint(
+                  onDismiss: () =>
+                      ref.read(swipeHintProvider.notifier).dismiss(),
+                ),
+                Expanded(child: cards),
+              ],
+            )
+          : cards;
     }
 
     final current = deck.firstOrNull;
@@ -250,6 +286,52 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
         ],
       ),
       body: body,
+    );
+  }
+}
+
+/// First visit: what the gestures and buttons do.
+class _SwipeHint extends StatelessWidget {
+  const _SwipeHint({required this.onDismiss});
+
+  final VoidCallback onDismiss;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 12, 6, 6),
+        decoration: BoxDecoration(
+          color: scheme.primaryContainer,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.swipeHintTitle,
+                style: text.titleSmall
+                    ?.copyWith(color: scheme.onPrimaryContainer)),
+            const SizedBox(height: 4),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Text(l10n.swipeHintBody,
+                  style: text.bodyMedium
+                      ?.copyWith(color: scheme.onPrimaryContainer)),
+            ),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: onDismiss,
+                child: Text(l10n.swipeHintGotIt),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

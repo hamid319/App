@@ -596,6 +596,24 @@ abstract class AppLocalizations {
   /// **'This email already has an Out We Go account. Log in with your email and password.'**
   String get authAccountExistsOtherMethod;
 
+  /// No description provided for @linkAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have an account'**
+  String get linkAccountTitle;
+
+  /// No description provided for @linkAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{email} already has an Out We Go account with a password. Enter it once to connect {provider}. After that you can sign in either way.'**
+  String linkAccountBody(String email, String provider);
+
+  /// No description provided for @linkAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {provider}'**
+  String linkAccountButton(String provider);
+
   /// No description provided for @signupFailed.
   ///
   /// In en, this message translates to:
@@ -3029,8 +3047,158 @@ abstract class AppLocalizations {
   /// No description provided for @tripTabPlan.
   ///
   /// In en, this message translates to:
-  /// **'Plan'**
+  /// **'Overview'**
   String get tripTabPlan;
+
+  /// No description provided for @tripStepsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How this trip works'**
+  String get tripStepsTitle;
+
+  /// No description provided for @tripStepsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String tripStepsProgress(int done, int total);
+
+  /// No description provided for @tripStepSwipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe places'**
+  String get tripStepSwipeTitle;
+
+  /// No description provided for @tripGuideSwipeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe through places at your destination: right if you like one, left if not. Places the group likes land on the wishlist.'**
+  String get tripGuideSwipeBody;
+
+  /// No description provided for @tripStepSwipeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start swiping'**
+  String get tripStepSwipeButton;
+
+  /// No description provided for @tripStepFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get tripStepFriendsTitle;
+
+  /// No description provided for @tripStepFriendsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone swipes on their own phone. The more join, the better the matches. Works alone too.'**
+  String get tripStepFriendsBody;
+
+  /// No description provided for @tripStepWishlistTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill the wishlist'**
+  String get tripStepWishlistTitle;
+
+  /// No description provided for @tripStepWishlistBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect at least 3 places: by swiping, with search or with \"+ Idea\".'**
+  String get tripStepWishlistBody;
+
+  /// No description provided for @tripStepWishlistButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Search places'**
+  String get tripStepWishlistButton;
+
+  /// No description provided for @tripStepPlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the day plan'**
+  String get tripStepPlanTitle;
+
+  /// No description provided for @tripStepPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app spreads your wishlist over the trip days, with a route on the map. You can change everything afterwards.'**
+  String get tripStepPlanBody;
+
+  /// No description provided for @tripStepPlanEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Create the day plan now'**
+  String get tripStepPlanEarly;
+
+  /// No description provided for @tripStepsDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip planned'**
+  String get tripStepsDoneTitle;
+
+  /// No description provided for @tripStepsDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day plan is ready. The map shows each day with its route.'**
+  String get tripStepsDoneBody;
+
+  /// No description provided for @tripStepsOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the map'**
+  String get tripStepsOpenMap;
+
+  /// No description provided for @tripStepsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get tripStepsOptional;
+
+  /// No description provided for @tripStepPlanNeedsDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your travel dates first, otherwise everything lands on one day.'**
+  String get tripStepPlanNeedsDates;
+
+  /// No description provided for @tripStepPlanOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Create it for one day anyway'**
+  String get tripStepPlanOneDay;
+
+  /// No description provided for @swipeHintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How swiping works'**
+  String get swipeHintTitle;
+
+  /// No description provided for @swipeHintBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right or tap ♥ if you like a place, left or ✕ if not. ★ is a super-like. Tap the card for details.'**
+  String get swipeHintBody;
+
+  /// No description provided for @swipeHintGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get swipeHintGotIt;
+
+  /// No description provided for @tripSectionOnTheWay.
+  ///
+  /// In en, this message translates to:
+  /// **'For the trip'**
+  String get tripSectionOnTheWay;
+
+  /// No description provided for @tripPhrasesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Key phrases for the local language'**
+  String get tripPhrasesSubtitle;
+
+  /// No description provided for @tripMapNoPlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day plan appears here with its route once you have created it. This is how you get there:'**
+  String get tripMapNoPlanBody;
 
   /// No description provided for @tripTabMap.
   ///
@@ -3224,18 +3392,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Build day plan from 1 idea} other{Build day plan from {count} ideas}}'**
   String tripBuildPlan(int count);
 
-  /// No description provided for @tripPlanNeedsIdeas.
-  ///
-  /// In en, this message translates to:
-  /// **'Add ideas with a place first'**
-  String get tripPlanNeedsIdeas;
-
-  /// No description provided for @tripShowDayPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'Day plan'**
-  String get tripShowDayPlan;
-
   /// No description provided for @tripSwipeTitle.
   ///
   /// In en, this message translates to:
@@ -3271,12 +3427,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No day plan yet'**
   String get tripNoPlanTitle;
-
-  /// No description provided for @tripNoPlanBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Collect ideas with a place on the wishlist, then build the plan.'**
-  String get tripNoPlanBody;
 
   /// No description provided for @tripDayN.
   ///
@@ -4070,6 +4220,12 @@ abstract class AppLocalizations {
   /// **'Matches land on the trip\'s wishlist as the others swipe.'**
   String get tripSwipeDoneBody;
 
+  /// No description provided for @tripSwipeDoneAloneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your likes are already on the wishlist. Invite friends to decide together.'**
+  String get tripSwipeDoneAloneBody;
+
   /// No description provided for @tripSwipeToWishlist.
   ///
   /// In en, this message translates to:
@@ -4327,12 +4483,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Phrases'**
   String get quickPhrases;
-
-  /// No description provided for @quickMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'Members'**
-  String get quickMembers;
 
   /// No description provided for @wishlistShowAll.
   ///
@@ -4631,7 +4781,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripCreatedBody.
   ///
   /// In en, this message translates to:
-  /// **'{city} is your next stop. Invite your people and plan it together.'**
+  /// **'{city} is your next stop. Start by swiping places, then invite your people to plan it together.'**
   String tripCreatedBody(String city);
 
   /// No description provided for @tripCreatedOpen.
@@ -4651,48 +4801,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your people are already waiting. Swipe together and plan your trip.'**
   String get tripJoinedBody;
-
-  /// No description provided for @tripPackTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip {percent}% planned'**
-  String tripPackTitle(int percent);
-
-  /// No description provided for @tripPackDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip fully planned. Now pack your bags!'**
-  String get tripPackDone;
-
-  /// No description provided for @tripPackNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next: {step}'**
-  String tripPackNext(String step);
-
-  /// No description provided for @tripPackFriends.
-  ///
-  /// In en, this message translates to:
-  /// **'invite friends'**
-  String get tripPackFriends;
-
-  /// No description provided for @tripPackSwipe.
-  ///
-  /// In en, this message translates to:
-  /// **'swipe places'**
-  String get tripPackSwipe;
-
-  /// No description provided for @tripPackWishlist.
-  ///
-  /// In en, this message translates to:
-  /// **'collect 3 ideas'**
-  String get tripPackWishlist;
-
-  /// No description provided for @tripPackDayPlan.
-  ///
-  /// In en, this message translates to:
-  /// **'build the day plan'**
-  String get tripPackDayPlan;
 
   /// No description provided for @suitcaseTitle.
   ///

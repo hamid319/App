@@ -8,7 +8,25 @@ import '../../../features/profile/data/profile_repository.dart';
 import '../data/auth_repository.dart';
 import '../../../main_providers.dart';
 
-final authControllerProvider = AsyncNotifierProvider<AuthController, UserModel?>(AuthController.new);
+final authControllerProvider =
+    AsyncNotifierProvider<AuthController, UserModel?>(AuthController.new);
+
+/// A Google or Apple sign-in whose email already belongs to an Out We Go
+/// account with a password. [AuthController.linkWithPassword] signs into that
+/// account and attaches [credential], so both ways work from then on.
+class PendingSocialLink {
+  const PendingSocialLink({
+    required this.email,
+    required this.credential,
+    required this.social,
+  });
+
+  final String email;
+  final AuthCredential credential;
+  final SocialCredential social;
+
+  SocialProvider get provider => social.provider;
+}
 
 /// State is `null` only when nobody is signed in AND the guest session could
 /// not be started (e.g. Anonymous Auth disabled in the Console). The router
@@ -29,7 +47,8 @@ class AuthController extends AsyncNotifier<UserModel?> {
       _authSubscription?.cancel();
     });
 
-    _authSubscription = _authRepo.authStateChanges().listen((firebaseUser) async {
+    _authSubscription =
+        _authRepo.authStateChanges().listen((firebaseUser) async {
       // Delay state update to avoid modifying provider during widget build
       unawaited(Future.microtask(() async {
         if (firebaseUser != null) {
@@ -123,7 +142,8 @@ class AuthController extends AsyncNotifier<UserModel?> {
 
   /// Creates an account. A guest is upgraded in place via linkWithCredential
   /// so UID, swipe history and favorites are kept.
-  Future<void> signup(String email, String password, {String? displayName}) async {
+  Future<void> signup(String email, String password,
+      {String? displayName}) async {
     state = const AsyncLoading();
     try {
       final current = _authRepo.firebaseUser;
@@ -181,16 +201,20 @@ class AuthController extends AsyncNotifier<UserModel?> {
   /// Google/Apple account already has an Out We Go account, it signs into
   /// that one instead and the guest's data stays behind, as with [login].
   /// Closing the Google/Apple sheet restores the previous state, no error.
-  Future<void> signInWith(SocialProvider provider) async {
+  ///
+  /// When the email already has a password account, the previous state is
+  /// restored and a [PendingSocialLink] is returned: the UI asks for that
+  /// password and calls [linkWithPassword].
+  Future<PendingSocialLink?> signInWith(SocialProvider provider) async {
     final previous = state;
     state = const AsyncLoading();
     _socialSignInRunning = true;
+    SocialCredential? social;
     try {
-      final social =
-          await ref.read(socialSignInServiceProvider).signIn(provider);
+      social = await ref.read(socialSignInServiceProvider).signIn(provider);
       if (social == null) {
         state = previous;
-        return;
+        return null;
       }
 
       final current = _authRepo.firebaseUser;
@@ -206,19 +230,78 @@ class AuthController extends AsyncNotifier<UserModel?> {
             'displayName': user.displayName ?? social.displayName,
           });
           state = AsyncData(await _hydrate(user));
-          return;
+          return null;
         } on FirebaseAuthException catch (e) {
           if (e.code != 'credential-already-in-use') rethrow;
           // Apple's nonce allows one use; Firebase hands back a fresh one.
           final signedIn = await _authRepo
               .signInWithCredential(e.credential ?? social.credential);
           state = AsyncData(await _finishSocialSignIn(signedIn.user!, social));
-          return;
+          return null;
         }
       }
 
       final signedIn = await _authRepo.signInWithCredential(social.credential);
       state = AsyncData(await _finishSocialSignIn(signedIn.user!, social));
+      return null;
+    } on FirebaseAuthException catch (e, st) {
+      final pending = social == null ? null : _pendingLink(e, social);
+      if (pending != null) {
+        state = previous;
+        return pending;
+      }
+      state = AsyncError(e, st);
+      return null;
+    } catch (e, st) {
+      state = AsyncError(e, st);
+      return null;
+    } finally {
+      _socialSignInRunning = false;
+    }
+  }
+
+  /// Firebase allows one account per email. Signing in reports
+  /// account-exists-with-different-credential; linking a guest reports
+  /// email-already-in-use.
+  static PendingSocialLink? _pendingLink(
+      FirebaseAuthException e, SocialCredential social) {
+    if (e.code != 'account-exists-with-different-credential' &&
+        e.code != 'email-already-in-use') {
+      return null;
+    }
+    final email = e.email ?? social.email;
+    if (email == null || email.isEmpty) return null;
+    return PendingSocialLink(
+      email: email,
+      credential: e.credential ?? social.credential,
+      social: social,
+    );
+  }
+
+  /// Signs into the existing password account of [pending] and attaches the
+  /// Google/Apple sign-in to it. A wrong password rethrows the
+  /// [FirebaseAuthException] and restores the previous state, so the UI can
+  /// ask again. As with [login], a guest's own data stays behind.
+  Future<void> linkWithPassword(
+      PendingSocialLink pending, String password) async {
+    final previous = state;
+    state = const AsyncLoading();
+    _socialSignInRunning = true;
+    try {
+      final user = await _authRepo.login(pending.email, password);
+      if (user == null) throw StateError('Sign-in returned no user');
+      try {
+        await _authRepo.linkCredential(pending.credential);
+      } on FirebaseAuthException catch (e) {
+        // Signed in with the password all the same; the next Google/Apple
+        // tap offers the link again.
+        debugPrint('Could not link ${pending.provider.brandName}: ${e.code}');
+      }
+      final current = _authRepo.firebaseUser ?? user;
+      state = AsyncData(await _finishSocialSignIn(current, pending.social));
+    } on FirebaseAuthException {
+      state = previous;
+      rethrow;
     } catch (e, st) {
       state = AsyncError(e, st);
     } finally {
@@ -229,6 +312,7 @@ class AuthController extends AsyncNotifier<UserModel?> {
   Future<UserModel> _finishSocialSignIn(
       User user, SocialCredential social) async {
     await _saveSocialName(user, social);
+    user = _authRepo.firebaseUser ?? user;
     // Creates /users/{uid} on the first sign-in; no-op afterwards.
     await _profileRepo.ensureUserProfile(UserModel(
       uid: user.uid,

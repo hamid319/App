@@ -29,6 +29,17 @@ class PreferencesService {
     await prefs.setBool(_keyOnboardingShown, true);
   }
 
+  /// Whether the swipe deck's "how it works" hint was dismissed.
+  static Future<bool> hasSeenSwipeHint() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool('swipe_hint_seen') ?? false;
+  }
+
+  static Future<void> setSwipeHintSeen() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('swipe_hint_seen', true);
+  }
+
   static Future<bool> hasSeenGuestFavoriteHint() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_keyGuestFavoriteHintShown) ?? false;

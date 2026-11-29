@@ -8,6 +8,7 @@ import 'package:outwego/common/models/place_model.dart';
 import 'package:outwego/common/models/trip_idea.dart';
 import 'package:outwego/common/models/trip_poll.dart';
 import 'package:outwego/common/models/user_model.dart';
+import 'package:outwego/common/utils/group_swipes.dart';
 import 'package:outwego/features/auth/logic/auth_controller.dart';
 import 'package:outwego/features/group/logic/group_controller.dart';
 import 'package:outwego/features/group/logic/trip_controller.dart';
@@ -59,15 +60,22 @@ const _poll = TripPoll(
   createdBy: 'lea',
 );
 
-Future<void> _pump(WidgetTester tester, {Locale locale = const Locale('en')}) async {
+Future<void> _pump(WidgetTester tester,
+    {Locale locale = const Locale('en'),
+    List<MemberSwipes> swipes = const [],
+    GroupModel? group,
+    List<TripIdea>? ideas}) async {
   await tester.binding.setSurfaceSize(const Size(390, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(ProviderScope(
     overrides: [
       authControllerProvider.overrideWith(_StaticAuth.new),
-      userGroupsProvider.overrideWith((ref) => Stream.value([_group])),
-      tripIdeasProvider.overrideWith((ref, id) => Stream.value(_ideas)),
+      userGroupsProvider.overrideWith((ref) => Stream.value([group ?? _group])),
+      tripIdeasProvider
+          .overrideWith((ref, id) => Stream.value(ideas ?? _ideas)),
       tripPollsProvider.overrideWith((ref, id) => Stream.value([_poll])),
+      tripSwipesProvider.overrideWith((ref, id) => Stream.value(swipes)),
+      tripSwipeBadgePlacesProvider.overrideWith((ref, id) async => const []),
       tripPlacesProvider.overrideWith((ref, key) async => const [
             PlaceModel(id: 'p1', name: 'Oceanarium', lat: 38.76, lng: -9.09),
           ]),
@@ -88,7 +96,7 @@ Future<void> _pump(WidgetTester tester, {Locale locale = const Locale('en')}) as
 void main() {
   setUpAll(() => dotenv.loadFromString(envString: 'GOOGLE_PLACES_API_KEY='));
 
-  testWidgets('shows plan, poll, wishlist and the plan button', (tester) async {
+  testWidgets('shows the overview, steps, poll and wishlist', (tester) async {
     await _pump(tester);
 
     expect(find.text('Weekend trip'), findsOneWidget);
@@ -96,7 +104,7 @@ void main() {
     expect(find.textContaining('Hamid, lea'), findsOneWidget);
     expect(find.textContaining('@'), findsNothing);
 
-    for (final tab in ['Plan', 'Map', 'Journal', 'Costs']) {
+    for (final tab in ['Overview', 'Map', 'Journal', 'Costs']) {
       expect(find.text(tab), findsOneWidget);
     }
     // The journal is live now, no "soon" badge.
@@ -112,19 +120,74 @@ void main() {
     expect(find.text('Sunset boat tour'), findsOneWidget);
     expect(find.text('by lea'), findsOneWidget);
 
-    // Only the idea with a place can go into the plan.
-    expect(find.text('Build day plan from 1 idea'), findsOneWidget);
-    // Shortcuts sit under the segments.
+    // Nobody knows to swipe first unless the screen says so.
+    expect(find.text('How this trip works'), findsOneWidget);
+    expect(find.text('0 of 3 done'), findsOneWidget);
+    expect(find.text('Start swiping'), findsOneWidget);
+    // The day plan is not offered before its turn.
+    expect(find.text('Build day plan from 1 idea'), findsNothing);
+    // Two members: inviting is done, so it is not shown.
+    expect(find.text('Invite friends'), findsNothing);
+    // Swipe and search add to the wishlist; phrases are for the trip.
     expect(find.text('Swipe'), findsOneWidget);
+    expect(find.text('Search'), findsOneWidget);
+    expect(find.text('For the trip'), findsOneWidget);
     expect(find.text('Phrases'), findsOneWidget);
-    expect(find.text('Members'), findsOneWidget);
+  });
+
+  testWidgets('after swiping the wishlist is next, the plan can come early',
+      (tester) async {
+    await _pump(tester, swipes: const [
+      MemberSwipes(uid: 'me', votes: {'p1': SwipeVote.like}),
+    ]);
+
+    expect(find.text('1 of 3 done'), findsOneWidget);
+    expect(find.text('Start swiping'), findsNothing);
+    expect(find.text('Search places'), findsOneWidget);
+    // One idea has a place, so the plan can be built before there are 3.
+    expect(find.text('Create the day plan now'), findsOneWidget);
+  });
+
+  testWidgets('without dates the owner sets them before the day plan',
+      (tester) async {
+    await _pump(
+      tester,
+      group: GroupModel(
+        groupId: 'g1',
+        groupName: 'Weekend trip',
+        members: const ['me', 'lea'],
+        ownerUid: 'me',
+        invite: const GroupInvite(code: 'ABC123'),
+      ),
+      ideas: [
+        for (final i in [1, 2, 3])
+          TripIdea(
+            id: 'i$i',
+            placeId: 'p$i',
+            title: 'Place $i',
+            addedBy: 'me',
+            likedBy: const ['me'],
+            createdAt: DateTime(2026, 10, i),
+          ),
+      ],
+      swipes: const [
+        MemberSwipes(uid: 'me', votes: {'p1': SwipeVote.like}),
+      ],
+    );
+
+    expect(find.text('2 of 3 done'), findsOneWidget);
+    expect(find.text('Set the dates'), findsWidgets);
+    expect(find.text('Create it for one day anyway'), findsOneWidget);
+    expect(find.text('Build day plan from 3 ideas'), findsNothing);
   });
 
   testWidgets('German texts', (tester) async {
     await _pump(tester, locale: const Locale('de'));
     expect(find.text('Wunschliste'), findsOneWidget);
     expect(find.text('Tagebuch'), findsOneWidget);
-    expect(find.text('Tagesplan aus 1 Idee erstellen'), findsOneWidget);
+    expect(find.text('Übersicht'), findsOneWidget);
+    expect(find.text('So plant ihr eure Reise'), findsOneWidget);
+    expect(find.text('Jetzt swipen'), findsOneWidget);
     expect(find.text('1 von 2 haben abgestimmt'), findsOneWidget);
   });
 }

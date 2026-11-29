@@ -90,6 +90,11 @@
   "@continueWithProvider": {"placeholders": {"provider": {"type": "String"}}},
   "orDivider": "or",
   "authAccountExistsOtherMethod": "This email already has an Out We Go account. Log in with your email and password.",
+  "linkAccountTitle": "You already have an account",
+  "linkAccountBody": "{email} already has an Out We Go account with a password. Enter it once to connect {provider}. After that you can sign in either way.",
+  "@linkAccountBody": {"placeholders": {"email": {"type": "String"}, "provider": {"type": "String"}}},
+  "linkAccountButton": "Connect {provider}",
+  "@linkAccountButton": {"placeholders": {"provider": {"type": "String"}}},
   "signupFailed": "Sign-up failed. Please try again.",
   "errorGeneric": "Something went wrong. Please try again.",
   "errorPermissionDenied": "You don't have permission to do that.",
@@ -728,7 +733,33 @@
       }
     }
   },
-  "tripTabPlan": "Plan",
+  "tripTabPlan": "Overview",
+  "tripStepsTitle": "How this trip works",
+  "tripStepsProgress": "{done} of {total} done",
+  "@tripStepsProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "tripStepSwipeTitle": "Swipe places",
+  "tripGuideSwipeBody": "Swipe through places at your destination: right if you like one, left if not. Places the group likes land on the wishlist.",
+  "tripStepSwipeButton": "Start swiping",
+  "tripStepFriendsTitle": "Invite friends",
+  "tripStepFriendsBody": "Everyone swipes on their own phone. The more join, the better the matches. Works alone too.",
+  "tripStepWishlistTitle": "Fill the wishlist",
+  "tripStepWishlistBody": "Collect at least 3 places: by swiping, with search or with \"+ Idea\".",
+  "tripStepWishlistButton": "Search places",
+  "tripStepPlanTitle": "Create the day plan",
+  "tripStepPlanBody": "The app spreads your wishlist over the trip days, with a route on the map. You can change everything afterwards.",
+  "tripStepPlanEarly": "Create the day plan now",
+  "tripStepsDoneTitle": "Trip planned",
+  "tripStepsDoneBody": "Your day plan is ready. The map shows each day with its route.",
+  "tripStepsOpenMap": "Open the map",
+  "tripStepsOptional": "Optional",
+  "tripStepPlanNeedsDates": "Set your travel dates first, otherwise everything lands on one day.",
+  "tripStepPlanOneDay": "Create it for one day anyway",
+  "swipeHintTitle": "How swiping works",
+  "swipeHintBody": "Swipe right or tap ♥ if you like a place, left or ✕ if not. ★ is a super-like. Tap the card for details.",
+  "swipeHintGotIt": "Got it",
+  "tripSectionOnTheWay": "For the trip",
+  "tripPhrasesSubtitle": "Key phrases for the local language",
+  "tripMapNoPlanBody": "Your day plan appears here with its route once you have created it. This is how you get there:",
   "tripTabMap": "Map",
   "tripTabJournal": "Journal",
   "tripTabCosts": "Costs",
@@ -812,8 +843,6 @@
       }
     }
   },
-  "tripPlanNeedsIdeas": "Add ideas with a place first",
-  "tripShowDayPlan": "Day plan",
   "tripSwipeTitle": "Collect ideas by swiping",
   "tripSwipeSheetBody": "Everyone swipes through the same places. Afterwards you see what the group likes and can add it to the wishlist.",
   "tripSwipeLive": "Swipe round is running",
@@ -827,7 +856,6 @@
     }
   },
   "tripNoPlanTitle": "No day plan yet",
-  "tripNoPlanBody": "Collect ideas with a place on the wishlist, then build the plan.",
   "tripDayN": "Day {number}",
   "@tripDayN": {
     "placeholders": {
@@ -1157,6 +1185,7 @@
   "tripSwipeMatchContinue": "Keep swiping",
   "tripSwipeDone": "You've seen every place",
   "tripSwipeDoneBody": "Matches land on the trip's wishlist as the others swipe.",
+  "tripSwipeDoneAloneBody": "Your likes are already on the wishlist. Invite friends to decide together.",
   "tripSwipeToWishlist": "To the wishlist",
   "tripSwipeNoPlaces": "No places for this city yet.",
   "passportTapToOpen": "Tap to open",
@@ -1260,7 +1289,6 @@
   "photoTranslateError": "Couldn't open Google Translate.",
   "quickSwipe": "Swipe",
   "quickPhrases": "Phrases",
-  "quickMembers": "Members",
   "wishlistShowAll": "Show all ({count})",
   "wishlistShowLess": "Show less",
   "@wishlistShowAll": {"placeholders": {"count": {"type": "int"}}},
@@ -1326,26 +1354,13 @@
   "cityTipThanks": "Thanks! We'll take a look at your tip.",
   "cityTipSaveError": "Your tip could not be sent. Please try again.",
   "tripCreatedTitle": "Your trip is on!",
-  "tripCreatedBody": "{city} is your next stop. Invite your people and plan it together.",
+  "tripCreatedBody": "{city} is your next stop. Start by swiping places, then invite your people to plan it together.",
   "@tripCreatedBody": {
     "placeholders": {"city": {"type": "String"}}
   },
   "tripCreatedOpen": "Open trip",
   "tripJoinedTitle": "You're in!",
   "tripJoinedBody": "Your people are already waiting. Swipe together and plan your trip.",
-  "tripPackTitle": "Trip {percent}% planned",
-  "@tripPackTitle": {
-    "placeholders": {"percent": {"type": "int"}}
-  },
-  "tripPackDone": "Trip fully planned. Now pack your bags!",
-  "tripPackNext": "Next: {step}",
-  "@tripPackNext": {
-    "placeholders": {"step": {"type": "String"}}
-  },
-  "tripPackFriends": "invite friends",
-  "tripPackSwipe": "swipe places",
-  "tripPackWishlist": "collect 3 ideas",
-  "tripPackDayPlan": "build the day plan",
   "suitcaseTitle": "Your duck",
   "suitcaseLevel": "Level {level}",
   "@suitcaseLevel": {

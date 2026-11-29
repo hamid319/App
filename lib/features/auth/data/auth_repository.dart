@@ -8,9 +8,11 @@ class AuthRepository {
   User? get firebaseUser => _authService.currentUser;
   Stream<User?> authStateChanges() => _authService.authStateChanges();
 
-  Future<User?> login(String email, String password) => _authService.signInWithEmail(email, password);
+  Future<User?> login(String email, String password) =>
+      _authService.signInWithEmail(email, password);
 
-  Future<User?> signup(String email, String password) => _authService.registerWithEmail(email, password);
+  Future<User?> signup(String email, String password) =>
+      _authService.registerWithEmail(email, password);
 
   Future<User?> signInAsGuest() => _authService.signInAnonymously();
 
@@ -20,7 +22,12 @@ class AuthRepository {
   Future<UserCredential> signInWithCredential(AuthCredential credential) =>
       _authService.signInWithCredential(credential);
 
-  Future<UserCredential> upgradeGuestWithCredential(AuthCredential credential) =>
+  Future<UserCredential> upgradeGuestWithCredential(
+          AuthCredential credential) =>
+      _authService.linkGuestWithCredential(credential);
+
+  /// Attaches a Google or Apple sign-in to the signed-in account.
+  Future<UserCredential> linkCredential(AuthCredential credential) =>
       _authService.linkGuestWithCredential(credential);
 
   Future<void> reauthenticateWithCredential(AuthCredential credential) =>
