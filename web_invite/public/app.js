@@ -1,4 +1,4 @@
-// TripFam web invite: friends open /join/<CODE> from WhatsApp, join the trip
+// Out We Go web invite: friends open /join/<CODE> from WhatsApp, join the trip
 // without installing the app, and like ideas or vote in polls.
 //
 // Signs in anonymously (Firebase Auth), resolves the code through
@@ -33,7 +33,7 @@ const STRINGS = {
     nameMissing: "Gib deinen Namen ein.",
     join: "Mitmachen, ohne App",
     joining: "Einen Moment …",
-    appHint: "Die TripFam-App kommt bald in den App Store.",
+    appHint: "Die Out-We-Go-App kommt bald in den App Store.",
     members: (n) => (n === 1 ? "1 Person ist dabei" : `${n} Personen sind dabei`),
     ideas: "Worauf hast du Lust?",
     ideasEmpty: "Noch keine Ideen. Sobald jemand in der App etwas vorschlägt, erscheint es hier.",
@@ -60,7 +60,7 @@ const STRINGS = {
     nameMissing: "Enter your name.",
     join: "Join, no app needed",
     joining: "One moment…",
-    appHint: "The TripFam app is coming to the App Store soon.",
+    appHint: "The Out We Go app is coming to the App Store soon.",
     members: (n) => (n === 1 ? "1 person has joined" : `${n} people have joined`),
     ideas: "What do you fancy?",
     ideasEmpty: "No ideas yet. As soon as someone suggests something in the app, it shows up here.",

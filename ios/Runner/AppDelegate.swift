@@ -18,7 +18,7 @@ import Vision
     // Local notifications (check-in reminders), also while the app is open.
     UNUserNotificationCenter.current().delegate = self
     if let controller = window?.rootViewController as? FlutterViewController {
-      FlutterMethodChannel(name: "swipetrip/maps", binaryMessenger: controller.binaryMessenger)
+      FlutterMethodChannel(name: "outwego/maps", binaryMessenger: controller.binaryMessenger)
         .setMethodCallHandler { call, result in
           switch call.method {
           case "isConfigured": result(mapsConfigured)
@@ -27,7 +27,7 @@ import Vision
           }
         }
       // Receipt scan: text recognition on the device, the photo stays here.
-      FlutterMethodChannel(name: "tripfam/text_recognition", binaryMessenger: controller.binaryMessenger)
+      FlutterMethodChannel(name: "outwego/text_recognition", binaryMessenger: controller.binaryMessenger)
         .setMethodCallHandler { call, result in
           guard call.method == "recognize",
                 let args = call.arguments as? [String: Any],

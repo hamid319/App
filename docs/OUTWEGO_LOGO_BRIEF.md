@@ -1,10 +1,10 @@
-# SwipeTrip — Logo Designer Brief
+# Out We Go — Logo Designer Brief
 
 ## Brand name
 
-**SwipeTrip**
+**Out We Go**
 
-Recommended styling: **SwipeTrip** (title case, one word).
+Recommended styling: **Out We Go** (title case, one word).
 
 **Name breakdown:** *Swipe* (the core gesture—quick left/right decisions on place cards) + *Trip* (travel, journeys, destinations). The name should feel active and social, not static or corporate.
 
@@ -18,13 +18,13 @@ Discover travel spots by swiping—alone or with friends—until you match on wh
 
 ## What the app does
 
-SwipeTrip is a **mobile travel-discovery app** that helps people decide *where* to go and *what* to see. Instead of endless lists and reviews, users browse places through a **card-swipe interface** familiar from dating apps—but applied to restaurants, sights, and local spots.
+Out We Go is a **mobile travel-discovery app** that helps people decide *where* to go and *what* to see. Instead of endless lists and reviews, users browse places through a **card-swipe interface** familiar from dating apps—but applied to restaurants, sights, and local spots.
 
 **Solo mode:** Users swipe through places near their current location (GPS-based). Swiping right saves a place to a personal favorites list; swiping left skips it. They can open place details, see photos and ratings, and launch directions in maps.
 
 **Group mode:** Friends create or join a group, pick a destination (country and city), and run a **group swipe session**. Everyone swipes through the same pool of places. When enough group members like the same place, it surfaces as a **Group Match**—a shared pick the whole group can agree on.
 
-SwipeTrip is about **decision-making made fun**, not booking flights, building itineraries, or luxury travel branding. It sits between “I don’t know what to do” and “we all actually want to go there.”
+Out We Go is about **decision-making made fun**, not booking flights, building itineraries, or luxury travel branding. It sits between “I don’t know what to do” and “we all actually want to go there.”
 
 ---
 
@@ -117,7 +117,7 @@ Please provide:
 - **Dating-app clichés** — hearts-only or romance-coded branding (the swipe mechanic is borrowed, but the product is about *places*, not people)
 - **Corporate travel aesthetic** — airline wings, hotel luxury, stiff serif wordmarks
 - **Overly detailed icons** — fine lines and complex scenes disappear at small sizes
-- **Illegible wordmarks** — “SwipeTrip” must remain readable at small scale in the wordmark variant
+- **Illegible wordmarks** — “Out We Go” must remain readable at small scale in the wordmark variant
 
 ---
 
@@ -133,6 +133,6 @@ Group:    Create or join group → Pick destination → Group swipe session → 
 
 ## Contact and scope
 
-This brief describes the **SwipeTrip** product vision for logo and identity design. In-app naming, package identifiers, and UI copy may be updated separately after the brand identity is finalized.
+This brief describes the **Out We Go** product vision for logo and identity design. In-app naming, package identifiers, and UI copy may be updated separately after the brand identity is finalized.
 
 *Document prepared for logo and brand identity design. No access to the codebase is required.*

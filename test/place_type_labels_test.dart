@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/utils/place_type_labels.dart';
-import 'package:swipetrip/l10n/app_localizations_de.dart';
-import 'package:swipetrip/l10n/app_localizations_en.dart';
+import 'package:outwego/common/utils/place_type_labels.dart';
+import 'package:outwego/l10n/app_localizations_de.dart';
+import 'package:outwego/l10n/app_localizations_en.dart';
 
 void main() {
   final en = AppLocalizationsEn();

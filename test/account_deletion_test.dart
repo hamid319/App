@@ -4,12 +4,12 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:swipetrip/common/models/user_model.dart';
-import 'package:swipetrip/core/services/auth_service.dart';
-import 'package:swipetrip/features/auth/data/account_deletion_repository.dart';
-import 'package:swipetrip/features/auth/logic/account_deletion_controller.dart';
-import 'package:swipetrip/features/auth/logic/auth_controller.dart';
-import 'package:swipetrip/main_providers.dart';
+import 'package:outwego/common/models/user_model.dart';
+import 'package:outwego/core/services/auth_service.dart';
+import 'package:outwego/features/auth/data/account_deletion_repository.dart';
+import 'package:outwego/features/auth/logic/account_deletion_controller.dart';
+import 'package:outwego/features/auth/logic/auth_controller.dart';
+import 'package:outwego/main_providers.dart';
 
 const me = 'me';
 

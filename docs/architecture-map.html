@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Interactive architecture map. Open in a browser. Keep stations (S) and journeys (LINES) in sync with the code. -->
-<title>TripFam Netzplan</title>
+<title>Out We Go Netzplan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -105,14 +105,14 @@ code { font: 500 13px var(--mono); overflow-wrap: anywhere; }
 <div class="wrap">
   <header>
     <div>
-      <h1>So fährt <span>TripFam</span></h1>
+      <h1>So fährt <span>Out We Go</span></h1>
       <p class="sub">Jede Station ist ein System, jede Linie ein Ablauf in der App. Wähl eine Aktion und fahr sie Schritt für Schritt ab: Die grünen Pfeile zeigen, was in welcher Reihenfolge angesprochen wird. Tipp auf eine Station, um zu sehen, was sie macht und was sie kostet.</p>
     </div>
     <div class="stamps" id="stamps">Stationen besucht <b>0/23</b></div>
   </header>
   <nav class="lines" id="lines" aria-label="Linien"></nav>
   <div class="grid">
-    <div class="map"><svg id="map" viewBox="0 0 1200 720" role="img" aria-label="Netzplan der TripFam-Systeme"></svg></div>
+    <div class="map"><svg id="map" viewBox="0 0 1200 720" role="img" aria-label="Netzplan der Out-We-Go-Systeme"></svg></div>
     <div class="panel">
       <section class="card" id="ride" aria-live="polite"></section>
       <section class="card" id="info"></section>
@@ -148,7 +148,7 @@ const S = {
   mapbox:   { x: 1080, y: 150, n: "Mapbox", t: "Karten", what: "Zeichnet alle Karten in der App: Tagespläne, Favoriten-Karte.", where: "Mapbox-Server.", cost: ["cheap", "Gratis-Kontingent"], code: "lib/common/widgets/places_map.dart" },
   r2:       { x: 1080, y: 300, n: "Ortsfotos", t: "Cloudflare R2", what: "Die Fotos aller Orte, vom Import-Tool verkleinert. Abrufen kostet nichts.", where: "Cloudflare.", cost: ["free", "fast gratis"], code: "tools/city-import", note: "Rund 2 GB von 10 GB Gratis-Speicher." },
   fcm:      { x: 1080, y: 450, n: "Push-Zustellung", t: "Apple & Google", what: "Apple und Google bringen Push-Nachrichten aufs Handy. Android läuft, iPhone braucht noch den Apple-Developer-Account.", where: "Apple und Google.", cost: ["free", "gratis"], code: "lib/core/services" },
-  friends:  { x: 1080, y: 600, n: "Mitreisende", t: "die anderen Handys", what: "Die TripFam-Apps deiner Freunde. Sie sehen Stimmen, Ausgaben und Tagebuch der gemeinsamen Reise.", where: "Deren Handys.", cost: ["free", "gratis"], code: "" },
+  friends:  { x: 1080, y: 600, n: "Mitreisende", t: "die anderen Handys", what: "Die Out-We-Go-Apps deiner Freunde. Sie sehen Stimmen, Ausgaben und Tagebuch der gemeinsamen Reise.", where: "Deren Handys.", cost: ["free", "gratis"], code: "" },
   photosrc: null,
 };
 delete S.photosrc;

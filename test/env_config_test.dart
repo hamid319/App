@@ -1,6 +1,6 @@
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/core/config/env.dart';
+import 'package:outwego/core/config/env.dart';
 
 void main() {
   test('trims the optional local Places key', () {

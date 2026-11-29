@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/app/theme.dart';
-import 'package:swipetrip/common/models/group_model.dart';
-import 'package:swipetrip/common/models/place_model.dart';
-import 'package:swipetrip/common/models/trip_idea.dart';
-import 'package:swipetrip/common/models/trip_poll.dart';
-import 'package:swipetrip/common/models/user_model.dart';
-import 'package:swipetrip/features/auth/logic/auth_controller.dart';
-import 'package:swipetrip/features/group/logic/group_controller.dart';
-import 'package:swipetrip/features/group/logic/trip_controller.dart';
-import 'package:swipetrip/features/group/ui/trip_detail_screen.dart';
-import 'package:swipetrip/l10n/app_localizations.dart';
+import 'package:outwego/app/theme.dart';
+import 'package:outwego/common/models/group_model.dart';
+import 'package:outwego/common/models/place_model.dart';
+import 'package:outwego/common/models/trip_idea.dart';
+import 'package:outwego/common/models/trip_poll.dart';
+import 'package:outwego/common/models/user_model.dart';
+import 'package:outwego/features/auth/logic/auth_controller.dart';
+import 'package:outwego/features/group/logic/group_controller.dart';
+import 'package:outwego/features/group/logic/trip_controller.dart';
+import 'package:outwego/features/group/ui/trip_detail_screen.dart';
+import 'package:outwego/l10n/app_localizations.dart';
 
 class _StaticAuth extends AuthController {
   @override

@@ -10,8 +10,8 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/widgets/brand_mark.dart';
-import 'package:swipetrip/core/constants/colors.dart';
+import 'package:outwego/common/widgets/brand_mark.dart';
+import 'package:outwego/core/constants/colors.dart';
 
 Future<void> _render(String name, int px, BrandMarkPainter painter) async {
   final recorder = ui.PictureRecorder();

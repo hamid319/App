@@ -1,8 +1,8 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/place_model.dart';
-import 'package:swipetrip/common/utils/geohash.dart';
-import 'package:swipetrip/features/swipe/data/places_repository.dart';
+import 'package:outwego/common/models/place_model.dart';
+import 'package:outwego/common/utils/geohash.dart';
+import 'package:outwego/features/swipe/data/places_repository.dart';
 
 void main() {
   test('geohash matches the import (tools/city-import/test/tiles.test.ts)', () {

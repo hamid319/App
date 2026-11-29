@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/app/theme.dart';
-import 'package:swipetrip/common/models/group_model.dart';
-import 'package:swipetrip/common/models/journal_entry.dart';
-import 'package:swipetrip/common/models/user_model.dart';
-import 'package:swipetrip/features/auth/logic/auth_controller.dart';
-import 'package:swipetrip/features/group/logic/group_controller.dart';
-import 'package:swipetrip/features/group/logic/trip_controller.dart';
-import 'package:swipetrip/features/group/ui/journal_screen.dart';
-import 'package:swipetrip/l10n/app_localizations.dart';
+import 'package:outwego/app/theme.dart';
+import 'package:outwego/common/models/group_model.dart';
+import 'package:outwego/common/models/journal_entry.dart';
+import 'package:outwego/common/models/user_model.dart';
+import 'package:outwego/features/auth/logic/auth_controller.dart';
+import 'package:outwego/features/group/logic/group_controller.dart';
+import 'package:outwego/features/group/logic/trip_controller.dart';
+import 'package:outwego/features/group/ui/journal_screen.dart';
+import 'package:outwego/l10n/app_localizations.dart';
 
 class _StaticAuth extends AuthController {
   @override

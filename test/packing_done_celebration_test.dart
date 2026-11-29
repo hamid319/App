@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/app/theme.dart';
-import 'package:swipetrip/features/group/widgets/packing_done_celebration.dart';
-import 'package:swipetrip/l10n/app_localizations.dart';
+import 'package:outwego/app/theme.dart';
+import 'package:outwego/features/group/widgets/packing_done_celebration.dart';
+import 'package:outwego/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('packing done: plays, shows the miles and closes',

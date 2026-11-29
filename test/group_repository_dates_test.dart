@@ -1,9 +1,9 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:swipetrip/common/models/group_model.dart';
-import 'package:swipetrip/core/services/firestore_service.dart';
-import 'package:swipetrip/features/group/data/group_repository.dart';
+import 'package:outwego/common/models/group_model.dart';
+import 'package:outwego/core/services/firestore_service.dart';
+import 'package:outwego/features/group/data/group_repository.dart';
 
 class _MockFirestoreService extends Mock implements FirestoreService {}
 

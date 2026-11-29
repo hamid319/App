@@ -11,12 +11,12 @@ rm -f "$TRACKING"
 
 DART_CHANGED=$(echo "$CHANGED" | grep "^$APP/lib/.*\.dart$")
 [ -z "$DART_CHANGED" ] && {
-  echo "[SwipeTrip Review] Non-Dart changes only — skipping analysis."
+  echo "[Out We Go Review] Non-Dart changes only — skipping analysis."
   exit 0
 }
 
 echo ""
-echo "=== SwipeTrip Auto Review ==="
+echo "=== Out We Go Auto Review ==="
 echo "Dart files changed this turn:"
 echo "$DART_CHANGED" | sed "s|$APP/||" | sed 's/^/  -> /'
 echo ""

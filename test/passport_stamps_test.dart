@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/group_model.dart';
-import 'package:swipetrip/common/utils/passport_stamps.dart';
+import 'package:outwego/common/models/group_model.dart';
+import 'package:outwego/common/utils/passport_stamps.dart';
 
 GroupModel _trip(String id, String city, DateTime? start) => GroupModel(
       groupId: id,

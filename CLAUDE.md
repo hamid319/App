@@ -1,7 +1,7 @@
-# TripFam — Agent Context
+# Out We Go — Agent Context
 
-TripFam (formerly SwipeTrip; the Dart package is still `swipetrip`, the
-Firebase project `travelapp-31255`) is a group-trip app: plan together,
+Out We Go (formerly SwipeTrip, then TripFam; the Dart package is `outwego`,
+the Firebase project is still `travelapp-31255`) is a group-trip app: plan together,
 swipe places, day plans on a map, split costs, journal with photos, and a
 passport with a stamp per city. Owner: Hamid (GitHub `hamid319/App`) & Ozan (Github @ozaneermis).
 

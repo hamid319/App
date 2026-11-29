@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/trip_expense.dart';
-import 'package:swipetrip/common/utils/expense_split.dart';
+import 'package:outwego/common/models/trip_expense.dart';
+import 'package:outwego/common/utils/expense_split.dart';
 
 const _items = [
   ReceiptItem(id: 'pizza', name: 'Pizza', amountCents: 1200),

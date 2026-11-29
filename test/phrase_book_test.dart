@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/phrase_book.dart';
+import 'package:outwego/common/models/phrase_book.dart';
 
 void main() {
   final book = PhraseBook.fromJson(

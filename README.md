@@ -1,13 +1,12 @@
-# TripFam
+# Out We Go
 
-Plan trips together, then keep them. TripFam is a group-trip app: friends
+Plan trips together, then keep them. Out We Go is a group-trip app: friends
 swipe through places to decide what to do, turn the matches into day plans
 on a map, split costs, keep a shared journal with photos, and collect a
 passport stamp for every city they travel to.
 
-> The project started as **SwipeTrip**. The Dart package is still called
-> `swipetrip` and the Firebase project `travelapp-31255`; everything users
-> see says TripFam.
+> The project started as **SwipeTrip**, then was called **TripFam**. The Dart
+> package is `outwego`; the Firebase project is still `travelapp-31255`.
 
 ## Features
 
@@ -20,7 +19,7 @@ passport stamp for every city they travel to.
 - **Costs**: shared expenses, who owes whom, edit and delete.
 - **Journal**: entries with up to 6 photos per day, and a shareable trip
   recap (stats, collage, map, PNG via the share sheet).
-- **TripFam Pass** (profile): a passport-style booklet with a data page, 3D page turns, and a
+- **Out We Go Pass** (profile): a passport-style booklet with a data page, 3D page turns, and a
   stamp per city of trips that have begun.
 - **Discover** (`/home`): curated places per city with must-sees, tonight and
   hidden gems; reviews and favourites.

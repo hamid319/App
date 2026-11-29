@@ -1,4 +1,4 @@
-# SwipeTrip Project Brain Refresh Playbook
+# Out We Go Project Brain Refresh Playbook
 
 ## When To Run This
 

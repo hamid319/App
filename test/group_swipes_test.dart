@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/trip_idea.dart';
-import 'package:swipetrip/common/utils/group_swipes.dart';
+import 'package:outwego/common/models/trip_idea.dart';
+import 'package:outwego/common/utils/group_swipes.dart';
 
 MemberSwipes _m(String uid, Map<String, SwipeVote> votes, {String? veto}) =>
     MemberSwipes(uid: uid, votes: votes, veto: veto);

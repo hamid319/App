@@ -9,7 +9,7 @@ import '../../../common/models/group_model.dart';
 import '../../../common/utils/geo_utils.dart';
 import '../../../common/utils/geohash.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:swipetrip/core/constants/popular_cities.dart';
+import 'package:outwego/core/constants/popular_cities.dart';
 
 class PlacesRepository {
   final FirebaseFirestore _db;

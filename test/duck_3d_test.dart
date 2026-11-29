@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/utils/suitcase_progress.dart';
-import 'package:swipetrip/common/widgets/duck_3d.dart';
-import 'package:swipetrip/common/widgets/suitcase_view.dart';
+import 'package:outwego/common/utils/suitcase_progress.dart';
+import 'package:outwego/common/widgets/duck_3d.dart';
+import 'package:outwego/common/widgets/suitcase_view.dart';
 
 void main() {
   for (final level in [0, 4]) {

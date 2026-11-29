@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/utils/passport_stamps.dart';
-import 'package:swipetrip/common/utils/suitcase_progress.dart';
+import 'package:outwego/common/utils/passport_stamps.dart';
+import 'package:outwego/common/utils/suitcase_progress.dart';
 
 PassportStamp _stamp(String city, String country, {bool checkedIn = false}) =>
     PassportStamp(

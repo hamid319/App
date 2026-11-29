@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/features/group/data/receipt_parser.dart';
+import 'package:outwego/features/group/data/receipt_parser.dart';
 
 /// Builds recognised pieces as a recogniser would: one printed row per
 /// list, pieces left to right, rows top to bottom.

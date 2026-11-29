@@ -1,6 +1,6 @@
 # City import
 
-Fills SwipeTrip with curated places. The team decides which cities and
+Fills Out We Go with curated places. The team decides which cities and
 which attractions exist, reviews what was found, then publishes. App users
 never trigger data collection.
 

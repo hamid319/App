@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/utils/day_route.dart';
+import 'package:outwego/common/utils/day_route.dart';
 
 void main() {
   // Places on a line west to east through Berlin, ~1.4 km apart.

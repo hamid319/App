@@ -1,5 +1,5 @@
 ---
-description: Visually verify the running SwipeTrip simulator after code changes
+description: Visually verify the running Out We Go simulator after code changes
 ---
 
 Use the Flutter MCP server to check the running app. Steps:

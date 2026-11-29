@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/widgets/brand_mark.dart';
-import 'package:swipetrip/common/widgets/wordmark.dart';
+import 'package:outwego/common/widgets/brand_mark.dart';
+import 'package:outwego/common/widgets/wordmark.dart';
 
 void main() {
   testWidgets('wordmark shows the duck mark by default', (tester) async {

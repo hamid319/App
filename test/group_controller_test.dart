@@ -2,12 +2,12 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:swipetrip/common/models/user_model.dart';
-import 'package:swipetrip/core/services/firestore_service.dart';
-import 'package:swipetrip/features/auth/logic/auth_controller.dart';
-import 'package:swipetrip/features/group/data/group_repository.dart';
-import 'package:swipetrip/features/group/logic/group_controller.dart';
-import 'package:swipetrip/main_providers.dart';
+import 'package:outwego/common/models/user_model.dart';
+import 'package:outwego/core/services/firestore_service.dart';
+import 'package:outwego/features/auth/logic/auth_controller.dart';
+import 'package:outwego/features/group/data/group_repository.dart';
+import 'package:outwego/features/group/logic/group_controller.dart';
+import 'package:outwego/main_providers.dart';
 
 class _MockFirestoreService extends Mock implements FirestoreService {}
 

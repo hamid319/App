@@ -1,4 +1,4 @@
-# Hybrid AI-Caching Design for SwipeTrip
+# Hybrid AI-Caching Design for Out We Go
 
 This specification outlines the hybrid architecture to solve the high cost of Google Places Enterprise data (descriptions and ratings) while maintaining rich, fast, and translated descriptions on the swipe cards.
 
@@ -51,7 +51,7 @@ The document in `/places/{google_place_id}` will store:
 ## 3. Step-by-Step Flow
 
 1. **Session Start**: Admin starts a travel session for a city.
-2. **Cache Check**: SwipeTrip queries Firestore `places` collection where `cityId == targetCityId`.
+2. **Cache Check**: Out We Go queries Firestore `places` collection where `cityId == targetCityId`.
 3. **Cache Hit**: If 20 places are found, they are returned instantly. **Zero API calls made**.
 4. **Cache Miss**: If < 20 places are found:
    * Call `Nearby Search (New)` requesting **Essentials** fields.

@@ -1,6 +1,6 @@
 {
-  "name": "swipetrip-functions",
-  "description": "Cloud Functions for TripFam: push notifications for trip events.",
+  "name": "outwego-functions",
+  "description": "Cloud Functions for Out We Go: push notifications for trip events.",
   "private": true,
   "main": "index.js",
   "engines": {

@@ -1,11 +1,11 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/sync_status.dart';
-import 'package:swipetrip/common/models/trip_expense.dart';
-import 'package:swipetrip/common/utils/money.dart';
-import 'package:swipetrip/core/errors/user_message.dart';
-import 'package:swipetrip/features/group/data/trip_repository.dart';
-import 'package:swipetrip/l10n/app_localizations_de.dart';
+import 'package:outwego/common/models/sync_status.dart';
+import 'package:outwego/common/models/trip_expense.dart';
+import 'package:outwego/common/utils/money.dart';
+import 'package:outwego/core/errors/user_message.dart';
+import 'package:outwego/features/group/data/trip_repository.dart';
+import 'package:outwego/l10n/app_localizations_de.dart';
 
 void main() {
   late FakeFirebaseFirestore db;

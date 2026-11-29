@@ -1,5 +1,5 @@
 ---
-description: Review Firestore security rules against model field names for SwipeTrip
+description: Review Firestore security rules against model field names for Out We Go
 ---
 
 Read these two files:

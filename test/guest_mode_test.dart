@@ -5,12 +5,12 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/app/routes.dart';
-import 'package:swipetrip/core/services/auth_service.dart';
-import 'package:swipetrip/core/services/firestore_service.dart';
-import 'package:swipetrip/features/auth/logic/auth_controller.dart';
-import 'package:swipetrip/features/profile/data/profile_repository.dart';
-import 'package:swipetrip/main_providers.dart';
+import 'package:outwego/app/routes.dart';
+import 'package:outwego/core/services/auth_service.dart';
+import 'package:outwego/core/services/firestore_service.dart';
+import 'package:outwego/features/auth/logic/auth_controller.dart';
+import 'package:outwego/features/profile/data/profile_repository.dart';
+import 'package:outwego/main_providers.dart';
 
 class _FakeUser implements User {
   _FakeUser(

@@ -3,16 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:swipetrip/app/routes.dart';
-import 'package:swipetrip/app/theme.dart';
-import 'package:swipetrip/common/models/user_model.dart';
-import 'package:swipetrip/core/services/auth_service.dart';
-import 'package:swipetrip/features/auth/logic/auth_controller.dart';
-import 'package:swipetrip/features/auth/ui/login_screen.dart';
-import 'package:swipetrip/features/auth/logic/password_reset_controller.dart';
-import 'package:swipetrip/features/auth/ui/forgot_password_screen.dart';
-import 'package:swipetrip/l10n/l10n.dart';
-import 'package:swipetrip/main_providers.dart';
+import 'package:outwego/app/routes.dart';
+import 'package:outwego/app/theme.dart';
+import 'package:outwego/common/models/user_model.dart';
+import 'package:outwego/core/services/auth_service.dart';
+import 'package:outwego/features/auth/logic/auth_controller.dart';
+import 'package:outwego/features/auth/ui/login_screen.dart';
+import 'package:outwego/features/auth/logic/password_reset_controller.dart';
+import 'package:outwego/features/auth/ui/forgot_password_screen.dart';
+import 'package:outwego/l10n/l10n.dart';
+import 'package:outwego/main_providers.dart';
 
 class _ResetAuthService extends AuthService {
   _ResetAuthService({this.error});

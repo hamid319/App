@@ -1,4 +1,4 @@
-# SwipeTrip Critical Logic Map
+# Out We Go Critical Logic Map
 
 ## Bootstrap, Environment, And Firebase
 

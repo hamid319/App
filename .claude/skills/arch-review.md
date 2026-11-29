@@ -1,5 +1,5 @@
 ---
-description: Check Feature-First Clean Architecture compliance for new/changed files in SwipeTrip
+description: Check Feature-First Clean Architecture compliance for new/changed files in Out We Go
 ---
 
 Run `git diff --name-only HEAD | grep '^lib/'` to get changed files.

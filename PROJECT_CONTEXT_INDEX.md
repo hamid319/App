@@ -1,12 +1,12 @@
-# SwipeTrip Project Context Index
+# Out We Go Project Context Index
 
 ## Purpose
 
-This is the first file a coding agent should read before changing SwipeTrip. It points to the durable sources of truth and gives the fastest route from a task to the code and logic that matter.
+This is the first file a coding agent should read before changing Out We Go. It points to the durable sources of truth and gives the fastest route from a task to the code and logic that matter.
 
-SwipeTrip is a Flutter mobile app for solo and group travel-place discovery. Users swipe through real places, save favorites, and run group sessions where shared matches are calculated from each member's votes.
+Out We Go is a Flutter mobile app for solo and group travel-place discovery. Users swipe through real places, save favorites, and run group sessions where shared matches are calculated from each member's votes.
 
-Older files may call the project Traveller App. Use SwipeTrip for product-facing language.
+Older files may call the project Traveller App. Use Out We Go for product-facing language.
 
 ## Source Of Truth Order
 

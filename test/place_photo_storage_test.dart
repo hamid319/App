@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/place_model.dart';
+import 'package:outwego/common/models/place_model.dart';
 
 void main() {
   test('cache serialization stores photo names without media credentials', () {

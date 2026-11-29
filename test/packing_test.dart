@@ -1,10 +1,10 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/group_model.dart';
-import 'package:swipetrip/common/models/packing.dart';
-import 'package:swipetrip/common/utils/packing_template.dart';
-import 'package:swipetrip/common/utils/suitcase_progress.dart';
-import 'package:swipetrip/features/group/data/packing_repository.dart';
+import 'package:outwego/common/models/group_model.dart';
+import 'package:outwego/common/models/packing.dart';
+import 'package:outwego/common/utils/packing_template.dart';
+import 'package:outwego/common/utils/suitcase_progress.dart';
+import 'package:outwego/features/group/data/packing_repository.dart';
 
 void main() {
   group('suggestedPackingList', () {

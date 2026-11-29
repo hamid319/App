@@ -111,7 +111,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
       );
       await SharePlus.instance.share(ShareParams(
         files: [
-          XFile.fromData(png, mimeType: 'image/png', name: 'tripfam-recap.png'),
+          XFile.fromData(png, mimeType: 'image/png', name: 'outwego-recap.png'),
         ],
         sharePositionOrigin: origin,
       ));

@@ -2,9 +2,9 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/widgets/duck_3d_model.dart';
-import 'package:swipetrip/common/widgets/suitcase_view.dart';
-import 'package:swipetrip/features/group/widgets/trip_created_celebration.dart';
+import 'package:outwego/common/widgets/duck_3d_model.dart';
+import 'package:outwego/common/widgets/suitcase_view.dart';
+import 'package:outwego/features/group/widgets/trip_created_celebration.dart';
 
 void main() {
   test('the trip-created duck scene paints every frame', () {

@@ -5,7 +5,7 @@ import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 /// again and again. Pass it to each CachedNetworkImage(Provider), or a
 /// precached image lands in a different cache.
 final imageCacheManager = CacheManager(Config(
-  'tripfamImages',
+  'outwegoImages',
   stalePeriod: const Duration(days: 60),
   maxNrOfCacheObjects: 1000,
 ));

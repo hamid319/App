@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Raw colour tokens of the SwipeTrip design system. Widgets should not use
+/// Raw colour tokens of the Out We Go design system. Widgets should not use
 /// these directly: read `Theme.of(context).colorScheme` or the
 /// `SwipeColors` theme extension instead, so light and dark both work.
 class AppPalette {
