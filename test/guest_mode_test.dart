@@ -68,7 +68,13 @@ class _FakeAuthService implements AuthService {
   int credentialLinkCalls = 0;
 
   /// Thrown by [linkGuestWithCredential], e.g. credential-already-in-use.
+  /// With [linkErrorOnce] only the first call throws.
   FirebaseAuthException? linkCredentialError;
+  bool linkErrorOnce = false;
+
+  /// Thrown by [signInWithCredential] and [signInWithEmail].
+  FirebaseAuthException? credentialSignInError;
+  FirebaseAuthException? passwordError;
 
   /// The email of the Google/Apple account, and the UID Firebase gives it.
   String socialEmail = 'social@b.com';
@@ -76,6 +82,7 @@ class _FakeAuthService implements AuthService {
 
   @override
   Future<UserCredential> signInWithCredential(AuthCredential credential) async {
+    if (credentialSignInError != null) throw credentialSignInError!;
     _user = _FakeUser(uid: socialUid, isAnonymous: false, email: socialEmail);
     return _FakeUserCredential(_user);
   }
@@ -84,8 +91,15 @@ class _FakeAuthService implements AuthService {
   Future<UserCredential> linkGuestWithCredential(
       AuthCredential credential) async {
     credentialLinkCalls++;
-    if (linkCredentialError != null) throw linkCredentialError!;
-    _user = _FakeUser(uid: _user!.uid, isAnonymous: false, email: socialEmail);
+    final error = linkCredentialError;
+    if (error != null) {
+      if (linkErrorOnce) linkCredentialError = null;
+      throw error;
+    }
+    _user = _FakeUser(
+        uid: _user!.uid,
+        isAnonymous: false,
+        email: _user!.email ?? socialEmail);
     return _FakeUserCredential(_user);
   }
 
@@ -127,6 +141,7 @@ class _FakeAuthService implements AuthService {
 
   @override
   Future<User?> signInWithEmail(String email, String password) async {
+    if (passwordError != null) throw passwordError!;
     _user = _FakeUser(uid: 'existing-uid', isAnonymous: false, email: email);
     return _user;
   }
@@ -351,6 +366,103 @@ void main() {
       final user = container.read(authControllerProvider).value!;
       expect(user.uid, 'social-uid');
       expect(user.isAnonymous, isFalse);
+    });
+
+    test('a guest whose Google email has a password account gets a link offer',
+        () async {
+      final auth = _FakeAuthService()
+        ..linkCredentialError =
+            FirebaseAuthException(code: 'email-already-in-use');
+      final container = makeContainer(auth);
+      await container.read(authControllerProvider.future);
+      social.result = SocialCredential(
+        provider: SocialProvider.google,
+        credential: GoogleAuthProvider.credential(idToken: 't'),
+        email: 'old@b.com',
+      );
+
+      final pending = await container
+          .read(authControllerProvider.notifier)
+          .signInWith(SocialProvider.google);
+
+      expect(pending, isNotNull);
+      expect(pending!.email, 'old@b.com');
+      expect(pending.provider, SocialProvider.google);
+      final state = container.read(authControllerProvider);
+      expect(state.hasError, isFalse);
+      expect(state.value!.isAnonymous, isTrue);
+    });
+
+    test('without a session account-exists also offers the link', () async {
+      final auth = _FakeAuthService(
+          anonymousError: FirebaseAuthException(code: 'operation-not-allowed'))
+        ..credentialSignInError = FirebaseAuthException(
+            code: 'account-exists-with-different-credential',
+            email: 'old@b.com');
+      final container = makeContainer(auth);
+      await container.read(authControllerProvider.future);
+      social.result = apple();
+
+      final pending = await container
+          .read(authControllerProvider.notifier)
+          .signInWith(SocialProvider.apple);
+
+      expect(pending!.email, 'old@b.com');
+      expect(container.read(authControllerProvider).hasError, isFalse);
+    });
+
+    test('the password connects Google to the existing account', () async {
+      await db.collection('users').doc('existing-uid').set({
+        'uid': 'existing-uid',
+        'email': 'old@b.com',
+        'favorites': ['p1'],
+      });
+      final auth = _FakeAuthService()
+        ..linkCredentialError =
+            FirebaseAuthException(code: 'email-already-in-use')
+        ..linkErrorOnce = true;
+      final container = makeContainer(auth);
+      await container.read(authControllerProvider.future);
+      social.result = SocialCredential(
+        provider: SocialProvider.google,
+        credential: GoogleAuthProvider.credential(idToken: 't'),
+        displayName: 'Gina',
+        email: 'old@b.com',
+      );
+      final notifier = container.read(authControllerProvider.notifier);
+      final pending = await notifier.signInWith(SocialProvider.google);
+
+      await notifier.linkWithPassword(pending!, 'secret1');
+
+      final user = container.read(authControllerProvider).value!;
+      expect(auth.credentialLinkCalls, 2);
+      expect(user.uid, 'existing-uid');
+      expect(user.isAnonymous, isFalse);
+      expect(user.favorites, ['p1']);
+      expect(user.displayName, 'Gina');
+    });
+
+    test('a wrong password rethrows and keeps the guest session', () async {
+      final auth = _FakeAuthService()
+        ..linkCredentialError =
+            FirebaseAuthException(code: 'email-already-in-use');
+      final container = makeContainer(auth);
+      await container.read(authControllerProvider.future);
+      social.result = SocialCredential(
+        provider: SocialProvider.google,
+        credential: GoogleAuthProvider.credential(idToken: 't'),
+        email: 'old@b.com',
+      );
+      final notifier = container.read(authControllerProvider.notifier);
+      final pending = await notifier.signInWith(SocialProvider.google);
+      auth.passwordError = FirebaseAuthException(code: 'wrong-password');
+
+      await expectLater(notifier.linkWithPassword(pending!, 'nope'),
+          throwsA(isA<FirebaseAuthException>()));
+
+      final state = container.read(authControllerProvider);
+      expect(state.hasError, isFalse);
+      expect(state.value!.uid, 'guest-uid');
     });
 
     test('closing the sign-in sheet keeps the guest session, no error',

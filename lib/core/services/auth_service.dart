@@ -54,7 +54,9 @@ class AuthService {
 
   /// Turns the signed-in guest into a Google or Apple account, keeping the
   /// UID. Throws `credential-already-in-use` when that Google or Apple
-  /// account already has its own Firebase user.
+  /// account already has its own Firebase user, `email-already-in-use` when
+  /// its email has a password account. Also attaches Google/Apple to a
+  /// signed-in password account.
   Future<UserCredential> linkGuestWithCredential(
       AuthCredential credential) async {
     final user = _auth.currentUser;

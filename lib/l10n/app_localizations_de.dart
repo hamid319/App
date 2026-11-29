@@ -288,6 +288,19 @@ class AppLocalizationsDe extends AppLocalizations {
       'Für diese E-Mail gibt es schon ein Out-We-Go-Konto. Melde dich mit E-Mail und Passwort an.';
 
   @override
+  String get linkAccountTitle => 'Du hast schon ein Konto';
+
+  @override
+  String linkAccountBody(String email, String provider) {
+    return 'Zu $email gibt es schon ein Out-We-Go-Konto mit Passwort. Gib es einmal ein, um $provider zu verbinden. Danach kannst du dich auf beiden Wegen anmelden.';
+  }
+
+  @override
+  String linkAccountButton(String provider) {
+    return '$provider verbinden';
+  }
+
+  @override
   String get signupFailed =>
       'Registrierung fehlgeschlagen. Bitte versuch es noch einmal.';
 
@@ -1690,7 +1703,76 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get tripTabPlan => 'Plan';
+  String get tripTabPlan => 'Übersicht';
+
+  @override
+  String get tripStepsTitle => 'So plant ihr eure Reise';
+
+  @override
+  String tripStepsProgress(int done, int total) {
+    return '$done von $total erledigt';
+  }
+
+  @override
+  String get tripStepSwipeTitle => 'Orte swipen';
+
+  @override
+  String get tripGuideSwipeBody =>
+      'Wischt durch Orte am Reiseziel: nach rechts, wenn dir einer gefällt, nach links, wenn nicht. Was der Gruppe gefällt, landet auf der Wunschliste.';
+
+  @override
+  String get tripStepSwipeButton => 'Jetzt swipen';
+
+  @override
+  String get tripStepFriendsTitle => 'Freunde einladen';
+
+  @override
+  String get tripStepFriendsBody =>
+      'Jeder swipt auf seinem eigenen Handy. Je mehr mitmachen, desto besser passen die Treffer. Alleine geht es auch.';
+
+  @override
+  String get tripStepWishlistTitle => 'Wunschliste füllen';
+
+  @override
+  String get tripStepWishlistBody =>
+      'Sammelt mindestens 3 Orte: durch Swipen, über die Suche oder mit „+ Idee“.';
+
+  @override
+  String get tripStepWishlistButton => 'Orte suchen';
+
+  @override
+  String get tripStepPlanTitle => 'Tagesplan erstellen';
+
+  @override
+  String get tripStepPlanBody =>
+      'Die App verteilt eure Wunschorte auf die Reisetage, mit Route auf der Karte. Danach könnt ihr alles ändern.';
+
+  @override
+  String get tripStepPlanEarly => 'Tagesplan schon jetzt erstellen';
+
+  @override
+  String get tripStepsDoneTitle => 'Reise geplant';
+
+  @override
+  String get tripStepsDoneBody =>
+      'Euer Tagesplan steht. Auf der Karte seht ihr jeden Tag mit Route.';
+
+  @override
+  String get tripStepsOpenMap => 'Zur Karte';
+
+  @override
+  String get tripStepsOptional => 'Optional';
+
+  @override
+  String get tripSectionOnTheWay => 'Für unterwegs';
+
+  @override
+  String get tripPhrasesSubtitle =>
+      'Die wichtigsten Sätze in der Landessprache';
+
+  @override
+  String get tripMapNoPlanBody =>
+      'Hier erscheint euer Tagesplan mit Route, sobald ihr ihn erstellt habt. So kommt ihr dahin:';
 
   @override
   String get tripTabMap => 'Karte';
@@ -1809,12 +1891,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get tripPlanNeedsIdeas => 'Erst Ideen mit Ort sammeln';
-
-  @override
-  String get tripShowDayPlan => 'Tagesplan';
-
-  @override
   String get tripSwipeTitle => 'Ideen per Swipe sammeln';
 
   @override
@@ -1841,10 +1917,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tripNoPlanTitle => 'Noch kein Tagesplan';
-
-  @override
-  String get tripNoPlanBody =>
-      'Sammelt Ideen mit Ort in der Wunschliste und erstellt dann den Plan.';
 
   @override
   String tripDayN(int number) {
@@ -2540,9 +2612,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickPhrases => 'Sätze';
 
   @override
-  String get quickMembers => 'Mitglieder';
-
-  @override
   String wishlistShowAll(int count) {
     return 'Alle anzeigen ($count)';
   }
@@ -2735,31 +2804,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tripJoinedBody =>
       'Deine Leute warten schon. Swipt zusammen und plant eure Reise.';
-
-  @override
-  String tripPackTitle(int percent) {
-    return 'Reise zu $percent % geplant';
-  }
-
-  @override
-  String get tripPackDone => 'Reise fertig geplant. Jetzt nur noch packen!';
-
-  @override
-  String tripPackNext(String step) {
-    return 'Als Nächstes: $step';
-  }
-
-  @override
-  String get tripPackFriends => 'Freunde einladen';
-
-  @override
-  String get tripPackSwipe => 'Orte swipen';
-
-  @override
-  String get tripPackWishlist => '3 Ideen sammeln';
-
-  @override
-  String get tripPackDayPlan => 'Tagesplan erstellen';
 
   @override
   String get suitcaseTitle => 'Deine Ente';

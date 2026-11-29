@@ -1,12 +1,15 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/constants/sizes.dart';
+import '../../../core/errors/user_message.dart';
 import '../../../core/services/social_sign_in_service.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../logic/auth_controller.dart';
+import 'link_account_dialog.dart';
 
 /// "Continue with Apple" (iOS only) and "Continue with Google", then an
 /// "or" divider above the email form. Used on the login and register
@@ -25,8 +28,13 @@ class SocialSignInButtons extends ConsumerWidget {
     final showApple = ref.watch(socialSignInServiceProvider).appleAvailable;
     final dark = Theme.of(context).brightness == Brightness.dark;
 
-    void signIn(SocialProvider provider) =>
-        ref.read(authControllerProvider.notifier).signInWith(provider);
+    Future<void> signIn(SocialProvider provider) async {
+      final pending =
+          await ref.read(authControllerProvider.notifier).signInWith(provider);
+      if (pending != null && context.mounted) {
+        await _linkExistingAccount(context, ref, pending);
+      }
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -68,6 +76,39 @@ class SocialSignInButtons extends ConsumerWidget {
         ),
       ],
     );
+  }
+}
+
+/// The email of a Google/Apple sign-in already has a password account: ask
+/// for that password (again after a wrong one), then connect the two.
+Future<void> _linkExistingAccount(
+    BuildContext context, WidgetRef ref, PendingSocialLink pending) async {
+  String? error;
+  while (true) {
+    if (!context.mounted) return;
+    final password = await showDialog<String>(
+      context: context,
+      builder: (_) => LinkAccountDialog(
+        email: pending.email,
+        providerName: pending.provider.brandName,
+        error: error,
+      ),
+    );
+    if (password == null || !context.mounted) return;
+    try {
+      await ref
+          .read(authControllerProvider.notifier)
+          .linkWithPassword(pending, password);
+      return;
+    } on FirebaseAuthException catch (e) {
+      if (!context.mounted) return;
+      final l10n = context.l10n;
+      error = switch (e.code) {
+        'wrong-password' || 'invalid-credential' => l10n.authWrongPassword,
+        'too-many-requests' => l10n.authTooManyRequests,
+        _ => userMessage(e, fallback: l10n.loginFailed, l10n: l10n),
+      };
+    }
   }
 }
 

@@ -280,6 +280,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'This email already has an Out We Go account. Log in with your email and password.';
 
   @override
+  String get linkAccountTitle => 'You already have an account';
+
+  @override
+  String linkAccountBody(String email, String provider) {
+    return '$email already has an Out We Go account with a password. Enter it once to connect $provider. After that you can sign in either way.';
+  }
+
+  @override
+  String linkAccountButton(String provider) {
+    return 'Connect $provider';
+  }
+
+  @override
   String get signupFailed => 'Sign-up failed. Please try again.';
 
   @override
@@ -1661,7 +1674,75 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripTabPlan => 'Plan';
+  String get tripTabPlan => 'Overview';
+
+  @override
+  String get tripStepsTitle => 'How this trip works';
+
+  @override
+  String tripStepsProgress(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get tripStepSwipeTitle => 'Swipe places';
+
+  @override
+  String get tripGuideSwipeBody =>
+      'Swipe through places at your destination: right if you like one, left if not. Places the group likes land on the wishlist.';
+
+  @override
+  String get tripStepSwipeButton => 'Start swiping';
+
+  @override
+  String get tripStepFriendsTitle => 'Invite friends';
+
+  @override
+  String get tripStepFriendsBody =>
+      'Everyone swipes on their own phone. The more join, the better the matches. Works alone too.';
+
+  @override
+  String get tripStepWishlistTitle => 'Fill the wishlist';
+
+  @override
+  String get tripStepWishlistBody =>
+      'Collect at least 3 places: by swiping, with search or with \"+ Idea\".';
+
+  @override
+  String get tripStepWishlistButton => 'Search places';
+
+  @override
+  String get tripStepPlanTitle => 'Create the day plan';
+
+  @override
+  String get tripStepPlanBody =>
+      'The app spreads your wishlist over the trip days, with a route on the map. You can change everything afterwards.';
+
+  @override
+  String get tripStepPlanEarly => 'Create the day plan now';
+
+  @override
+  String get tripStepsDoneTitle => 'Trip planned';
+
+  @override
+  String get tripStepsDoneBody =>
+      'Your day plan is ready. The map shows each day with its route.';
+
+  @override
+  String get tripStepsOpenMap => 'Open the map';
+
+  @override
+  String get tripStepsOptional => 'Optional';
+
+  @override
+  String get tripSectionOnTheWay => 'For the trip';
+
+  @override
+  String get tripPhrasesSubtitle => 'Key phrases for the local language';
+
+  @override
+  String get tripMapNoPlanBody =>
+      'Your day plan appears here with its route once you have created it. This is how you get there:';
 
   @override
   String get tripTabMap => 'Map';
@@ -1779,12 +1860,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tripPlanNeedsIdeas => 'Add ideas with a place first';
-
-  @override
-  String get tripShowDayPlan => 'Day plan';
-
-  @override
   String get tripSwipeTitle => 'Collect ideas by swiping';
 
   @override
@@ -1811,10 +1886,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripNoPlanTitle => 'No day plan yet';
-
-  @override
-  String get tripNoPlanBody =>
-      'Collect ideas with a place on the wishlist, then build the plan.';
 
   @override
   String tripDayN(int number) {
@@ -2508,9 +2579,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickPhrases => 'Phrases';
 
   @override
-  String get quickMembers => 'Members';
-
-  @override
   String wishlistShowAll(int count) {
     return 'Show all ($count)';
   }
@@ -2701,31 +2769,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tripJoinedBody =>
       'Your people are already waiting. Swipe together and plan your trip.';
-
-  @override
-  String tripPackTitle(int percent) {
-    return 'Trip $percent% planned';
-  }
-
-  @override
-  String get tripPackDone => 'Trip fully planned. Now pack your bags!';
-
-  @override
-  String tripPackNext(String step) {
-    return 'Next: $step';
-  }
-
-  @override
-  String get tripPackFriends => 'invite friends';
-
-  @override
-  String get tripPackSwipe => 'swipe places';
-
-  @override
-  String get tripPackWishlist => 'collect 3 ideas';
-
-  @override
-  String get tripPackDayPlan => 'build the day plan';
 
   @override
   String get suitcaseTitle => 'Your duck';

@@ -25,7 +25,7 @@ import '../logic/trip_controller.dart';
 import '../widgets/idea_sheet.dart';
 import '../widgets/poll_sheet.dart';
 import '../widgets/sync_badge.dart';
-import '../widgets/trip_packing_bar.dart';
+import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_members_sheet.dart';
 import '../widgets/trip_ui.dart';
 
@@ -150,22 +150,12 @@ class _TripDetailScreenState extends ConsumerState<TripDetailScreen> {
           }
           final ideas =
               ref.watch(tripWishlistProvider(widget.groupId)).value ?? const [];
-          final plannable = ideas.where((i) => i.placeId != null).length;
-          return Stack(
-            children: [
-              _PlanBody(group: group, uid: uid, ideas: ideas),
-              BottomFloat(
-                button: FloatingPrimaryButton(
-                  label: plannable == 0
-                      ? l10n.tripPlanNeedsIdeas
-                      : l10n.tripBuildPlan(plannable),
-                  icon: Icons.auto_awesome_rounded,
-                  loading: _building,
-                  onPressed:
-                      plannable == 0 ? null : () => _buildPlan(group, ideas),
-                ),
-              ),
-            ],
+          return _PlanBody(
+            group: group,
+            uid: uid,
+            ideas: ideas,
+            building: _building,
+            onBuildPlan: () => _buildPlan(group, ideas),
           );
         },
       ),
@@ -174,12 +164,19 @@ class _TripDetailScreenState extends ConsumerState<TripDetailScreen> {
 }
 
 class _PlanBody extends ConsumerWidget {
-  const _PlanBody(
-      {required this.group, required this.uid, required this.ideas});
+  const _PlanBody({
+    required this.group,
+    required this.uid,
+    required this.ideas,
+    required this.building,
+    required this.onBuildPlan,
+  });
 
   final GroupModel group;
   final String uid;
   final List<TripIdea> ideas;
+  final bool building;
+  final VoidCallback onBuildPlan;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -250,7 +247,7 @@ class _PlanBody extends ConsumerWidget {
               borderRadius:
                   const BorderRadius.vertical(top: Radius.circular(24)),
             ),
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 120),
+            padding: const EdgeInsets.fromLTRB(16, 20, 16, 40),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -266,27 +263,49 @@ class _PlanBody extends ConsumerWidget {
                 const SizedBox(height: 2),
                 InkWell(
                   onTap: () => showTripMembersSheet(context, group, uid),
-                  child: Text(
-                    subtitle,
-                    style: text.bodyMedium
-                        ?.copyWith(color: scheme.onSurfaceVariant),
+                  child: Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          subtitle,
+                          style: text.bodyMedium
+                              ?.copyWith(color: scheme.onSurfaceVariant),
+                        ),
+                      ),
+                      Icon(Icons.chevron_right_rounded,
+                          size: 18, color: scheme.onSurfaceVariant),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 16),
                 TripSectionControl(
                     groupId: group.groupId, selected: TripSection.plan),
                 const SizedBox(height: 16),
-                _QuickActions(group: group, uid: uid),
-                const SizedBox(height: 20),
-                TripPackingBar(group: group, uid: uid, ideas: ideas.length),
-                const SizedBox(height: 16),
-                InsetGroup(children: [_PackingRow(group: group, uid: uid)]),
-                const SizedBox(height: 16),
                 // During the trip, up top: the passport check-in.
                 if (_canCheckIn(group)) ...[
                   InsetGroup(children: [_CheckInRow(group: group)]),
                   const SizedBox(height: 16),
                 ],
+                // What to do, in order: swipe, wishlist, day plan.
+                TripStepsCard(
+                  group: group,
+                  uid: uid,
+                  ideas: ideas.length,
+                  plannable: ideas.where((i) => i.placeId != null).length,
+                  building: building,
+                  onBuildPlan: onBuildPlan,
+                ),
+                const SizedBox(height: 24),
+                TripSectionHeader(
+                  l10n.tripWishlist,
+                  action: l10n.tripAddIdea,
+                  onAction: () => showIdeaSheet(context, group),
+                ),
+                const SizedBox(height: 8),
+                _AddIdeas(group: group, uid: uid),
+                const SizedBox(height: 8),
+                _Wishlist(group: group, uid: uid, ideas: ideas),
+                const SizedBox(height: 16),
                 for (final poll in polls) ...[
                   _PollCard(group: group, poll: poll, uid: uid),
                   const SizedBox(height: 12),
@@ -299,14 +318,22 @@ class _PlanBody extends ConsumerWidget {
                     label: Text(l10n.tripNewPoll),
                   ),
                 ),
+                const SizedBox(height: 16),
+                TripSectionHeader(l10n.tripSectionOnTheWay),
                 const SizedBox(height: 8),
-                TripSectionHeader(
-                  l10n.tripWishlist,
-                  action: l10n.tripAddIdea,
-                  onAction: () => showIdeaSheet(context, group),
-                ),
-                const SizedBox(height: 8),
-                _Wishlist(group: group, uid: uid, ideas: ideas),
+                InsetGroup(children: [
+                  _PackingRow(group: group, uid: uid),
+                  _ActionRow(
+                    icon: Icons.translate_rounded,
+                    title: l10n.quickPhrases,
+                    subtitle: l10n.tripPhrasesSubtitle,
+                    onTap: () =>
+                        context.push(Uri(path: '/phrases', queryParameters: {
+                      if (group.location != null)
+                        'country': group.location!.countryCode,
+                    }).toString()),
+                  ),
+                ]),
               ],
             ),
           ),
@@ -738,8 +765,10 @@ class _IdeaRow extends ConsumerWidget {
 
 /// Shortcuts under the segments, so they stay in reach however long the
 /// wishlist gets: group swipe, search, day plan, phrasebook and members.
-class _QuickActions extends ConsumerWidget {
-  const _QuickActions({required this.group, required this.uid});
+/// The two ways to add places to the wishlist besides "+ Idea": the
+/// trip's swipe deck (with the number of places left to swipe) and search.
+class _AddIdeas extends ConsumerWidget {
+  const _AddIdeas({required this.group, required this.uid});
 
   final GroupModel group;
   final String uid;
@@ -747,8 +776,8 @@ class _QuickActions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
     final id = group.groupId;
-    final plan = group.tripPlan;
     final places = ref.watch(tripSwipeBadgePlacesProvider(id)).value;
     final mine = (ref.watch(tripSwipesProvider(id)).value ?? const [])
         .where((m) => m.uid == uid)
@@ -759,94 +788,29 @@ class _QuickActions extends ConsumerWidget {
 
     return Row(
       children: [
-        // Open to every member at any time; matches go to the wishlist.
-        _QuickAction(
-          icon: Icons.swipe_rounded,
-          label: l10n.quickSwipe,
-          badge: left,
-          onTap: () => context.push('/trip/$id/swipe'),
-        ),
-        // Add a place the group already settled on, without swiping.
-        _QuickAction(
-          icon: Icons.search_rounded,
-          label: l10n.quickSearch,
-          onTap: () => context.push('/trip/$id/search'),
-        ),
-        if (plan != null && !plan.isEmpty)
-          _QuickAction(
-            icon: Icons.map_outlined,
-            label: l10n.tripShowDayPlan,
-            onTap: () => context.push('/trip/$id/day/0'),
+        Expanded(
+          child: OutlinedButton.icon(
+            onPressed: () => context.push('/trip/$id/swipe'),
+            icon: Badge(
+              isLabelVisible: left > 0,
+              label: Text('$left'),
+              // Brand colour, not alert red: a count, not a warning.
+              backgroundColor: scheme.primary,
+              textColor: scheme.onPrimary,
+              child: const Icon(Icons.swipe_rounded, size: 20),
+            ),
+            label: Text(l10n.quickSwipe),
           ),
-        _QuickAction(
-          icon: Icons.translate_rounded,
-          label: l10n.quickPhrases,
-          onTap: () => context.push(Uri(path: '/phrases', queryParameters: {
-            if (group.location != null) 'country': group.location!.countryCode,
-          }).toString()),
         ),
-        _QuickAction(
-          icon: Icons.group_outlined,
-          label: l10n.quickMembers,
-          onTap: () => showTripMembersSheet(context, group, uid),
+        const SizedBox(width: 8),
+        Expanded(
+          child: OutlinedButton.icon(
+            onPressed: () => context.push('/trip/$id/search'),
+            icon: const Icon(Icons.search_rounded, size: 20),
+            label: Text(l10n.quickSearch),
+          ),
         ),
       ],
-    );
-  }
-}
-
-class _QuickAction extends StatelessWidget {
-  const _QuickAction({
-    required this.icon,
-    required this.label,
-    required this.onTap,
-    this.badge = 0,
-  });
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  /// Places left to swipe; shown on the circle when above zero.
-  final int badge;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Column(
-            children: [
-              Badge(
-                isLabelVisible: badge > 0,
-                label: Text('$badge'),
-                // Brand colour, not alert red: a count, not a warning.
-                backgroundColor: scheme.primary,
-                textColor: scheme.onPrimary,
-                child: Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    color: scheme.surfaceContainerHigh,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(icon, color: scheme.primary),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: text.labelMedium),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

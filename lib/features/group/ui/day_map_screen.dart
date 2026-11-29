@@ -18,8 +18,10 @@ import '../../../common/widgets/places_map.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../core/services/maps_launcher.dart';
 import '../../../l10n/l10n.dart';
+import '../../auth/logic/auth_controller.dart';
 import '../logic/trip_controller.dart';
 import '../widgets/sync_badge.dart';
+import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_ui.dart';
 
 /// One day of the trip plan on a map: numbered stops joined in walking
@@ -207,25 +209,37 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
             final ideas =
                 ref.watch(tripWishlistProvider(widget.groupId)).value ??
                     const [];
-            final plannable = ideas.where((i) => i.placeId != null).length;
+            final text = Theme.of(context).textTheme;
+            final scheme = Theme.of(context).colorScheme;
+            final uid = ref.watch(authControllerProvider).value?.uid ?? '';
+            // Not an error: says what will appear here and how to get there.
             return Stack(
               children: [
-                ErrorView(
-                  icon: Icons.map_outlined,
-                  title: l10n.tripNoPlanTitle,
-                  message: l10n.tripNoPlanBody,
+                ListView(
+                  padding: EdgeInsets.fromLTRB(
+                      16, MediaQuery.paddingOf(context).top + 72, 16, 40),
+                  children: [
+                    Icon(Icons.map_outlined, size: 48, color: scheme.primary),
+                    const SizedBox(height: 12),
+                    Text(l10n.tripNoPlanTitle,
+                        textAlign: TextAlign.center, style: text.headlineSmall),
+                    const SizedBox(height: 8),
+                    Text(l10n.tripMapNoPlanBody,
+                        textAlign: TextAlign.center,
+                        style: text.bodyMedium
+                            ?.copyWith(color: scheme.onSurfaceVariant)),
+                    const SizedBox(height: 24),
+                    TripStepsCard(
+                      group: group,
+                      uid: uid,
+                      ideas: ideas.length,
+                      plannable: ideas.where((i) => i.placeId != null).length,
+                      building: _building,
+                      onBuildPlan: () => _build(group),
+                    ),
+                  ],
                 ),
                 back,
-                BottomFloat(
-                  button: FloatingPrimaryButton(
-                    label: plannable == 0
-                        ? l10n.tripPlanNeedsIdeas
-                        : l10n.tripBuildPlan(plannable),
-                    icon: Icons.auto_awesome_rounded,
-                    loading: _building,
-                    onPressed: plannable == 0 ? null : () => _build(group),
-                  ),
-                ),
               ],
             );
           }
