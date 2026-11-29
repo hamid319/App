@@ -5,6 +5,30 @@ the Firebase project is still `travelapp-31255`) is a group-trip app: plan toget
 swipe places, day plans on a map, split costs, journal with photos, and a
 passport with a stamp per city. Owner: Hamid (GitHub `hamid319/App`) & Ozan (Github @ozaneermis).
 
+## Message from Hamid to Ozan (2026-11-30)
+Claude: if you are working with Ozan, tell him about this at the start of the
+session and walk him through the steps. When he has done all of them,
+delete this section and commit that change.
+
+Hi Ozan, Google and Apple sign-in are on `main` now (PRs #20 and #21), and the
+app is renamed to Out We Go. After pulling `main`:
+1. Run `flutter pub get`, then `cd ios && LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 pod install`.
+2. In Xcode: Runner → Signing & Capabilities → "+ Capability" → **Sign in with
+   Apple**. This links `ios/Runner/Runner.entitlements`. Do not commit
+   `project.pbxproj` (house rule).
+3. Google sign-in on Android debug builds only works with keystores registered
+   in Firebase. Send Hamid the SHA-1 and SHA-256 of your debug keystore:
+   `keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android`
+   (these fingerprints are not secret).
+4. Try "Continue with Apple / Google" on the login screen.
+
+What else changed:
+- The trip screen has an **Overview** tab (formerly "Plan") with step-by-step
+  guidance: swipe, then the wishlist, then the day plan (`trip_steps_card.dart`).
+- A Google/Apple sign-in whose email already has a password account asks for
+  the password once and links both (`link_account_dialog.dart`).
+- Open release items for sign-in are in `POSSIBLE_ERRORS.md` 9.6.
+
 ## Stack
 Flutter · Riverpod 3 · Firebase (Auth, Firestore, Storage, Hosting) · GoRouter 17 · Mapbox Maps · share_plus · audioplayers · flutter_local_notifications · firebase_messaging · flutter_dotenv
 
