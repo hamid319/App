@@ -2,12 +2,12 @@ import 'dart:typed_data';
 
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/group_model.dart';
-import 'package:swipetrip/common/models/journal_entry.dart';
-import 'package:swipetrip/common/models/trip_expense.dart';
-import 'package:swipetrip/common/models/trip_plan.dart';
-import 'package:swipetrip/common/utils/trip_journal.dart';
-import 'package:swipetrip/features/group/data/journal_repository.dart';
+import 'package:outwego/common/models/group_model.dart';
+import 'package:outwego/common/models/journal_entry.dart';
+import 'package:outwego/common/models/trip_expense.dart';
+import 'package:outwego/common/models/trip_plan.dart';
+import 'package:outwego/common/utils/trip_journal.dart';
+import 'package:outwego/features/group/data/journal_repository.dart';
 
 class _FakeStore implements JournalPhotoStore {
   final files = <String>{};

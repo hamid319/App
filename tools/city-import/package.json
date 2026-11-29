@@ -1,5 +1,5 @@
 {
-  "name": "swipetrip-city-import",
+  "name": "outwego-city-import",
   "private": true,
   "type": "module",
   "description": "Curated batch import of cities and places (Wikidata, Wikipedia, Wikimedia Commons) into Firestore and Cloudflare R2.",

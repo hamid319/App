@@ -1,4 +1,4 @@
-# TripFam Cloud Functions
+# Out We Go Cloud Functions
 
 Push notifications for trip events (Firebase Cloud Messaging). The texts,
 the match rule and the token clean-up live in `push.js`; `index.js` wires

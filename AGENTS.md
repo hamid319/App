@@ -1,4 +1,4 @@
-# SwipeTrip Agent Rules
+# Out We Go Agent Rules
 
 ## Startup Workflow
 

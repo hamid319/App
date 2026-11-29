@@ -5,14 +5,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:swipetrip/common/models/interest.dart';
-import 'package:swipetrip/common/models/place_model.dart';
-import 'package:swipetrip/common/utils/opening_hours_format.dart';
-import 'package:swipetrip/common/utils/place_type_labels.dart';
-import 'package:swipetrip/features/home/logic/home_feed_controller.dart';
-import 'package:swipetrip/features/swipe/data/places_repository.dart';
-import 'package:swipetrip/features/swipe/logic/swipe_controller.dart';
-import 'package:swipetrip/l10n/app_localizations_de.dart';
+import 'package:outwego/common/models/interest.dart';
+import 'package:outwego/common/models/place_model.dart';
+import 'package:outwego/common/utils/opening_hours_format.dart';
+import 'package:outwego/common/utils/place_type_labels.dart';
+import 'package:outwego/features/home/logic/home_feed_controller.dart';
+import 'package:outwego/features/swipe/data/places_repository.dart';
+import 'package:outwego/features/swipe/logic/swipe_controller.dart';
+import 'package:outwego/l10n/app_localizations_de.dart';
 
 class _MockDb extends Mock implements FirebaseFirestore {}
 

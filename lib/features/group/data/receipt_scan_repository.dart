@@ -14,7 +14,7 @@ class ReceiptNotReadableException implements Exception {}
 /// text goes through [parseReceipt].
 class ReceiptScanRepository {
   ReceiptScanRepository({MethodChannel? channel})
-      : _channel = channel ?? const MethodChannel('tripfam/text_recognition');
+      : _channel = channel ?? const MethodChannel('outwego/text_recognition');
 
   final MethodChannel _channel;
 

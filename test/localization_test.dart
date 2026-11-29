@@ -5,8 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:swipetrip/app/locale_controller.dart';
-import 'package:swipetrip/core/services/preferences_service.dart';
+import 'package:outwego/app/locale_controller.dart';
+import 'package:outwego/core/services/preferences_service.dart';
 
 Map<String, dynamic> _arb(String name) =>
     jsonDecode(File('lib/l10n/$name').readAsStringSync())

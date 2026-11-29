@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/app/theme.dart';
-import 'package:swipetrip/core/services/maps_launcher.dart';
-import 'package:swipetrip/features/places/widgets/maps_app_sheet.dart';
-import 'package:swipetrip/l10n/l10n.dart';
+import 'package:outwego/app/theme.dart';
+import 'package:outwego/core/services/maps_launcher.dart';
+import 'package:outwego/features/places/widgets/maps_app_sheet.dart';
+import 'package:outwego/l10n/l10n.dart';
 
 void main() {
   group('MapsLauncher URLs', () {

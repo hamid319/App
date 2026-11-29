@@ -180,7 +180,7 @@ class _PassportScreenState extends ConsumerState<PassportScreen>
       await SharePlus.instance.share(ShareParams(
         files: [
           XFile.fromData(png,
-              mimeType: 'image/png', name: 'tripfam-passport.png'),
+              mimeType: 'image/png', name: 'outwego-passport.png'),
         ],
         sharePositionOrigin: origin,
       ));

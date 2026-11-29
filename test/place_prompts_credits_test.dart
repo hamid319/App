@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/app/theme.dart';
-import 'package:swipetrip/common/models/photo_credit.dart';
-import 'package:swipetrip/common/models/place_model.dart';
-import 'package:swipetrip/common/models/place_prompt.dart';
-import 'package:swipetrip/features/places/widgets/photo_credits.dart';
-import 'package:swipetrip/features/places/widgets/prompt_tile.dart';
-import 'package:swipetrip/l10n/l10n.dart';
+import 'package:outwego/app/theme.dart';
+import 'package:outwego/common/models/photo_credit.dart';
+import 'package:outwego/common/models/place_model.dart';
+import 'package:outwego/common/models/place_prompt.dart';
+import 'package:outwego/features/places/widgets/photo_credits.dart';
+import 'package:outwego/features/places/widgets/prompt_tile.dart';
+import 'package:outwego/l10n/l10n.dart';
 
 Map<String, dynamic> _place(Map<String, dynamic> extra) => {
       'id': 'p1',

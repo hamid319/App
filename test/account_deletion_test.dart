@@ -4,12 +4,13 @@ import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:swipetrip/common/models/user_model.dart';
-import 'package:swipetrip/core/services/auth_service.dart';
-import 'package:swipetrip/features/auth/data/account_deletion_repository.dart';
-import 'package:swipetrip/features/auth/logic/account_deletion_controller.dart';
-import 'package:swipetrip/features/auth/logic/auth_controller.dart';
-import 'package:swipetrip/main_providers.dart';
+import 'package:outwego/common/models/user_model.dart';
+import 'package:outwego/core/services/auth_service.dart';
+import 'package:outwego/core/services/social_sign_in_service.dart';
+import 'package:outwego/features/auth/data/account_deletion_repository.dart';
+import 'package:outwego/features/auth/logic/account_deletion_controller.dart';
+import 'package:outwego/features/auth/logic/auth_controller.dart';
+import 'package:outwego/main_providers.dart';
 
 const me = 'me';
 
@@ -70,8 +71,7 @@ void main() {
       (await db.collection(path).get()).docs.length;
 
   group('leaveAllTrips', () {
-    test('an owner with other members hands the trip to members[0]',
-        () async {
+    test('an owner with other members hands the trip to members[0]', () async {
       await seedGroup('g1',
           members: [me, 'early', 'late'], owner: me, code: 'ABC123');
       await db.collection('groups/g1/expenses').doc('e1').set({
@@ -88,8 +88,8 @@ void main() {
       // Expenses stay so the others' balances are still right.
       expect(await count('groups/g1/expenses'), 1);
       // The invite stays usable, without the leaving owner's name.
-      final invite = (await db.collection('inviteCodes').doc('ABC123').get())
-          .data();
+      final invite =
+          (await db.collection('inviteCodes').doc('ABC123').get()).data();
       expect(invite!['groupId'], 'g1');
       expect(invite.containsKey('ownerName'), isFalse);
     });
@@ -190,14 +190,22 @@ void main() {
     late _FakeAuthService auth;
     late _RecordingRepository deletion;
     late _FakeAuthController authController;
+    late _FakeSocialSignIn social;
     late ProviderContainer container;
 
-    void setUpWith({required DateTime lastSignIn, bool anonymous = false}) {
-      auth = _FakeAuthService(_user(lastSignIn: lastSignIn, anonymous: anonymous));
+    void setUpWith({
+      required DateTime lastSignIn,
+      bool anonymous = false,
+      String? provider,
+    }) {
+      auth = _FakeAuthService(_user(
+          lastSignIn: lastSignIn, anonymous: anonymous, provider: provider));
       deletion = _RecordingRepository();
       authController = _FakeAuthController();
+      social = _FakeSocialSignIn();
       container = ProviderContainer(overrides: [
         authServiceProvider.overrideWithValue(auth),
+        socialSignInServiceProvider.overrideWithValue(social),
         accountDeletionRepositoryProvider.overrideWithValue(deletion),
         authControllerProvider.overrideWith(() => authController),
       ]);
@@ -218,8 +226,7 @@ void main() {
       expect(auth.deleted, isFalse);
     });
 
-    test('with the password: re-login, data, Auth user, then logout',
-        () async {
+    test('with the password: re-login, data, Auth user, then logout', () async {
       setUpWith(lastSignIn: DateTime.now().subtract(const Duration(days: 3)));
 
       final outcome = await controller().deleteAccount(password: 'secret');
@@ -235,15 +242,15 @@ void main() {
       setUpWith(lastSignIn: DateTime.now().subtract(const Duration(days: 3)));
       auth.reauthError = FirebaseAuthException(code: 'invalid-credential');
 
-      await expectLater(controller().deleteAccount(password: 'nope'),
+      await expectLater(
+          controller().deleteAccount(password: 'nope'),
           throwsA(isA<Exception>().having(
               (e) => e.toString(), 'message', contains('Wrong password'))));
       expect(deletion.calls, isEmpty);
       expect(auth.deleted, isFalse);
     });
 
-    test('requires-recent-login from Firebase asks for the password',
-        () async {
+    test('requires-recent-login from Firebase asks for the password', () async {
       setUpWith(lastSignIn: DateTime.now());
       auth.deleteError = FirebaseAuthException(code: 'requires-recent-login');
 
@@ -266,6 +273,87 @@ void main() {
       expect(auth.deleted, isTrue);
       expect(authController.logouts, 1);
     });
+
+    test('an Apple account confirms with Apple first, even after a fresh login',
+        () async {
+      setUpWith(lastSignIn: DateTime.now(), provider: 'apple.com');
+
+      final outcome = await controller().deleteAccount();
+
+      expect(outcome, AccountDeletionOutcome.needsReauthentication);
+      expect(controller().reauthProvider, SocialProvider.apple);
+      expect(deletion.calls, isEmpty);
+      expect(auth.deleted, isFalse);
+    });
+
+    test('Apple: re-login, revoke the Apple token, delete, logout', () async {
+      setUpWith(lastSignIn: DateTime.now(), provider: 'apple.com');
+      social.result = SocialCredential(
+        provider: SocialProvider.apple,
+        credential: OAuthProvider('apple.com').credential(idToken: 't'),
+        appleAuthorizationCode: 'code-1',
+      );
+
+      final outcome = await controller().deleteAccount(reauthenticate: true);
+
+      expect(outcome, AccountDeletionOutcome.deleted);
+      expect(auth.reauthCredentials, hasLength(1));
+      expect(auth.revokedCodes, ['code-1']);
+      expect(deletion.calls, [me]);
+      expect(auth.deleted, isTrue);
+      expect(authController.logouts, 1);
+    });
+
+    test('a failed Apple revoke does not stop the deletion', () async {
+      setUpWith(lastSignIn: DateTime.now(), provider: 'apple.com');
+      auth.revokeError = FirebaseAuthException(code: 'invalid-credential');
+      social.result = SocialCredential(
+        provider: SocialProvider.apple,
+        credential: OAuthProvider('apple.com').credential(idToken: 't'),
+        appleAuthorizationCode: 'code-1',
+      );
+
+      final outcome = await controller().deleteAccount(reauthenticate: true);
+
+      expect(outcome, AccountDeletionOutcome.deleted);
+      expect(auth.deleted, isTrue);
+    });
+
+    test('a Google account after a fresh login is deleted right away',
+        () async {
+      setUpWith(lastSignIn: DateTime.now(), provider: 'google.com');
+
+      final outcome = await controller().deleteAccount();
+
+      expect(outcome, AccountDeletionOutcome.deleted);
+      expect(social.calls, 0);
+      expect(auth.deleted, isTrue);
+    });
+
+    test('a Google account after an old login asks to confirm with Google',
+        () async {
+      setUpWith(
+          lastSignIn: DateTime.now().subtract(const Duration(days: 3)),
+          provider: 'google.com');
+
+      expect(await controller().deleteAccount(),
+          AccountDeletionOutcome.needsReauthentication);
+      expect(controller().reauthProvider, SocialProvider.google);
+      expect(deletion.calls, isEmpty);
+    });
+
+    test('closing the Google sheet deletes nothing', () async {
+      setUpWith(
+          lastSignIn: DateTime.now().subtract(const Duration(days: 3)),
+          provider: 'google.com');
+
+      final outcome = await controller().deleteAccount(reauthenticate: true);
+
+      expect(outcome, AccountDeletionOutcome.canceled);
+      expect(social.calls, 1);
+      expect(deletion.calls, isEmpty);
+      expect(auth.deleted, isFalse);
+    });
   });
 }
 
@@ -277,7 +365,13 @@ class _MockReference extends Mock implements Reference {}
 
 class _MockMetadata extends Mock implements UserMetadata {}
 
-User _user({required DateTime lastSignIn, bool anonymous = false}) {
+class _MockUserInfo extends Mock implements UserInfo {}
+
+User _user({
+  required DateTime lastSignIn,
+  bool anonymous = false,
+  String? provider,
+}) {
   final metadata = _MockMetadata();
   when(() => metadata.lastSignInTime).thenReturn(lastSignIn);
   final user = _MockUser();
@@ -285,6 +379,9 @@ User _user({required DateTime lastSignIn, bool anonymous = false}) {
   when(() => user.isAnonymous).thenReturn(anonymous);
   when(() => user.email).thenReturn(anonymous ? null : 'me@example.com');
   when(() => user.metadata).thenReturn(metadata);
+  final info = _MockUserInfo();
+  when(() => info.providerId).thenReturn(provider ?? 'password');
+  when(() => user.providerData).thenReturn(anonymous ? [] : [info]);
   return user;
 }
 
@@ -293,9 +390,22 @@ class _FakeAuthService extends AuthService {
 
   final User user;
   final reauthPasswords = <String>[];
+  final reauthCredentials = <AuthCredential>[];
+  final revokedCodes = <String>[];
   FirebaseAuthException? reauthError;
   FirebaseAuthException? deleteError;
+  FirebaseAuthException? revokeError;
   bool deleted = false;
+
+  @override
+  Future<void> reauthenticateWithCredential(AuthCredential credential) async =>
+      reauthCredentials.add(credential);
+
+  @override
+  Future<void> revokeAppleToken(String authorizationCode) async {
+    if (revokeError != null) throw revokeError!;
+    revokedCodes.add(authorizationCode);
+  }
 
   @override
   User? get currentUser => deleted ? null : user;
@@ -328,4 +438,15 @@ class _FakeAuthController extends AuthController {
 
   @override
   Future<void> logout() async => logouts++;
+}
+
+class _FakeSocialSignIn extends SocialSignInService {
+  SocialCredential? result;
+  int calls = 0;
+
+  @override
+  Future<SocialCredential?> signIn(SocialProvider provider) async {
+    calls++;
+    return result;
+  }
 }

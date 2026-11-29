@@ -9,8 +9,8 @@ import 'locale_controller.dart';
 import 'theme_mode_controller.dart';
 import '../l10n/l10n.dart';
 
-class SwipeTripApp extends ConsumerWidget {
-  const SwipeTripApp({super.key});
+class OutWeGoApp extends ConsumerWidget {
+  const OutWeGoApp({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);

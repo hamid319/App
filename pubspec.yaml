@@ -1,5 +1,5 @@
-name: swipetrip
-description: TripFam - plan trips together, swipe places, share costs.
+name: outwego
+description: Out We Go - plan trips together, swipe places, share costs.
 publish_to: 'none'
 version: 1.0.0+2
 
@@ -39,6 +39,10 @@ dependencies:
   firebase_app_check: ^0.4.1+2
   flutter_cache_manager: ^3.4.1
   firebase_crashlytics: ^5.0.5
+  google_sign_in: ^7.2.0
+  sign_in_with_apple: ^8.2.0
+  crypto: ^3.0.8
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:

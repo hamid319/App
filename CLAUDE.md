@@ -1,7 +1,7 @@
-# TripFam — Agent Context
+# Out We Go — Agent Context
 
-TripFam (formerly SwipeTrip; the Dart package is still `swipetrip`, the
-Firebase project `travelapp-31255`) is a group-trip app: plan together,
+Out We Go (formerly SwipeTrip, then TripFam; the Dart package is `outwego`,
+the Firebase project is still `travelapp-31255`) is a group-trip app: plan together,
 swipe places, day plans on a map, split costs, journal with photos, and a
 passport with a stamp per city. Owner: Hamid (GitHub `hamid319/App`) & Ozan (Github @ozaneermis).
 
@@ -138,7 +138,8 @@ Mapbox, costs (edit/delete), offline mode, journal with photos and trip
 recap, stamp book (EN "Stamps", DE "Stempelheft"), GPS check-in on site and sharing (profile), the trip's group
 swipe deck with super-like, one veto per member and matches on the
 wishlist, password reset, onboarding, dark mode, account deletion, iOS
-privacy manifest.
+privacy manifest, sign-in with Google (iOS + Android) and Apple (iOS only;
+`core/services/social_sign_in_service.dart`, a guest is linked in place).
 
 Not started or open:
 - FCM push on iOS: needs the Apple Developer account, an APNs key in the
@@ -199,7 +200,7 @@ Add any new dev shortcut there too.
 ## Architecture map
 `docs/architecture-map.html` (open in a browser): every system as a station,
 every user journey (sign-up, new trip, invite, swipe, receipt scan, near-me,
-journal, city import, hidden-gem tip, day plan, login) as an animated line.
+journal, city import, hidden-gem tip, day plan, login, Google/Apple sign-in) as an animated line.
 When you add a system or change a journey, update its `S` / `LINES` entries there too.
 
 ## Review skills

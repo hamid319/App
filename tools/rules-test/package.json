@@ -1,5 +1,5 @@
 {
-  "name": "tripfam-rules-test",
+  "name": "outwego-rules-test",
   "description": "Firestore security rules tests; run inside the Firestore emulator.",
   "private": true,
   "type": "module",

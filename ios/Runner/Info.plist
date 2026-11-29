@@ -8,6 +8,19 @@
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>MBXAccessToken</key>
 		<string>$(MAPBOX_ACCESS_TOKEN)</string>
+		<key>GIDClientID</key>
+		<string>531891096536-u0efoccsrk04dso8k3hdauhkdl4bi463.apps.googleusercontent.com</string>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.531891096536-u0efoccsrk04dso8k3hdauhkdl4bi463</string>
+				</array>
+			</dict>
+		</array>
 		<key>CFBundleDisplayName</key>
 		<string>Out We Go</string>
 		<key>CFBundleExecutable</key>

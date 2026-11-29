@@ -14,6 +14,7 @@ import '../../../common/widgets/ticket.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../core/services/link_launcher.dart';
+import '../../../core/services/social_sign_in_service.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/push_settings_controller.dart';
@@ -448,10 +449,12 @@ class _DeleteAccountTile extends ConsumerWidget {
     final controller = ref.read(accountDeletionControllerProvider.notifier);
 
     String? password;
+    var reauthenticate = false;
     while (true) {
       final AccountDeletionOutcome outcome;
       try {
-        outcome = await controller.deleteAccount(password: password);
+        outcome = await controller.deleteAccount(
+            password: password, reauthenticate: reauthenticate);
       } catch (e) {
         messenger.showSnackBar(SnackBar(
           content: Text(
@@ -464,10 +467,50 @@ class _DeleteAccountTile extends ConsumerWidget {
         router.go('/onboarding');
         return;
       }
-      if (!context.mounted) return;
+      if (outcome == AccountDeletionOutcome.canceled || !context.mounted) {
+        return;
+      }
+      if (outcome == AccountDeletionOutcome.needsReauthentication) {
+        final provider = controller.reauthProvider;
+        if (provider == null) return;
+        if (await _askReauthentication(context, provider) != true) return;
+        reauthenticate = true;
+        continue;
+      }
       password = await _askPassword(context);
       if (password == null || password.isEmpty) return;
     }
+  }
+
+  /// Google and Apple accounts have no password: they confirm in the Google
+  /// or Apple sheet that opens after this dialog.
+  Future<bool?> _askReauthentication(
+      BuildContext context, SocialProvider provider) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final name = provider.brandName;
+    return showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.deleteAccountReauthTitle),
+        content: Text(l10n.deleteAccountReauthBody(name)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: scheme.error,
+              foregroundColor: scheme.onError,
+              minimumSize: const Size(96, 44),
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.deleteAccountReauthButton(name)),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<bool?> _confirm(BuildContext context) {

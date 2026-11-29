@@ -8,7 +8,7 @@ import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 /// android/local.properties (a string resource the Android SDK reads
 /// itself, so Android is assumed set up). Never put the token in Dart code.
 class MapsAvailability {
-  static const _channel = MethodChannel('swipetrip/maps');
+  static const _channel = MethodChannel('outwego/maps');
 
   Future<bool> isConfigured() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return true;

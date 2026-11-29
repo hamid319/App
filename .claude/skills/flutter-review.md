@@ -1,5 +1,5 @@
 ---
-description: Review changed Dart files against SwipeTrip project rules
+description: Review changed Dart files against Out We Go project rules
 ---
 
 Run `git diff --name-only HEAD | grep '\.dart$' | grep '^lib/'` to get changed files. Read each file. Check the rules below and output a markdown table.

@@ -38,7 +38,7 @@ Future<void> bootstrapApp({
         // frame does not wait for it.
         unawaited(_activateAppCheck());
       })();
-  (runApplication ?? runApp)(const ProviderScope(child: SwipeTripApp()));
+  (runApplication ?? runApp)(const ProviderScope(child: OutWeGoApp()));
 }
 
 /// Offline use of the trip screens: keeps Firestore's cache on with a set

@@ -18,7 +18,7 @@ val localProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.swipetrip.app"
+    namespace = "com.hozanstudio.outwego"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 

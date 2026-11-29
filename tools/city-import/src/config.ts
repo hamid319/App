@@ -1,5 +1,5 @@
 export const USER_AGENT =
-  "SwipeTrip-CityImport/1.0 (https://github.com/hamid319/App; curated city import)";
+  "OutWeGo-CityImport/1.0 (https://github.com/hamid319/App; curated city import)";
 
 /** Defaults; cities.json can override radiusKm per city. */
 export const DEFAULTS = Object.freeze({

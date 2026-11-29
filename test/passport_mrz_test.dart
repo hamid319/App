@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/utils/passport_mrz.dart';
+import 'package:outwego/common/utils/passport_mrz.dart';
 
 void main() {
   test('ICAO check digit matches the specimen', () {

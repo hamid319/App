@@ -32,6 +32,8 @@ String userMessage(
       case 'email-already-in-use':
       case 'credential-already-in-use':
         return l10n.errorEmailInUse;
+      case 'account-exists-with-different-credential':
+        return l10n.authAccountExistsOtherMethod;
       case 'invalid-email':
         return l10n.emailInvalid;
       case 'weak-password':

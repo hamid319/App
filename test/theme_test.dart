@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:swipetrip/app/theme_mode_controller.dart';
-import 'package:swipetrip/core/constants/colors.dart';
-import 'package:swipetrip/core/services/preferences_service.dart';
+import 'package:outwego/app/theme_mode_controller.dart';
+import 'package:outwego/core/constants/colors.dart';
+import 'package:outwego/core/services/preferences_service.dart';
 
 void main() {
   group('ThemeModeController', () {

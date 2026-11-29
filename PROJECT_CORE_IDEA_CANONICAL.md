@@ -1,20 +1,20 @@
-# SwipeTrip Core Idea
+# Out We Go Core Idea
 
 ## Product Summary
 
-SwipeTrip is a mobile travel-discovery app for deciding where to go and what to see. It replaces long lists, scattered reviews, and group indecision with a simple swipe flow: users see place cards, swipe right to like, swipe left to pass, and build a practical shortlist of places they actually want to visit.
+Out We Go is a mobile travel-discovery app for deciding where to go and what to see. It replaces long lists, scattered reviews, and group indecision with a simple swipe flow: users see place cards, swipe right to like, swipe left to pass, and build a practical shortlist of places they actually want to visit.
 
 The core product promise is:
 
 > Discover travel spots by swiping, alone or with friends, until you find places worth visiting.
 
-The app is currently also referred to in older project files as Traveller App. The product-facing brand direction is SwipeTrip.
+The app is currently also referred to in older project files as Traveller App. The product-facing brand direction is Out We Go.
 
 ## Problem We Are Solving
 
 Trip planning often breaks down at the decision stage. One person wants museums, another wants viewpoints, another wants food or local experiences, and the group gets stuck comparing lists instead of making a decision.
 
-SwipeTrip turns that problem into a fast mobile workflow:
+Out We Go turns that problem into a fast mobile workflow:
 
 - Show users concrete places instead of abstract suggestions.
 - Let each person react quickly with like or pass.
@@ -24,7 +24,7 @@ SwipeTrip turns that problem into a fast mobile workflow:
 
 ## Target Users
 
-SwipeTrip is built for mobile-first travelers who need lightweight decision support:
+Out We Go is built for mobile-first travelers who need lightweight decision support:
 
 - Friends planning weekends, city breaks, or group trips.
 - Couples choosing what to visit together.
@@ -87,7 +87,7 @@ Group matches are the product outcome. They answer: "Which places did enough of 
 
 ## What We Are Not Building
 
-SwipeTrip is not trying to be:
+Out We Go is not trying to be:
 
 - A flight or hotel booking app.
 - A full itinerary planner.

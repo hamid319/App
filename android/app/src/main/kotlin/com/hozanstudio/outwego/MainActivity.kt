@@ -1,4 +1,4 @@
-package com.swipetrip.app
+package com.hozanstudio.outwego
 
 import android.net.Uri
 import com.google.mlkit.vision.common.InputImage
@@ -14,7 +14,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         // Receipt scan: Google ML Kit text recognition with the bundled
         // model, entirely on the device; the photo stays here.
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "tripfam/text_recognition")
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "outwego/text_recognition")
             .setMethodCallHandler { call, result ->
                 if (call.method != "recognize") {
                     result.notImplemented()

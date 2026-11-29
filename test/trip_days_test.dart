@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/group_model.dart';
-import 'package:swipetrip/common/utils/day_route.dart';
-import 'package:swipetrip/common/utils/trip_days.dart';
+import 'package:outwego/common/models/group_model.dart';
+import 'package:outwego/common/utils/day_route.dart';
+import 'package:outwego/common/utils/trip_days.dart';
 
 void main() {
   test('tripDays covers both ends and is capped', () {

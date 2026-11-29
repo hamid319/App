@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:swipetrip/app/push_watcher.dart';
-import 'package:swipetrip/common/models/group_model.dart';
-import 'package:swipetrip/core/services/push_service.dart';
-import 'package:swipetrip/main_providers.dart';
+import 'package:outwego/app/push_watcher.dart';
+import 'package:outwego/common/models/group_model.dart';
+import 'package:outwego/core/services/push_service.dart';
+import 'package:outwego/main_providers.dart';
 
 class _FakePush extends PushService {
   final registered = <String>[];

@@ -1,4 +1,4 @@
-// SwipeTrip city import: the curated catalog (catalog.json) placed on
+// Out We Go city import: the curated catalog (catalog.json) placed on
 // OpenStreetMap and enriched from Wikidata, Wikipedia and Commons.
 //
 //   npm run collect -- [--city pt_lisbon]   Wikidata/Wikipedia/Commons -> out/<cityId>.json

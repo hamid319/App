@@ -1,8 +1,8 @@
-# SwipeTrip Canonical Architecture
+# Out We Go Canonical Architecture
 
 ## Purpose
 
-This document is the current architectural source of truth for SwipeTrip, also called Traveller App in older files. It explains what the app is trying to build, how the current codebase is organized, how the main data flows work, and which technical risks can block the project.
+This document is the current architectural source of truth for Out We Go, also called Traveller App in older files. It explains what the app is trying to build, how the current codebase is organized, how the main data flows work, and which technical risks can block the project.
 
 This is a documentation-only snapshot based on local project docs, codebase-memory-mcp graph inspection, and direct source inspection. It does not claim that `flutter analyze` passes, because the local shell used for this review did not have `flutter` on `PATH`.
 

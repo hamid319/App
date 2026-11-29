@@ -1,7 +1,7 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/place_review.dart';
-import 'package:swipetrip/features/places/data/review_repository.dart';
+import 'package:outwego/common/models/place_review.dart';
+import 'package:outwego/features/places/data/review_repository.dart';
 
 void main() {
   late FakeFirebaseFirestore db;

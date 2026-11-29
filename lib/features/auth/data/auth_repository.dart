@@ -17,6 +17,18 @@ class AuthRepository {
   Future<User?> upgradeGuest(String email, String password) =>
       _authService.linkGuestWithEmail(email, password);
 
+  Future<UserCredential> signInWithCredential(AuthCredential credential) =>
+      _authService.signInWithCredential(credential);
+
+  Future<UserCredential> upgradeGuestWithCredential(AuthCredential credential) =>
+      _authService.linkGuestWithCredential(credential);
+
+  Future<void> reauthenticateWithCredential(AuthCredential credential) =>
+      _authService.reauthenticateWithCredential(credential);
+
+  Future<void> revokeAppleToken(String authorizationCode) =>
+      _authService.revokeAppleToken(authorizationCode);
+
   Future<void> sendPasswordReset(String email, {String? languageCode}) =>
       _authService.sendPasswordResetEmail(email, languageCode: languageCode);
 

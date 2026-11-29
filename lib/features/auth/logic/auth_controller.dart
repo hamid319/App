@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../common/models/user_model.dart';
+import '../../../core/services/social_sign_in_service.dart';
 import '../../../features/profile/data/profile_repository.dart';
 import '../data/auth_repository.dart';
 import '../../../main_providers.dart';
@@ -17,6 +18,7 @@ class AuthController extends AsyncNotifier<UserModel?> {
   late final AuthRepository _authRepo;
   late final ProfileRepository _profileRepo;
   StreamSubscription<User?>? _authSubscription;
+  bool _socialSignInRunning = false;
 
   @override
   Future<UserModel?> build() async {
@@ -31,6 +33,10 @@ class AuthController extends AsyncNotifier<UserModel?> {
       // Delay state update to avoid modifying provider during widget build
       unawaited(Future.microtask(() async {
         if (firebaseUser != null) {
+          // signInWith sets the state itself once the profile (and Apple's
+          // one-time name) is saved; hydrating earlier would mirror an empty
+          // name to publicProfiles.
+          if (_socialSignInRunning) return;
           final current = state.value;
           if (current != null &&
               current.uid == firebaseUser.uid &&
@@ -168,9 +174,89 @@ class AuthController extends AsyncNotifier<UserModel?> {
     }
   }
 
+  /// Signs in (or up) with Google or Apple. One button does both, like most
+  /// apps: the first sign-in creates the account.
+  ///
+  /// A guest is upgraded in place (UID, favorites and trips kept). When that
+  /// Google/Apple account already has an Out We Go account, it signs into
+  /// that one instead and the guest's data stays behind, as with [login].
+  /// Closing the Google/Apple sheet restores the previous state, no error.
+  Future<void> signInWith(SocialProvider provider) async {
+    final previous = state;
+    state = const AsyncLoading();
+    _socialSignInRunning = true;
+    try {
+      final social =
+          await ref.read(socialSignInServiceProvider).signIn(provider);
+      if (social == null) {
+        state = previous;
+        return;
+      }
+
+      final current = _authRepo.firebaseUser;
+      if (current != null && current.isAnonymous) {
+        try {
+          final linked =
+              await _authRepo.upgradeGuestWithCredential(social.credential);
+          final user = linked.user!;
+          await _saveSocialName(user, social);
+          // Merge so the guest's favorites and groups survive the upgrade.
+          await _profileRepo.upsertUserProfile(user.uid, {
+            'email': user.email ?? social.email ?? '',
+            'displayName': user.displayName ?? social.displayName,
+          });
+          state = AsyncData(await _hydrate(user));
+          return;
+        } on FirebaseAuthException catch (e) {
+          if (e.code != 'credential-already-in-use') rethrow;
+          // Apple's nonce allows one use; Firebase hands back a fresh one.
+          final signedIn = await _authRepo
+              .signInWithCredential(e.credential ?? social.credential);
+          state = AsyncData(await _finishSocialSignIn(signedIn.user!, social));
+          return;
+        }
+      }
+
+      final signedIn = await _authRepo.signInWithCredential(social.credential);
+      state = AsyncData(await _finishSocialSignIn(signedIn.user!, social));
+    } catch (e, st) {
+      state = AsyncError(e, st);
+    } finally {
+      _socialSignInRunning = false;
+    }
+  }
+
+  Future<UserModel> _finishSocialSignIn(
+      User user, SocialCredential social) async {
+    await _saveSocialName(user, social);
+    // Creates /users/{uid} on the first sign-in; no-op afterwards.
+    await _profileRepo.ensureUserProfile(UserModel(
+      uid: user.uid,
+      email: user.email ?? social.email ?? '',
+      displayName: user.displayName ?? social.displayName,
+      createdAt: DateTime.now(),
+    ));
+    return _hydrate(user);
+  }
+
+  /// Apple gives the name only once, so it goes into the Auth profile right
+  /// away. An existing name (set by the user or by Google) is kept.
+  Future<void> _saveSocialName(User user, SocialCredential social) async {
+    final name = social.displayName;
+    if (name == null || name.isEmpty) return;
+    if (user.displayName != null && user.displayName!.isNotEmpty) return;
+    try {
+      await _authRepo.updateDisplayName(name);
+      await user.reload();
+    } catch (e) {
+      debugPrint('Could not set display name: $e');
+    }
+  }
+
   /// Signs out and drops straight back into a fresh guest session.
   Future<void> logout() async {
     await ref.read(pushServiceProvider).unregister();
+    await ref.read(socialSignInServiceProvider).signOut();
     await _authRepo.logout();
     state = const AsyncData(null);
     final guest = await _startGuestSession();

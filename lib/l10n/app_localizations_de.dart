@@ -276,6 +276,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Anmeldung fehlgeschlagen. Bitte versuch es noch einmal.';
 
   @override
+  String continueWithProvider(String provider) {
+    return 'Weiter mit $provider';
+  }
+
+  @override
+  String get orDivider => 'oder';
+
+  @override
+  String get authAccountExistsOtherMethod =>
+      'Für diese E-Mail gibt es schon ein Out-We-Go-Konto. Melde dich mit E-Mail und Passwort an.';
+
+  @override
   String get signupFailed =>
       'Registrierung fehlgeschlagen. Bitte versuch es noch einmal.';
 
@@ -2077,6 +2089,19 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get deleteAccountPasswordBody =>
       'Gib zur Sicherheit noch einmal dein Passwort ein, um dein Konto zu löschen.';
+
+  @override
+  String get deleteAccountReauthTitle => 'Bestätige, dass du es bist';
+
+  @override
+  String deleteAccountReauthBody(String provider) {
+    return 'Bestätige zur Sicherheit noch einmal mit $provider. Danach wird dein Konto sofort gelöscht.';
+  }
+
+  @override
+  String deleteAccountReauthButton(String provider) {
+    return 'Mit $provider bestätigen';
+  }
 
   @override
   String get deleteAccountInProgress => 'Dein Konto wird gelöscht …';

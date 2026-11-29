@@ -1,8 +1,8 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/core/errors/user_message.dart';
-import 'package:swipetrip/l10n/app_localizations_de.dart';
-import 'package:swipetrip/l10n/app_localizations_en.dart';
+import 'package:outwego/core/errors/user_message.dart';
+import 'package:outwego/l10n/app_localizations_de.dart';
+import 'package:outwego/l10n/app_localizations_en.dart';
 
 void main() {
   final en = AppLocalizationsEn();

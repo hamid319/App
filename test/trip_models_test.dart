@@ -1,11 +1,11 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/group_model.dart';
-import 'package:swipetrip/common/models/trip_expense.dart';
-import 'package:swipetrip/common/models/trip_idea.dart';
-import 'package:swipetrip/common/models/trip_plan.dart';
-import 'package:swipetrip/common/models/trip_poll.dart';
-import 'package:swipetrip/common/models/user_model.dart';
+import 'package:outwego/common/models/group_model.dart';
+import 'package:outwego/common/models/trip_expense.dart';
+import 'package:outwego/common/models/trip_idea.dart';
+import 'package:outwego/common/models/trip_plan.dart';
+import 'package:outwego/common/models/trip_poll.dart';
+import 'package:outwego/common/models/user_model.dart';
 
 void main() {
   final created = DateTime(2026, 10, 20, 12);

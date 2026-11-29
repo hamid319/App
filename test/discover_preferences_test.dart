@@ -3,11 +3,11 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:swipetrip/common/models/interest.dart';
-import 'package:swipetrip/common/models/place_model.dart';
-import 'package:swipetrip/core/constants/popular_cities.dart';
-import 'package:swipetrip/core/services/preferences_service.dart';
-import 'package:swipetrip/features/swipe/logic/discover_preferences_controller.dart';
+import 'package:outwego/common/models/interest.dart';
+import 'package:outwego/common/models/place_model.dart';
+import 'package:outwego/core/constants/popular_cities.dart';
+import 'package:outwego/core/services/preferences_service.dart';
+import 'package:outwego/features/swipe/logic/discover_preferences_controller.dart';
 
 PlaceModel _place(List<String> types) => PlaceModel(
       id: types.join('-'),

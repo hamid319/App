@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/app/account_gate.dart';
-import 'package:swipetrip/common/models/user_model.dart';
-import 'package:swipetrip/features/auth/logic/auth_controller.dart';
-import 'package:swipetrip/l10n/app_localizations.dart';
+import 'package:outwego/app/account_gate.dart';
+import 'package:outwego/common/models/user_model.dart';
+import 'package:outwego/features/auth/logic/auth_controller.dart';
+import 'package:outwego/l10n/app_localizations.dart';
 
 class _StaticAuth extends AuthController {
   _StaticAuth(this.user);

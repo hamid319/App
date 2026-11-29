@@ -1,8 +1,8 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/trip_expense.dart';
-import 'package:swipetrip/common/models/trip_plan.dart';
-import 'package:swipetrip/features/group/data/trip_repository.dart';
+import 'package:outwego/common/models/trip_expense.dart';
+import 'package:outwego/common/models/trip_plan.dart';
+import 'package:outwego/features/group/data/trip_repository.dart';
 
 void main() {
   late FakeFirebaseFirestore db;

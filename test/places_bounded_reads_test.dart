@@ -5,7 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:swipetrip/features/swipe/data/places_repository.dart';
+import 'package:outwego/features/swipe/data/places_repository.dart';
 
 class _MockDb extends Mock implements FirebaseFirestore {}
 

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Interactive architecture map. Open in a browser. Keep stations (S) and journeys (LINES) in sync with the code. -->
-<title>TripFam Netzplan</title>
+<title>Out We Go Netzplan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -105,14 +105,14 @@ code { font: 500 13px var(--mono); overflow-wrap: anywhere; }
 <div class="wrap">
   <header>
     <div>
-      <h1>So fährt <span>TripFam</span></h1>
+      <h1>So fährt <span>Out We Go</span></h1>
       <p class="sub">Jede Station ist ein System, jede Linie ein Ablauf in der App. Wähl eine Aktion und fahr sie Schritt für Schritt ab: Die grünen Pfeile zeigen, was in welcher Reihenfolge angesprochen wird. Tipp auf eine Station, um zu sehen, was sie macht und was sie kostet.</p>
     </div>
     <div class="stamps" id="stamps">Stationen besucht <b>0/23</b></div>
   </header>
   <nav class="lines" id="lines" aria-label="Linien"></nav>
   <div class="grid">
-    <div class="map"><svg id="map" viewBox="0 0 1200 720" role="img" aria-label="Netzplan der TripFam-Systeme"></svg></div>
+    <div class="map"><svg id="map" viewBox="0 0 1200 720" role="img" aria-label="Netzplan der Out-We-Go-Systeme"></svg></div>
     <div class="panel">
       <section class="card" id="ride" aria-live="polite"></section>
       <section class="card" id="info"></section>
@@ -138,7 +138,7 @@ const S = {
   repo:     { x: 418, y: 370, n: "Datenzugriff", t: "Repositories", what: "Der einzige Teil der App, der mit der Datenbank spricht. So bleibt klar, wo gelesen und geschrieben wird, und das hält die Kosten im Griff.", where: "Auf dem Handy.", cost: ["free", "gratis"], code: "lib/features/*/data" },
   local:    { x: 418, y: 500, n: "Auf dem Gerät", t: "Cache + Einstellungen", what: "Zwischenspeicher für den Offline-Modus, Sprache, Dark Mode, Heimatstadt und die Banner-Pause.", where: "Auf dem Handy, verlässt es nie.", cost: ["free", "gratis"], code: "lib/core/services" },
   sensors:  { x: 418, y: 620, n: "Kamera & GPS", t: "Handy-Hardware", what: "Standort für „in der Nähe“ und den Stempel-Check-in, Kamera für Kassenzettel und Tagebuch.", where: "Im Handy.", cost: ["free", "gratis"], code: "lib/core/services" },
-  auth:     { x: 680, y: 150, n: "Login", t: "Firebase Auth", what: "Prüft E-Mail und Passwort. Wir sehen Passwörter nie. Auch Gäste bekommen hier eine anonyme Kennung.", where: "Google Cloud.", cost: ["free", "gratis"], code: "lib/features/auth", note: "Gratis bis 50.000 aktive Nutzer im Monat." },
+  auth:     { x: 680, y: 150, n: "Login", t: "Firebase Auth", what: "Prüft E-Mail und Passwort oder die Bestätigung von Google bzw. Apple. Wir sehen Passwörter nie. Auch Gäste bekommen hier eine anonyme Kennung.", where: "Google Cloud.", cost: ["free", "gratis"], code: "lib/features/auth", note: "Gratis bis 50.000 aktive Nutzer im Monat." },
   appcheck: { x: 864, y: 150, n: "Türsteher", t: "App Check", what: "Lässt nur unsere echte App an die KI. Sonst könnte jemand unseren Zugang kopieren und auf unsere Kosten benutzen.", where: "Google Cloud.", cost: ["free", "gratis"], code: "lib/main.dart" },
   gemini:   { x: 864, y: 260, n: "Gemini KI", t: "Firebase AI Logic", what: "Liest Kassenzettel Zeile für Zeile aus und übersetzt Fotos im Sprachführer.", where: "Google Cloud.", cost: ["pay", "pro Nutzung"], code: "lib/features/group (Kosten)", note: "Kostet pro Scan einen kleinen Betrag, darum der Türsteher." },
   firestore:{ x: 700, y: 330, r: 20, n: "Datenbank", t: "Firestore", what: "Das Herz: Nutzer, Reisen, Stimmen, Ausgaben, Tagebuch, Orte und Kacheln. Jedes Lesen und Schreiben wird gezählt.", where: "Google Cloud.", cost: ["cheap", "pro Lesen/Schreiben"], code: "firestore.rules", note: "Größter Kostenhebel. Deshalb Kacheln statt tausender Einzel-Orte." },
@@ -148,7 +148,7 @@ const S = {
   mapbox:   { x: 1080, y: 150, n: "Mapbox", t: "Karten", what: "Zeichnet alle Karten in der App: Tagespläne, Favoriten-Karte.", where: "Mapbox-Server.", cost: ["cheap", "Gratis-Kontingent"], code: "lib/common/widgets/places_map.dart" },
   r2:       { x: 1080, y: 300, n: "Ortsfotos", t: "Cloudflare R2", what: "Die Fotos aller Orte, vom Import-Tool verkleinert. Abrufen kostet nichts.", where: "Cloudflare.", cost: ["free", "fast gratis"], code: "tools/city-import", note: "Rund 2 GB von 10 GB Gratis-Speicher." },
   fcm:      { x: 1080, y: 450, n: "Push-Zustellung", t: "Apple & Google", what: "Apple und Google bringen Push-Nachrichten aufs Handy. Android läuft, iPhone braucht noch den Apple-Developer-Account.", where: "Apple und Google.", cost: ["free", "gratis"], code: "lib/core/services" },
-  friends:  { x: 1080, y: 600, n: "Mitreisende", t: "die anderen Handys", what: "Die TripFam-Apps deiner Freunde. Sie sehen Stimmen, Ausgaben und Tagebuch der gemeinsamen Reise.", where: "Deren Handys.", cost: ["free", "gratis"], code: "" },
+  friends:  { x: 1080, y: 600, n: "Mitreisende", t: "die anderen Handys", what: "Die Out-We-Go-Apps deiner Freunde. Sie sehen Stimmen, Ausgaben und Tagebuch der gemeinsamen Reise.", where: "Deren Handys.", cost: ["free", "gratis"], code: "" },
   photosrc: null,
 };
 delete S.photosrc;
@@ -253,6 +253,13 @@ const LINES = [
     ["firestore", "Dein Profil wird geladen: Name, Favoriten, Reisen."],
     ["local", "Einiges wird auf dem Handy gemerkt, damit es offline geht."],
     ["ui", "Du bist drin."] ] },
+  { id: "social", c: "--l-login", n: "Mit Google/Apple", steps: [
+    ["ui", "Du tippst „Weiter mit Apple“ (nur iPhone) oder „Weiter mit Google“."],
+    ["logic", "Das Handy zeigt das Apple- bzw. Google-Fenster; du bestätigst dort. Wir sehen kein Passwort."],
+    ["auth", "Firebase prüft die Bestätigung. Beim ersten Mal entsteht dein Konto; warst du Gast, wird der Gast zum Konto und behält alles."],
+    ["repo", "Der Datenzugriff legt beim ersten Mal dein Profil an (Apple schickt den Namen nur dieses eine Mal)."],
+    ["firestore", "Dein Profil wird geladen oder neu gespeichert."],
+    ["ui", "Du landest bei „Reisen“."] ] },
 ];
 
 const NS = "http://www.w3.org/2000/svg";

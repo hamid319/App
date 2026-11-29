@@ -4,16 +4,16 @@ import 'package:mocktail/mocktail.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:swipetrip/app/theme.dart';
-import 'package:swipetrip/common/models/calendar_trip.dart';
-import 'package:swipetrip/common/models/group_model.dart';
-import 'package:swipetrip/common/utils/trip_dates.dart';
-import 'package:swipetrip/core/constants/popular_cities.dart';
-import 'package:swipetrip/core/services/calendar_service.dart';
-import 'package:swipetrip/core/services/firestore_service.dart';
-import 'package:swipetrip/features/group/data/group_repository.dart';
-import 'package:swipetrip/features/group/widgets/calendar_trip_sheet.dart';
-import 'package:swipetrip/l10n/l10n.dart';
+import 'package:outwego/app/theme.dart';
+import 'package:outwego/common/models/calendar_trip.dart';
+import 'package:outwego/common/models/group_model.dart';
+import 'package:outwego/common/utils/trip_dates.dart';
+import 'package:outwego/core/constants/popular_cities.dart';
+import 'package:outwego/core/services/calendar_service.dart';
+import 'package:outwego/core/services/firestore_service.dart';
+import 'package:outwego/features/group/data/group_repository.dart';
+import 'package:outwego/features/group/widgets/calendar_trip_sheet.dart';
+import 'package:outwego/l10n/l10n.dart';
 
 class _MockFirestoreService extends Mock implements FirestoreService {}
 

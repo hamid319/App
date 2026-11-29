@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/common/models/place_search_entry.dart';
-import 'package:swipetrip/features/home/logic/place_search_controller.dart';
+import 'package:outwego/common/models/place_search_entry.dart';
+import 'package:outwego/features/home/logic/place_search_controller.dart';
 
 void main() {
   const entries = [

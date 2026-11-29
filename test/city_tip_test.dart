@@ -1,7 +1,7 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:swipetrip/features/home/data/city_tip_repository.dart';
-import 'package:swipetrip/features/home/logic/city_tip_controller.dart';
+import 'package:outwego/features/home/data/city_tip_repository.dart';
+import 'package:outwego/features/home/logic/city_tip_controller.dart';
 
 void main() {
   test('banner shows when never paused or after the pause', () {

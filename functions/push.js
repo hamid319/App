@@ -37,7 +37,7 @@ function textsFor(lang) {
 }
 
 function tripTitle(group) {
-  return group?.groupName || group?.location?.cityName || 'TripFam';
+  return group?.groupName || group?.location?.cityName || 'Out We Go';
 }
 
 function formatAmount(cents, currency, lang) {
