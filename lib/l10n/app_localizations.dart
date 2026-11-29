@@ -3152,6 +3152,36 @@ abstract class AppLocalizations {
   /// **'Optional'**
   String get tripStepsOptional;
 
+  /// No description provided for @tripStepPlanNeedsDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your travel dates first, otherwise everything lands on one day.'**
+  String get tripStepPlanNeedsDates;
+
+  /// No description provided for @tripStepPlanOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Create it for one day anyway'**
+  String get tripStepPlanOneDay;
+
+  /// No description provided for @swipeHintTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How swiping works'**
+  String get swipeHintTitle;
+
+  /// No description provided for @swipeHintBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right or tap ♥ if you like a place, left or ✕ if not. ★ is a super-like. Tap the card for details.'**
+  String get swipeHintBody;
+
+  /// No description provided for @swipeHintGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get swipeHintGotIt;
+
   /// No description provided for @tripSectionOnTheWay.
   ///
   /// In en, this message translates to:
@@ -4745,7 +4775,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripCreatedBody.
   ///
   /// In en, this message translates to:
-  /// **'{city} is your next stop. Invite your people and plan it together.'**
+  /// **'{city} is your next stop. Start by swiping places, then invite your people to plan it together.'**
   String tripCreatedBody(String city);
 
   /// No description provided for @tripCreatedOpen.

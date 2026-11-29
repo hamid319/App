@@ -752,6 +752,11 @@
   "tripStepsDoneBody": "Your day plan is ready. The map shows each day with its route.",
   "tripStepsOpenMap": "Open the map",
   "tripStepsOptional": "Optional",
+  "tripStepPlanNeedsDates": "Set your travel dates first, otherwise everything lands on one day.",
+  "tripStepPlanOneDay": "Create it for one day anyway",
+  "swipeHintTitle": "How swiping works",
+  "swipeHintBody": "Swipe right or tap ♥ if you like a place, left or ✕ if not. ★ is a super-like. Tap the card for details.",
+  "swipeHintGotIt": "Got it",
   "tripSectionOnTheWay": "For the trip",
   "tripPhrasesSubtitle": "Key phrases for the local language",
   "tripMapNoPlanBody": "Your day plan appears here with its route once you have created it. This is how you get there:",
@@ -1348,7 +1353,7 @@
   "cityTipThanks": "Thanks! We'll take a look at your tip.",
   "cityTipSaveError": "Your tip could not be sent. Please try again.",
   "tripCreatedTitle": "Your trip is on!",
-  "tripCreatedBody": "{city} is your next stop. Invite your people and plan it together.",
+  "tripCreatedBody": "{city} is your next stop. Start by swiping places, then invite your people to plan it together.",
   "@tripCreatedBody": {
     "placeholders": {"city": {"type": "String"}}
   },

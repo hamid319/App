@@ -1735,6 +1735,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripStepsOptional => 'Optional';
 
   @override
+  String get tripStepPlanNeedsDates =>
+      'Set your travel dates first, otherwise everything lands on one day.';
+
+  @override
+  String get tripStepPlanOneDay => 'Create it for one day anyway';
+
+  @override
+  String get swipeHintTitle => 'How swiping works';
+
+  @override
+  String get swipeHintBody =>
+      'Swipe right or tap ♥ if you like a place, left or ✕ if not. ★ is a super-like. Tap the card for details.';
+
+  @override
+  String get swipeHintGotIt => 'Got it';
+
+  @override
   String get tripSectionOnTheWay => 'For the trip';
 
   @override
@@ -2757,7 +2774,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tripCreatedBody(String city) {
-    return '$city is your next stop. Invite your people and plan it together.';
+    return '$city is your next stop. Start by swiping places, then invite your people to plan it together.';
   }
 
   @override

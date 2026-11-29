@@ -9,6 +9,7 @@ import '../../../core/constants/sizes.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import 'trip_members_sheet.dart';
+import 'trip_next_steps.dart';
 import 'trip_ui.dart';
 
 /// "How this trip works": the planning steps in order (swipe, fill the
@@ -57,6 +58,7 @@ class TripStepsCard extends ConsumerWidget {
       TripPackStep.dayPlan,
     ];
     final current = core.where((s) => !steps[s]!).firstOrNull;
+    final needsDates = group.tripStart == null && group.ownerUid == uid;
     final done = core.where((s) => steps[s]!).length;
 
     if (current == null) {
@@ -84,6 +86,13 @@ class TripStepsCard extends ConsumerWidget {
             l10n.tripStepWishlistButton,
             () => context.push('/trip/$id/search'),
           ),
+        // Without dates the plan has a single day; the owner sets them first.
+        TripPackStep.dayPlan when needsDates => (
+            l10n.tripStepPlanTitle,
+            l10n.tripStepPlanNeedsDates,
+            l10n.tripStepDates,
+            () => pickTripDates(context, ref, group),
+          ),
         TripPackStep.dayPlan => (
             l10n.tripStepPlanTitle,
             l10n.tripStepPlanBody,
@@ -109,9 +118,13 @@ class TripStepsCard extends ConsumerWidget {
         onPressed: onPressed,
         loading: isCurrent && s == TripPackStep.dayPlan && building,
         // Ideas with a place can be planned before the wishlist has three.
-        early: isCurrent && s == TripPackStep.wishlist && plannable > 0
-            ? (l10n.tripStepPlanEarly, onBuildPlan)
-            : null,
+        early: !isCurrent || plannable == 0
+            ? null
+            : s == TripPackStep.wishlist && !needsDates
+                ? (l10n.tripStepPlanEarly, onBuildPlan)
+                : s == TripPackStep.dayPlan && needsDates
+                    ? (l10n.tripStepPlanOneDay, onBuildPlan)
+                    : null,
       );
     }
 

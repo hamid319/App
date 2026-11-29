@@ -62,14 +62,17 @@ const _poll = TripPoll(
 
 Future<void> _pump(WidgetTester tester,
     {Locale locale = const Locale('en'),
-    List<MemberSwipes> swipes = const []}) async {
+    List<MemberSwipes> swipes = const [],
+    GroupModel? group,
+    List<TripIdea>? ideas}) async {
   await tester.binding.setSurfaceSize(const Size(390, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(ProviderScope(
     overrides: [
       authControllerProvider.overrideWith(_StaticAuth.new),
-      userGroupsProvider.overrideWith((ref) => Stream.value([_group])),
-      tripIdeasProvider.overrideWith((ref, id) => Stream.value(_ideas)),
+      userGroupsProvider.overrideWith((ref) => Stream.value([group ?? _group])),
+      tripIdeasProvider
+          .overrideWith((ref, id) => Stream.value(ideas ?? _ideas)),
       tripPollsProvider.overrideWith((ref, id) => Stream.value([_poll])),
       tripSwipesProvider.overrideWith((ref, id) => Stream.value(swipes)),
       tripSwipeBadgePlacesProvider.overrideWith((ref, id) async => const []),
@@ -143,6 +146,39 @@ void main() {
     expect(find.text('Search places'), findsOneWidget);
     // One idea has a place, so the plan can be built before there are 3.
     expect(find.text('Create the day plan now'), findsOneWidget);
+  });
+
+  testWidgets('without dates the owner sets them before the day plan',
+      (tester) async {
+    await _pump(
+      tester,
+      group: GroupModel(
+        groupId: 'g1',
+        groupName: 'Weekend trip',
+        members: const ['me', 'lea'],
+        ownerUid: 'me',
+        invite: const GroupInvite(code: 'ABC123'),
+      ),
+      ideas: [
+        for (final i in [1, 2, 3])
+          TripIdea(
+            id: 'i$i',
+            placeId: 'p$i',
+            title: 'Place $i',
+            addedBy: 'me',
+            likedBy: const ['me'],
+            createdAt: DateTime(2026, 10, i),
+          ),
+      ],
+      swipes: const [
+        MemberSwipes(uid: 'me', votes: {'p1': SwipeVote.like}),
+      ],
+    );
+
+    expect(find.text('2 of 3 done'), findsOneWidget);
+    expect(find.text('Set the dates'), findsWidgets);
+    expect(find.text('Create it for one day anyway'), findsOneWidget);
+    expect(find.text('Build day plan from 3 ideas'), findsNothing);
   });
 
   testWidgets('German texts', (tester) async {

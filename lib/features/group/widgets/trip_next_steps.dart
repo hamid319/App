@@ -33,20 +33,21 @@ class TripNextSteps extends ConsumerWidget {
           title: l10n.tripStepDates,
           subtitle: l10n.tripStepDatesBody,
           done: group.tripStart != null,
-          onTap: () => _pickDates(context, ref),
+          onTap: () => pickTripDates(context, ref, group),
         ),
+      // Swiping first, as in the trip overview's steps.
+      _Step(
+        icon: Icons.swipe_rounded,
+        title: l10n.tripStepSwipe,
+        subtitle: l10n.tripStepSwipeBody,
+        onTap: () => context.push('/trip/$id/swipe'),
+      ),
       _Step(
         icon: Icons.person_add_alt_1_outlined,
         title: l10n.tripInviteFriends,
         subtitle: l10n.tripStepInviteBody,
         done: group.members.length > 1,
         onTap: () => copyTripInvite(context, group),
-      ),
-      _Step(
-        icon: Icons.swipe_rounded,
-        title: l10n.tripStepSwipe,
-        subtitle: l10n.tripStepSwipeBody,
-        onTap: () => context.push('/trip/$id/swipe'),
       ),
       _Step(
         icon: Icons.luggage_outlined,
@@ -76,29 +77,32 @@ class TripNextSteps extends ConsumerWidget {
       ],
     );
   }
+}
 
-  Future<void> _pickDates(BuildContext context, WidgetRef ref) async {
-    final l10n = context.l10n;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final picked = await showDateRangePicker(
-      context: context,
-      firstDate: today,
-      lastDate: today.add(const Duration(days: 730)),
-    );
-    if (picked == null || !context.mounted) return;
-    try {
-      await ref
-          .read(groupControllerProvider.notifier)
-          .setTripDates(group.groupId, picked.start, picked.end);
-    } catch (e) {
-      if (context.mounted) {
-        showTripSnack(
-          context,
-          userMessage(e, fallback: l10n.errorSaveDates, l10n: l10n),
-          error: true,
-        );
-      }
+/// Lets the owner pick the trip dates (they set the countdown and how many
+/// days the day plan has).
+Future<void> pickTripDates(
+    BuildContext context, WidgetRef ref, GroupModel group) async {
+  final l10n = context.l10n;
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final picked = await showDateRangePicker(
+    context: context,
+    firstDate: today,
+    lastDate: today.add(const Duration(days: 730)),
+  );
+  if (picked == null || !context.mounted) return;
+  try {
+    await ref
+        .read(groupControllerProvider.notifier)
+        .setTripDates(group.groupId, picked.start, picked.end);
+  } catch (e) {
+    if (context.mounted) {
+      showTripSnack(
+        context,
+        userMessage(e, fallback: l10n.errorSaveDates, l10n: l10n),
+        error: true,
+      );
     }
   }
 }
