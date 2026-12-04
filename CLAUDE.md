@@ -197,6 +197,8 @@ Not started or open:
   Firebase console, and the Push Notifications + Background Modes (remote
   notifications) capabilities in Xcode. Android push is built.
 - Affiliate links (GetYourGuide/Viator, check their terms first)
+  and switch the Play Console trader status to "trader" before they
+  ship (`POSSIBLE_ERRORS.md` 9.7)
 - Untested by the owner: account deletion (throwaway account), offline mode,
   a real web-invite join with a second account, sound and haptics on a real
   iPhone, the Android runtime
