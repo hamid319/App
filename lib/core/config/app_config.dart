@@ -1,10 +1,11 @@
 class AppConfig {
   static const String appName = 'Out We Go';
 
-  /// Web invite page (Firebase Hosting, web_invite/). Friends open
-  /// `$inviteBaseUrl/<CODE>` and join without the app. Switch to the own
-  /// domain once it is connected to Hosting.
-  static const String inviteBaseUrl = 'https://travelapp-31255.web.app/join';
+  /// Web invite page (Firebase Hosting site `travelapp-31255`, web_invite/,
+  /// custom domain join.outwego.de). Friends open `$inviteBaseUrl/<CODE>`
+  /// and join without the app. Older links on travelapp-31255.web.app/join/
+  /// keep working.
+  static const String inviteBaseUrl = 'https://join.outwego.de';
 
   /// Full privacy policy on outwego.de (Firebase Hosting site `outwego`,
   /// web_site/public). Settings → Privacy links to it.

@@ -50,8 +50,8 @@ What else changed:
   domain on Hosting site `travelapp-31255`, CNAME `join` at Hostinger,
   added to Auth's authorized domains). The page already accepts both
   `/<CODE>` and `/join/<CODE>`; old `travelapp-31255.web.app/join/…` links
-  keep working. Hamid switches `AppConfig.inviteBaseUrl` once the SSL
-  certificate is live. Nothing to do for you.
+  keep working. Since 2026-12-04 the app sends the new links
+  (`AppConfig.inviteBaseUrl`). Nothing to do for you.
 
 ## Stack
 Flutter · Riverpod 3 · Firebase (Auth, Firestore, Storage, Hosting) · GoRouter 17 · Mapbox Maps · share_plus · audioplayers · flutter_local_notifications · firebase_messaging · flutter_dotenv
