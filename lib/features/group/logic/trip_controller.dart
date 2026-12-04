@@ -241,8 +241,7 @@ class TripActions extends Notifier<void> {
   /// is near it. Returns null when checked in, else the distance in km.
   Future<int?> checkIn(GroupModel trip) async {
     final uid = _uid;
-    final pos =
-        await ref.read(locationServiceProvider).getCurrentLocation(real: true);
+    final pos = await ref.read(locationServiceProvider).getCurrentLocation();
     final km = _km(pos, trip.location!);
     if (km > AppConfig.checkInRadiusKm) return km.round();
     _checkIn(uid, trip.location!);
@@ -259,8 +258,7 @@ class TripActions extends Notifier<void> {
       return const [];
     }
     if (!await Geolocator.isLocationServiceEnabled()) return const [];
-    final pos =
-        await ref.read(locationServiceProvider).getCurrentLocation(real: true);
+    final pos = await ref.read(locationServiceProvider).getCurrentLocation();
     final near = [
       for (final t in trips)
         if (_km(pos, t.location!) <= AppConfig.checkInRadiusKm) t,

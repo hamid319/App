@@ -17,6 +17,8 @@ import '../../swipe/logic/swipe_controller.dart';
 import '../../swipe/widgets/discover_filters.dart';
 import '../logic/home_feed_controller.dart';
 import '../widgets/city_tip_banner.dart';
+import '../../../core/services/location_service.dart';
+import '../widgets/location_needed.dart';
 import '../widgets/place_ticket_tile.dart';
 
 /// Width and height of a slider ticket.
@@ -442,6 +444,12 @@ class _FeedError extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
+    if (error case LocationUnavailable(:final problem)) {
+      return LocationNeeded(
+        problem: problem,
+        onRetry: () => refreshHomeFeed(ref),
+      );
+    }
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSizes.space32),

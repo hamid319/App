@@ -1206,6 +1206,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get changePlace => 'Ort ändern';
 
   @override
+  String get locationNeededTitle => 'Wo bist du gerade?';
+
+  @override
+  String get locationNeededDenied =>
+      'Du hast deinen Standort nicht freigegeben. Wähl eine Stadt, um dort Orte zu sehen, oder gib den Standort frei.';
+
+  @override
+  String get locationNeededServicesOff =>
+      'Die Ortungsdienste sind auf diesem Gerät aus. Wähl eine Stadt oder schalte sie ein.';
+
+  @override
+  String get locationNeededNoFix =>
+      'Wir konnten deinen Standort gerade nicht finden. Wähl eine Stadt oder versuch es noch einmal.';
+
+  @override
+  String get locationPickCity => 'Stadt wählen';
+
+  @override
+  String get locationAllow => 'Standort freigeben';
+
+  @override
+  String get locationTurnOn => 'Ortungsdienste einschalten';
+
+  @override
   String get inviteCodeTitle => 'Einladungscode';
 
   @override

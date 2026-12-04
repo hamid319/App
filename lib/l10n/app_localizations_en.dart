@@ -1180,6 +1180,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changePlace => 'Change place';
 
   @override
+  String get locationNeededTitle => 'Where are you right now?';
+
+  @override
+  String get locationNeededDenied =>
+      'You haven\'t shared your location. Pick a city to see places there, or allow location access.';
+
+  @override
+  String get locationNeededServicesOff =>
+      'Location services are off on this device. Pick a city, or turn them on.';
+
+  @override
+  String get locationNeededNoFix =>
+      'We couldn\'t find your location just now. Pick a city, or try again.';
+
+  @override
+  String get locationPickCity => 'Pick a city';
+
+  @override
+  String get locationAllow => 'Allow location';
+
+  @override
+  String get locationTurnOn => 'Turn on location';
+
+  @override
   String get inviteCodeTitle => 'Invite code';
 
   @override

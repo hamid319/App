@@ -36,16 +36,6 @@ class AppConfig {
   // How close to a trip's city (its centre) a passport check-in counts.
   static const double checkInRadiusKm = 40;
 
-  // Location used when GPS is denied or fails: Berlin, a curated city.
-  // Switch to Hamburg (53.5511, 9.9937) once Hamburg is imported.
-  static const double defaultLat = 52.5200;
-  static const double defaultLng = 13.4050;
-
-  // Development shortcut: skip GPS and always use the default location
-  // above (no permission prompt; the simulator has no fix). Must stay false
-  // in release builds (POSSIBLE_ERRORS.md 9.1).
-  static const bool useFixedDevLocation = false;
-
   // Define other global app configuration constants here
   // e.g., timeouts, max limits, default settings
 }

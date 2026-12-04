@@ -2240,6 +2240,48 @@ abstract class AppLocalizations {
   /// **'Change place'**
   String get changePlace;
 
+  /// No description provided for @locationNeededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you right now?'**
+  String get locationNeededTitle;
+
+  /// No description provided for @locationNeededDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t shared your location. Pick a city to see places there, or allow location access.'**
+  String get locationNeededDenied;
+
+  /// No description provided for @locationNeededServicesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are off on this device. Pick a city, or turn them on.'**
+  String get locationNeededServicesOff;
+
+  /// No description provided for @locationNeededNoFix.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find your location just now. Pick a city, or try again.'**
+  String get locationNeededNoFix;
+
+  /// No description provided for @locationPickCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a city'**
+  String get locationPickCity;
+
+  /// No description provided for @locationAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get locationAllow;
+
+  /// No description provided for @locationTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location'**
+  String get locationTurnOn;
+
   /// No description provided for @inviteCodeTitle.
   ///
   /// In en, this message translates to:

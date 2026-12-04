@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../common/models/place_model.dart';
 import '../../../common/utils/opening_hours_format.dart';
-import '../../../core/config/app_config.dart';
+import '../../../core/services/location_service.dart';
 import '../../../main_providers.dart';
 import '../../swipe/logic/discover_preferences_controller.dart';
 
@@ -200,19 +200,17 @@ final cityVenuesProvider =
 /// Sights around the user's position ("near me"), within [radiusKm]: the
 /// same lookup as the solo deck (nearest curated city plus the place
 /// tiles around the user), nearby and well-known first. Venues included.
-final nearbyPlacesProvider =
-    FutureProvider.family<List<PlaceModel>, int>((ref, radiusKm) async {
-  var lat = AppConfig.defaultLat, lng = AppConfig.defaultLng;
-  try {
-    final position =
-        await ref.read(locationServiceProvider).getCurrentLocation();
-    lat = position.latitude;
-    lng = position.longitude;
-  } catch (_) {}
+/// Fails with [LocationUnavailable] without a position; the feed then asks
+/// the user to pick a city. Not retried: asking again would not help.
+final nearbyPlacesProvider = FutureProvider.family<List<PlaceModel>, int>(
+    retry: (_, error) =>
+        error is LocationUnavailable ? null : const Duration(seconds: 2),
+    (ref, radiusKm) async {
+  final position = await ref.read(locationServiceProvider).getCurrentLocation();
   await awaitPlacesSession(ref);
   final places = await ref.read(placesRepositoryProvider).loadPlacesAround(
-        lat: lat,
-        lng: lng,
+        lat: position.latitude,
+        lng: position.longitude,
         radiusKm: radiusKm.toDouble(),
       );
   return places;

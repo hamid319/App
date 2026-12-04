@@ -7,7 +7,6 @@ import '../data/places_repository.dart';
 import '../../auth/logic/auth_controller.dart';
 import '../../profile/data/profile_repository.dart';
 import '../../../main_providers.dart';
-import '../../../core/config/app_config.dart';
 import '../../../common/models/interest.dart';
 import 'discover_preferences_controller.dart';
 
@@ -21,6 +20,10 @@ enum DeckEmptyReason {
 
   /// Places exist, but none match the selected interests.
   filteredOut,
+
+  /// Browsing near the user, but there is no position (see
+  /// [SwipeController.locationProblem]): the user picks a city.
+  noLocation,
 
   /// Everything matching has been swiped already.
   allSeen,
@@ -54,9 +57,14 @@ class SwipeController extends AsyncNotifier<List<PlaceModel>> {
   Set<String> _swipedPlaceIds = {};
   final List<_SwipeStep> _undoStack = [];
   static const int _maxUndo = 10;
-  double _userLat = AppConfig.defaultLat;
-  double _userLng = AppConfig.defaultLng;
+  double _userLat = 0;
+  double _userLng = 0;
   DeckEmptyReason _emptyReason = DeckEmptyReason.none;
+  LocationProblem? _locationProblem;
+
+  /// Why there is no position, when [emptyReason] is
+  /// [DeckEmptyReason.noLocation].
+  LocationProblem? get locationProblem => _locationProblem;
 
   /// Meaningful once the deck has run out (see [currentPlace]).
   DeckEmptyReason get emptyReason =>
@@ -74,6 +82,7 @@ class SwipeController extends AsyncNotifier<List<PlaceModel>> {
     _swipedPlaceIds = {};
     _undoStack.clear();
     _emptyReason = DeckEmptyReason.none;
+    _locationProblem = null;
 
     // Rebuilds the deck whenever place, radius or interests change.
     final prefs = await ref.watch(discoverPreferencesProvider.future);
@@ -87,9 +96,11 @@ class SwipeController extends AsyncNotifier<List<PlaceModel>> {
         final position = await _locationService.getCurrentLocation();
         _userLat = position.latitude;
         _userLng = position.longitude;
-      } catch (e) {
-        _userLat = AppConfig.defaultLat;
-        _userLng = AppConfig.defaultLng;
+      } on LocationUnavailable catch (e) {
+        // No made-up location: the deck asks for a city instead.
+        _locationProblem = e.problem;
+        _emptyReason = DeckEmptyReason.noLocation;
+        return const [];
       }
     }
 
@@ -126,7 +137,6 @@ class SwipeController extends AsyncNotifier<List<PlaceModel>> {
         _swipedPlaceIds = {};
       }
     }
-
 
     final allPlaces = await _loadSoloPlaces(prefs);
     final matching = allPlaces

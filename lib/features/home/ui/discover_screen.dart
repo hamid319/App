@@ -10,6 +10,7 @@ import '../../swipe/widgets/discover_filters.dart';
 import '../../swipe/logic/discover_preferences_controller.dart';
 import '../../../l10n/l10n.dart';
 import '../../../common/widgets/ticket.dart';
+import '../widgets/location_needed.dart';
 
 /// The solo swipe deck, opened full screen from the home feed's
 /// "Start swiping" ticket. Place and filters sit in its app bar.
@@ -54,7 +55,8 @@ class _SwipeContent extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.error_outline, size: 64, color: Theme.of(context).colorScheme.error),
+              Icon(Icons.error_outline,
+                  size: 64, color: Theme.of(context).colorScheme.error),
               const SizedBox(height: 16),
               Text(
                 context.l10n.errorLoadingPlacesTitle,
@@ -62,9 +64,11 @@ class _SwipeContent extends ConsumerWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                userMessage(e, fallback: context.l10n.errorLoadPlaces, l10n: context.l10n),
+                userMessage(e,
+                    fallback: context.l10n.errorLoadPlaces, l10n: context.l10n),
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
               ElevatedButton(
@@ -78,6 +82,12 @@ class _SwipeContent extends ConsumerWidget {
       data: (places) {
         final current = ctrl.currentPlace;
         if (current == null) {
+          if (ctrl.emptyReason == DeckEmptyReason.noLocation) {
+            return LocationNeeded(
+              problem: ctrl.locationProblem!,
+              onRetry: () => ref.invalidate(swipeControllerProvider),
+            );
+          }
           return _EmptyDeck(reason: ctrl.emptyReason);
         }
         return SwipeDeck(
@@ -132,8 +142,13 @@ class _EmptyDeck extends ConsumerWidget {
     final prefs = ref.watch(discoverPreferencesProvider).value ??
         const DiscoverPreferences();
 
-    final (IconData icon, ChipTone tone, String title, String body, Widget action) =
-        switch (reason) {
+    final (
+      IconData icon,
+      ChipTone tone,
+      String title,
+      String body,
+      Widget action
+    ) = switch (reason) {
       DeckEmptyReason.noPlacesInArea => (
           Icons.travel_explore,
           ChipTone.sky,

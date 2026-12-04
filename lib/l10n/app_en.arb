@@ -473,6 +473,13 @@
   "emptyFilteredTitle": "Nothing matches your filters",
   "emptyFilteredBody": "Try other interests or a larger distance.",
   "changePlace": "Change place",
+  "locationNeededTitle": "Where are you right now?",
+  "locationNeededDenied": "You haven't shared your location. Pick a city to see places there, or allow location access.",
+  "locationNeededServicesOff": "Location services are off on this device. Pick a city, or turn them on.",
+  "locationNeededNoFix": "We couldn't find your location just now. Pick a city, or try again.",
+  "locationPickCity": "Pick a city",
+  "locationAllow": "Allow location",
+  "locationTurnOn": "Turn on location",
   "@radiusKm": {
     "placeholders": {
       "km": {
