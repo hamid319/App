@@ -14,6 +14,7 @@ import '../../../core/errors/user_message.dart';
 import '../logic/group_controller.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
+import '../../../common/widgets/confirm_dialog.dart';
 
 /// iOS-style building blocks of the trip screens: inset groups, section
 /// headers, the floating primary pill, glass buttons over photos.
@@ -201,9 +202,9 @@ class FloatingPrimaryButton extends StatelessWidget {
           child: loading
               ? SizedBox.square(
                   dimension: 22,
-                  child: CircularProgressIndicator(
+                  child: CircularProgressIndicator.adaptive(
                     strokeWidth: 2.4,
-                    color: scheme.onSurface,
+                    valueColor: AlwaysStoppedAnimation(scheme.onSurface),
                   ),
                 )
               : Row(
@@ -597,7 +598,7 @@ class WithBackButton extends StatelessWidget {
           top: MediaQuery.paddingOf(context).top + 8,
           left: 16,
           child: GlassButton(
-            icon: Icons.arrow_back_ios_new_rounded,
+            icon: appBackIcon,
             tooltip: context.l10n.back,
             opacity: 1,
             onTap: () =>
@@ -613,22 +614,8 @@ class WithBackButton extends StatelessWidget {
 /// to the days would be lost.
 Future<bool> confirmReplan(BuildContext context) async {
   final l10n = context.l10n;
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(l10n.dayPlanReplanTitle),
-      content: Text(l10n.dayPlanReplanBody),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(l10n.cancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, true),
-          child: Text(l10n.dayPlanReplan),
-        ),
-      ],
-    ),
-  );
-  return ok ?? false;
+  return confirmDialog(context,
+      title: l10n.dayPlanReplanTitle,
+      body: l10n.dayPlanReplanBody,
+      confirm: l10n.dayPlanReplan);
 }

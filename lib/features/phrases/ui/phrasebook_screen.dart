@@ -29,7 +29,7 @@ class PhrasebookScreen extends ConsumerWidget {
     return book.when(
       loading: () => Scaffold(
           appBar: AppBar(),
-          body: const Center(child: CircularProgressIndicator())),
+          body: const Center(child: CircularProgressIndicator.adaptive())),
       error: (e, _) => Scaffold(
         appBar: AppBar(),
         body: ErrorView(

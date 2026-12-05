@@ -78,7 +78,7 @@ class TravelMapScreen extends ConsumerWidget {
                 ),
               ),
           ]),
-        _ => const Center(child: CircularProgressIndicator()),
+        _ => const Center(child: CircularProgressIndicator.adaptive()),
       },
     );
   }

@@ -280,7 +280,8 @@ class _StepRow extends StatelessWidget {
                     child: loading
                         ? const SizedBox.square(
                             dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2))
+                            child: CircularProgressIndicator.adaptive(
+                                strokeWidth: 2))
                         : Text(button!),
                   ),
                 ],

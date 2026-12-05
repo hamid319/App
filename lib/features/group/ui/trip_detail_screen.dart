@@ -28,6 +28,7 @@ import '../widgets/sync_badge.dart';
 import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_members_sheet.dart';
 import '../widgets/trip_ui.dart';
+import '../../../common/widgets/confirm_dialog.dart';
 
 /// The segments of a trip.
 enum TripSection { plan, map, journal, costs }
@@ -132,7 +133,7 @@ class _TripDetailScreenState extends ConsumerState<TripDetailScreen> {
       body: trip.when(
         loading: () => WithBackButton(
           fallbackRoute: '/trips',
-          child: const Center(child: CircularProgressIndicator()),
+          child: const Center(child: CircularProgressIndicator.adaptive()),
         ),
         error: (e, _) => WithBackButton(
           fallbackRoute: '/trips',
@@ -210,7 +211,7 @@ class _PlanBody extends ConsumerWidget {
                 top: topPadding + 8,
                 left: 16,
                 child: GlassButton(
-                  icon: Icons.arrow_back_ios_new_rounded,
+                  icon: appBackIcon,
                   tooltip: l10n.back,
                   onTap: () =>
                       context.canPop() ? context.pop() : context.go('/trips'),
@@ -639,26 +640,12 @@ class _IdeaRow extends ConsumerWidget {
     }
 
     Future<void> delete() async {
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text(l10n.tripIdeaDeleteTitle),
-          content: Text(idea.title),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext, false),
-              child: Text(l10n.cancel),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext, true),
-              style: TextButton.styleFrom(
-                  foregroundColor: Theme.of(dialogContext).colorScheme.error),
-              child: Text(l10n.delete),
-            ),
-          ],
-        ),
-      );
-      if (ok == true && context.mounted) {
+      final ok = await confirmDialog(context,
+          title: l10n.tripIdeaDeleteTitle,
+          body: idea.title,
+          confirm: l10n.delete,
+          destructive: true);
+      if (ok && context.mounted) {
         final actions = ref.read(tripActionsProvider.notifier);
         runTripWrite(context, () => actions.deleteIdea(group.groupId, idea.id));
       }
@@ -897,7 +884,8 @@ class _CheckInRowState extends ConsumerState<_CheckInRow> {
           done ? l10n.checkInOpenPass : l10n.checkInSubtitle(place.cityName),
       trailing: _busy
           ? const SizedBox.square(
-              dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+              dimension: 18,
+              child: CircularProgressIndicator.adaptive(strokeWidth: 2))
           : null,
       onTap: _busy ? null : (done ? () => context.push('/passport') : _checkIn),
     );

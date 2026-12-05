@@ -18,6 +18,7 @@ import '../widgets/journal_photos.dart';
 import '../widgets/recap_share_card.dart';
 import '../widgets/trip_ui.dart';
 import '../../../core/services/image_cache.dart';
+import '../../../app/theme.dart';
 
 /// Looking back on a trip: numbers, a photo collage, the planned places
 /// on a map, and a picture of it all to share.
@@ -37,7 +38,7 @@ class RecapScreen extends ConsumerWidget {
     return Scaffold(
       body: trip.when(
         loading: () =>
-            withBack(const Center(child: CircularProgressIndicator())),
+            withBack(const Center(child: CircularProgressIndicator.adaptive())),
         error: (e, _) => withBack(ErrorView(
           message: userMessage(e, fallback: l10n.errorGeneric, l10n: l10n),
         )),
@@ -49,8 +50,8 @@ class RecapScreen extends ConsumerWidget {
             );
           }
           return journal.when(
-            loading: () =>
-                withBack(const Center(child: CircularProgressIndicator())),
+            loading: () => withBack(
+                const Center(child: CircularProgressIndicator.adaptive())),
             error: (e, _) => withBack(ErrorView(
               message: userMessage(e, fallback: l10n.errorGeneric, l10n: l10n),
               onRetry: () => ref.invalidate(tripJournalProvider(groupId)),
@@ -170,7 +171,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
         Row(
           children: [
             GlassButton(
-              icon: Icons.arrow_back_ios_new_rounded,
+              icon: appBackIcon,
               tooltip: l10n.back,
               opacity: 1,
               onTap: () => context.canPop()
@@ -183,7 +184,8 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
                     padding: EdgeInsets.all(12),
                     child: SizedBox.square(
                         dimension: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2)),
+                        child:
+                            CircularProgressIndicator.adaptive(strokeWidth: 2)),
                   )
                 : GlassButton(
                     icon: Icons.ios_share_rounded,

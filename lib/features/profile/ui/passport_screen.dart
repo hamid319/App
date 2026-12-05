@@ -224,7 +224,7 @@ class _PassportScreenState extends ConsumerState<PassportScreen>
               icon: _sharing
                   ? const SizedBox.square(
                       dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2))
+                      child: CircularProgressIndicator.adaptive(strokeWidth: 2))
                   : const Icon(Icons.ios_share_rounded),
             ),
         ],
@@ -236,7 +236,7 @@ class _PassportScreenState extends ConsumerState<PassportScreen>
               onRetry: () => ref.invalidate(myTripsProvider),
             )
           : list == null
-              ? const Center(child: CircularProgressIndicator())
+              ? const Center(child: CircularProgressIndicator.adaptive())
               : _book(
                   context, list, ref.watch(profileControllerProvider).value),
     );

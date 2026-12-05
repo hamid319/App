@@ -15,6 +15,7 @@ import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/confirm_dialog.dart';
 
 /// Sheet to add a journal entry: day, text and up to six photos. With
 /// [entry] it edits that entry's text instead.
@@ -38,26 +39,11 @@ Future<void> showJournalEntrySheet(
 /// Asks before deleting a journal entry; true when confirmed.
 Future<bool> confirmDeleteJournalEntry(BuildContext context) async {
   final l10n = context.l10n;
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(l10n.journalDeleteTitle),
-      content: Text(l10n.journalDeleteBody),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(l10n.cancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, true),
-          style: TextButton.styleFrom(
-              foregroundColor: Theme.of(dialogContext).colorScheme.error),
-          child: Text(l10n.delete),
-        ),
-      ],
-    ),
-  );
-  return ok == true;
+  return confirmDialog(context,
+      title: l10n.journalDeleteTitle,
+      body: l10n.journalDeleteBody,
+      confirm: l10n.delete,
+      destructive: true);
 }
 
 class _JournalEntrySheet extends ConsumerStatefulWidget {

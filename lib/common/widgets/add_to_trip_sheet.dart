@@ -51,7 +51,7 @@ class AddToTripSheet extends ConsumerWidget {
         !trips.hasValue && !trips.hasError) {
       body = const Padding(
         padding: EdgeInsets.all(32),
-        child: Center(child: CircularProgressIndicator()),
+        child: Center(child: CircularProgressIndicator.adaptive()),
       );
     } else if (trips.hasError) {
       body = Text(
