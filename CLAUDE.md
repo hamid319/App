@@ -245,6 +245,21 @@ Not started or open:
 Listed in `POSSIBLE_ERRORS.md` section 10 (e.g. the group match rule).
 Do not implement features that depend on them before the owner decides.
 
+## Store review test account
+Google Play and Apple reviewers sign in with `hozanstudio+googletest@gmail.com`
+(email and password, a normal app account; created 2026-12-05). The password is
+**not** in this repo (it is public): Hamid has it, ask him. It is entered in
+Play Console → App content → "Anmeldedaten" and belongs in App Store Connect →
+App Review → "Anmeldeinformationen". Keep a sample trip in the account.
+
+## Android release signing
+Play App Signing is on; we sign uploads with the **upload key** on Hamid's Mac:
+`~/.android/outwego-upload.jks` (alias `upload`, created 2026-12-05), password in
+`android/key.properties` (git-ignored, never commit or print it). Without that
+file, release builds fall back to the debug key. Its SHA-1/SHA-256 are registered
+in Firebase. If the key is lost, Google can reset the upload key (Play Console →
+Test and release → App integrity). Build: `flutter build appbundle --release`.
+
 ## Before launch
 Dev-only shortcuts that must be reverted before release are listed in
 `POSSIBLE_ERRORS.md` section 9 (e.g. `AppConfig.useFixedDevLocation`).

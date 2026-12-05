@@ -14,6 +14,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "531891096536-4sc7g6jeefeqmql8id2dooibn3ak6ovv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hozanstudio.outwego",
+            "certificate_hash": "5b9eaeaf308356dd841fb7621de874526212f1ce"
+          }
+        },
+        {
+          "client_id": "531891096536-8seokt7b0gkkup5004gvelfevojvfgci.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hozanstudio.outwego",
+            "certificate_hash": "02bffa6767e3c7af11ab0fe19289bfc9f3141428"
+          }
+        },
+        {
           "client_id": "531891096536-l8j7kd8rae5igq0kgpjr8q9mecniicgh.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
