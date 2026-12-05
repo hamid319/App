@@ -23,6 +23,7 @@ import '../logic/trip_controller.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_ui.dart';
+import '../../../app/theme.dart';
 
 /// One day of the trip plan on a map: numbered stops joined in walking
 /// order, and a sheet with the day's stops, times and walks.
@@ -167,7 +168,7 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
       top: MediaQuery.paddingOf(context).top + 8,
       left: 16,
       child: GlassButton(
-        icon: Icons.arrow_back_ios_new_rounded,
+        icon: appBackIcon,
         tooltip: l10n.back,
         opacity: 0.82,
         onTap: () => context.canPop()
@@ -186,7 +187,7 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
       body: trip.when(
         loading: () => WithBackButton(
           fallbackRoute: '/trip/${widget.groupId}',
-          child: const Center(child: CircularProgressIndicator()),
+          child: const Center(child: CircularProgressIndicator.adaptive()),
         ),
         error: (e, _) => WithBackButton(
           fallbackRoute: '/trip/${widget.groupId}',
@@ -472,7 +473,7 @@ class _DaySheet extends StatelessWidget {
         if (loading)
           const Padding(
             padding: EdgeInsets.all(24),
-            child: Center(child: CircularProgressIndicator()),
+            child: Center(child: CircularProgressIndicator.adaptive()),
           )
         else if (stops.isEmpty)
           Padding(

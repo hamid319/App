@@ -74,7 +74,7 @@ class _Feed extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    return RefreshIndicator(
+    return RefreshIndicator.adaptive(
       onRefresh: () async {
         refreshHomeFeed(ref);
         try {
@@ -288,20 +288,37 @@ class _Section extends StatelessWidget {
             padding: const EdgeInsets.symmetric(
               horizontal: AppSizes.screenEdge,
             ),
-            child: SectionLabel(
-              title,
-              onPage: true,
-              trailing: onAll == null
-                  ? null
-                  : TextButton(
+            // Content shelf header as in the App Store: a bold title and a
+            // "See all" link of matching size on one baseline (a small
+            // uppercase label is for grouped lists, not for shelves).
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: AppSizes.space8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleLarge
+                          ?.copyWith(color: context.onBg),
+                    ),
+                  ),
+                  if (onAll != null)
+                    TextButton(
                       onPressed: onAll,
                       style: TextButton.styleFrom(
                         foregroundColor: context.pageTint,
                         visualDensity: VisualDensity.compact,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        textStyle: const TextStyle(
+                            fontSize: 17, fontWeight: FontWeight.w400),
                       ),
                       child: Text(context.l10n.homeSeeAll),
                     ),
+                ],
+              ),
             ),
           ),
           child,

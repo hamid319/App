@@ -47,7 +47,7 @@ class ReceiptReviewScreen extends ConsumerWidget {
               group: group, uid: uid, scanned: scanned, expense: expense)
           : expenses != null && expenseId != null && expense == null
               ? ErrorView(message: l10n.errorGeneric)
-              : const Center(child: CircularProgressIndicator()),
+              : const Center(child: CircularProgressIndicator.adaptive()),
     );
   }
 }

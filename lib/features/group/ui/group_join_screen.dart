@@ -59,7 +59,7 @@ class _GroupJoinScreenState extends ConsumerState<GroupJoinScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const CircularProgressIndicator(),
+            const CircularProgressIndicator.adaptive(),
             const SizedBox(height: 16),
             Text(context.l10n.joiningGroup),
           ],

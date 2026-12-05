@@ -22,6 +22,7 @@ import '../../../common/widgets/member_avatar.dart';
 import '../../group/logic/group_controller.dart';
 import '../logic/profile_controller.dart';
 import '../../swipe/logic/swipe_controller.dart';
+import '../../../common/widgets/confirm_dialog.dart';
 
 /// Open to everyone. The "General" and "Legal" sections work for guests
 /// too; the "Account" section depends on having a real account.
@@ -271,32 +272,19 @@ class SettingsScreen extends ConsumerWidget {
 
   void _showLogoutDialog(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    showDialog(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.logout),
-        content: Text(l10n.logoutConfirm),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () async {
-              Navigator.pop(dialogContext);
-              await ref.read(authControllerProvider.notifier).logout();
-              if (context.mounted) {
-                // Logging out starts a fresh guest session, so go back to swiping.
-                context.go('/home');
-              }
-            },
-            style: TextButton.styleFrom(
-                foregroundColor: Theme.of(context).colorScheme.error),
-            child: Text(l10n.logout),
-          ),
-        ],
-      ),
-    );
+    confirmDialog(context,
+            title: l10n.logout,
+            body: l10n.logoutConfirm,
+            confirm: l10n.logout,
+            destructive: true)
+        .then((ok) async {
+      if (!ok) return;
+      await ref.read(authControllerProvider.notifier).logout();
+      if (context.mounted) {
+        // Logging out starts a fresh guest session, so go back to swiping.
+        context.go('/home');
+      }
+    });
   }
 
   void _showDataPrivacy(BuildContext context) {
@@ -343,9 +331,8 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final german = Localizations.localeOf(context).languageCode == 'de';
     try {
-      await LinkLauncher.open(german
-          ? AppConfig.privacyPolicyUrlDe
-          : AppConfig.privacyPolicyUrlEn);
+      await LinkLauncher.open(
+          german ? AppConfig.privacyPolicyUrlDe : AppConfig.privacyPolicyUrlEn);
     } catch (e) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -428,7 +415,7 @@ class _DeleteAccountTile extends ConsumerWidget {
       trailing: busy
           ? SizedBox.square(
               dimension: 20,
-              child: CircularProgressIndicator(
+              child: CircularProgressIndicator.adaptive(
                 strokeWidth: 2,
                 semanticsLabel: l10n.deleteAccountInProgress,
               ),

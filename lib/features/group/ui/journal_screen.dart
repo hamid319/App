@@ -19,6 +19,7 @@ import '../widgets/journal_photos.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_ui.dart';
 import 'trip_detail_screen.dart';
+import '../../../app/theme.dart';
 
 /// The trip journal: everyone's notes and photos, grouped by trip day.
 class JournalScreen extends ConsumerWidget {
@@ -38,7 +39,7 @@ class JournalScreen extends ConsumerWidget {
     return Scaffold(
       body: trip.when(
         loading: () =>
-            withBack(const Center(child: CircularProgressIndicator())),
+            withBack(const Center(child: CircularProgressIndicator.adaptive())),
         error: (e, _) => withBack(ErrorView(
           message: userMessage(e, fallback: l10n.errorGeneric, l10n: l10n),
         )),
@@ -63,8 +64,8 @@ class JournalScreen extends ConsumerWidget {
           return Stack(
             children: [
               journal.when(
-                loading: () =>
-                    withBack(const Center(child: CircularProgressIndicator())),
+                loading: () => withBack(
+                    const Center(child: CircularProgressIndicator.adaptive())),
                 error: (e, _) => withBack(ErrorView(
                   message:
                       userMessage(e, fallback: l10n.errorGeneric, l10n: l10n),
@@ -137,28 +138,24 @@ class _JournalBody extends ConsumerWidget {
         Row(
           children: [
             GlassButton(
-              icon: Icons.arrow_back_ios_new_rounded,
+              icon: appBackIcon,
               tooltip: l10n.back,
               opacity: 1,
               onTap: () => context.canPop()
                   ? context.pop()
                   : context.go('/trip/${group.groupId}'),
             ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                group.groupName ?? l10n.unnamedGroup,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style:
-                    text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-              ),
-            ),
+            const Spacer(),
             TripSyncBadge(groupId: group.groupId),
           ],
         ),
         const SizedBox(height: 16),
-        Text(l10n.tripTabJournal, style: text.displaySmall),
+        Text(
+          group.groupName ?? l10n.unnamedGroup,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: text.headlineMedium,
+        ),
         const SizedBox(height: 16),
         TripSectionControl(
             groupId: group.groupId, selected: TripSection.journal),

@@ -36,7 +36,7 @@ class ReceiptScreen extends ConsumerWidget {
         appBar: AppBar(),
         body: expenses.hasValue
             ? ErrorView(message: l10n.errorGeneric)
-            : const Center(child: CircularProgressIndicator()),
+            : const Center(child: CircularProgressIndicator.adaptive()),
       );
     }
 

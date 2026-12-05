@@ -81,7 +81,7 @@ class FavoritesMapScreen extends ConsumerWidget {
                       child: LinearProgressIndicator()),
               ]),
           },
-        _ => const Center(child: CircularProgressIndicator()),
+        _ => const Center(child: CircularProgressIndicator.adaptive()),
       },
     );
   }

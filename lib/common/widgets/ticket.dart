@@ -252,31 +252,34 @@ class InkActionButton extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final enabled = onPressed != null;
     // Outline only where a white button would vanish on a white page.
+    // Disabled: a grey disc with a grey glyph (as iOS greys out controls),
+    // not the coloured fill faded into the cream page.
+    final bg =
+        enabled ? fill ?? scheme.surface : scheme.surfaceContainerHighest;
     return Tooltip(
       message: tooltip,
-      child: AnimatedOpacity(
-        opacity: enabled ? 1 : 0.35,
+      child: AnimatedContainer(
         duration: const Duration(milliseconds: 150),
-        child: Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: fill ?? scheme.surface,
-            border: fill == null ? Border.all(color: edge, width: 0.5) : null,
-            boxShadow: enabled ? printShadow(edge, offset: 4) : null,
-          ),
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              customBorder: const CircleBorder(),
-              onTap: onPressed,
-              child: Icon(
-                icon,
-                size: size * 0.46,
-                color: iconColor ?? scheme.onSurface,
-                semanticLabel: tooltip,
-              ),
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: bg,
+          border: fill == null || !enabled
+              ? Border.all(color: edge, width: 0.5)
+              : null,
+          boxShadow: enabled ? printShadow(edge, offset: 4) : null,
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onPressed,
+            child: Icon(
+              icon,
+              size: size * 0.46,
+              color: enabled ? iconColor ?? scheme.onSurface : scheme.outline,
+              semanticLabel: tooltip,
             ),
           ),
         ),

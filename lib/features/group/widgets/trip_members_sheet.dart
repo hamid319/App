@@ -11,6 +11,7 @@ import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/group_controller.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/confirm_dialog.dart';
 
 /// Opens the share sheet with an invitation: the web link (friends join in
 /// the browser, no app needed) and the code for people with the app.
@@ -211,27 +212,8 @@ Future<void> deleteTrip(
 
 Future<bool> _confirm(
     BuildContext context, String title, String body, String action) async {
-  final l10n = context.l10n;
-  final result = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(title),
-      content: Text(body),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(l10n.cancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, true),
-          style: TextButton.styleFrom(
-              foregroundColor: Theme.of(dialogContext).colorScheme.error),
-          child: Text(action),
-        ),
-      ],
-    ),
-  );
-  return result == true;
+  return confirmDialog(context,
+      title: title, body: body, confirm: action, destructive: true);
 }
 
 /// One member: avatar, friendly name (never an email), admin note.

@@ -8,6 +8,7 @@ import '../../../common/utils/money.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/confirm_dialog.dart';
 
 /// Sheet to add a shared expense: title, amount in euros, who paid
 /// (default: me) and who shares it (default: everyone), split equally.
@@ -34,26 +35,11 @@ Future<void> showExpenseSheet(
 Future<bool> confirmDeleteExpense(
     BuildContext context, TripExpense expense) async {
   final l10n = context.l10n;
-  final ok = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(l10n.tripExpenseDeleteTitle),
-      content: Text(expense.title),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text(l10n.cancel),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, true),
-          style: TextButton.styleFrom(
-              foregroundColor: Theme.of(dialogContext).colorScheme.error),
-          child: Text(l10n.delete),
-        ),
-      ],
-    ),
-  );
-  return ok == true;
+  return confirmDialog(context,
+      title: l10n.tripExpenseDeleteTitle,
+      body: expense.title,
+      confirm: l10n.delete,
+      destructive: true);
 }
 
 class _ExpenseSheet extends ConsumerStatefulWidget {

@@ -61,7 +61,7 @@ Future<void> startReceiptScan(
       child: AlertDialog(
         content: Row(
           children: [
-            const CircularProgressIndicator(),
+            const CircularProgressIndicator.adaptive(),
             const SizedBox(width: 20),
             Expanded(child: Text(l10n.receiptReading)),
           ],
@@ -70,9 +70,8 @@ Future<void> startReceiptScan(
     ),
   ));
   try {
-    final receipt = await ref
-        .read(tripActionsProvider.notifier)
-        .scanReceipt(photo);
+    final receipt =
+        await ref.read(tripActionsProvider.notifier).scanReceipt(photo);
     navigator.pop();
     if (context.mounted) {
       unawaited(context.push('/trip/$groupId/costs/receipt', extra: receipt));
