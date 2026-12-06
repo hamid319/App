@@ -104,6 +104,32 @@ describe('users and public profiles', () => {
     assertFails(setDoc(doc(db('alice'), 'publicProfiles/alice'), { displayName: 'x'.repeat(101) })));
 });
 
+describe('blocked people (users/{uid}/moderation/blocked)', () => {
+  const blocked = (names) => ({ names, updatedAt: serverTimestamp() });
+  test('owner blocks someone and reads the list', async () => {
+    await assertSucceeds(setDoc(doc(db('alice'), 'users/alice/moderation/blocked'),
+      blocked({ bob: 'Bob' }), { merge: true }));
+    await assertSucceeds(getDoc(doc(db('alice'), 'users/alice/moderation/blocked')));
+  });
+  test('others cannot read or write the list', async () => {
+    await assertFails(getDoc(doc(db('bob'), 'users/alice/moderation/blocked')));
+    await assertFails(setDoc(doc(db('bob'), 'users/alice/moderation/blocked'),
+      blocked({ carol: 'Carol' })));
+  });
+  test('only the blocked doc, only names and updatedAt', async () => {
+    await assertFails(setDoc(doc(db('alice'), 'users/alice/moderation/other'),
+      blocked({ bob: 'Bob' })));
+    await assertFails(setDoc(doc(db('alice'), 'users/alice/moderation/blocked'),
+      { ...blocked({ bob: 'Bob' }), extra: true }));
+  });
+  test('at most 500 blocked people', () => {
+    const names = Object.fromEntries(
+      Array.from({ length: 501 }, (_, i) => [`u${i}`, 'x']));
+    return assertFails(setDoc(doc(db('alice'), 'users/alice/moderation/blocked'),
+      blocked(names)));
+  });
+});
+
 describe('groups', () => {
   test('members read the trip', () => assertSucceeds(getDoc(doc(db('bob'), 'groups/g1'))));
   test('strangers cannot read the trip', () =>

@@ -23,6 +23,8 @@ import '../../group/logic/group_controller.dart';
 import '../logic/profile_controller.dart';
 import '../../swipe/logic/swipe_controller.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/legal_links.dart';
+import '../widgets/blocked_people_sheet.dart';
 
 /// Open to everyone. The "General" and "Legal" sections work for guests
 /// too; the "Account" section depends on having a real account.
@@ -121,6 +123,24 @@ class SettingsScreen extends ConsumerWidget {
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
                 onTap: () => _showDataPrivacy(context),
               ),
+              ListTile(
+                leading: const Icon(Icons.gavel_outlined),
+                title: Text(l10n.termsOfUse),
+                subtitle: Text(l10n.termsSubtitle),
+                trailing: Icon(Icons.open_in_new_rounded,
+                    size: 20,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant),
+                onTap: () => openLegalPage(context, LegalPage.terms),
+              ),
+              if (hasAccount)
+                ListTile(
+                  leading: const Icon(Icons.person_off_outlined),
+                  title: Text(l10n.blockedPeopleTitle),
+                  subtitle: Text(l10n.blockedPeopleSubtitle),
+                  trailing: Icon(Icons.chevron_right_rounded,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  onTap: () => showBlockedPeopleSheet(context),
+                ),
               ListTile(
                 leading: const Icon(Icons.security_outlined),
                 title: Text(l10n.security),

@@ -218,6 +218,20 @@ service cloud.firestore {
         allow update: if false;
       }
 
+      // People whose reviews the user hid (block): one doc, `blocked`,
+      // names {uid: name}. Private; reviews are filtered on the device.
+      // Limit matches BlockedUsersRepository.maxBlocked.
+      match /moderation/{docId} {
+        allow read, delete: if isAuthenticated() && request.auth.uid == userId;
+        allow create, update: if isRegistered()
+                              && request.auth.uid == userId
+                              && docId == 'blocked'
+                              && request.resource.data.keys().hasOnly(['names', 'updatedAt'])
+                              && request.resource.data.names is map
+                              && request.resource.data.names.size() <= 500
+                              && request.resource.data.updatedAt == request.time;
+      }
+
       // Own packing list per trip, private to the user. complete feeds the
       // suitcase miles and the packing reminder.
       match /packing/{groupId} {

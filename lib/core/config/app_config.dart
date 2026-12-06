@@ -12,6 +12,11 @@ class AppConfig {
   static const String privacyPolicyUrlDe = 'https://outwego.de/datenschutz';
   static const String privacyPolicyUrlEn = 'https://outwego.de/privacy';
 
+  /// Terms of use on outwego.de: what may be posted (reviews, journal,
+  /// photos) and what happens on a violation. Sign-up agrees to them.
+  static const String termsUrlDe = 'https://outwego.de/nutzungsbedingungen';
+  static const String termsUrlEn = 'https://outwego.de/terms';
+
   /// Google Translate's photo mode (menus, labels); the phrasebook adds the
   /// target language as `tl`. On phones it can hand over to the app.
   static const String photoTranslateUrl =
