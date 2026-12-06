@@ -15,6 +15,7 @@ import '../logic/swipe_hint_controller.dart';
 import '../logic/trip_controller.dart';
 import '../widgets/trip_members_sheet.dart';
 import '../widgets/trip_ui.dart';
+import '../../../common/widgets/confirm_dialog.dart';
 
 /// The trip's swipe deck. Always open: every member swipes through the
 /// city's places whenever they like, and a place the group agrees on goes
@@ -107,28 +108,14 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
               .firstOrNull ??
           currentVeto;
     }
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.tripSwipeVetoTitle),
-        content: Text(current == null
+    final ok = await confirmDialog(context,
+        title: l10n.tripSwipeVetoTitle,
+        body: current == null
             ? l10n.tripSwipeVetoBody(name)
-            : l10n.tripSwipeVetoMove(current, name)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            style: TextButton.styleFrom(
-                foregroundColor: Theme.of(dialogContext).colorScheme.error),
-            child: Text(l10n.tripSwipeVetoConfirm),
-          ),
-        ],
-      ),
-    );
-    if (ok != true || !mounted) return;
+            : l10n.tripSwipeVetoMove(current, name),
+        confirm: l10n.tripSwipeVetoConfirm,
+        destructive: true);
+    if (!ok || !mounted) return;
     setState(() {
       _answered.add(place.id);
       _last = null;

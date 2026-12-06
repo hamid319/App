@@ -39,7 +39,7 @@ class PackingScreen extends ConsumerWidget {
     return Scaffold(
       body: trip.when(
         loading: () =>
-            withBack(const Center(child: CircularProgressIndicator())),
+            withBack(const Center(child: CircularProgressIndicator.adaptive())),
         error: (e, _) => withBack(ErrorView(
           message: userMessage(e, fallback: l10n.errorGeneric, l10n: l10n),
         )),
@@ -104,7 +104,7 @@ class _PackingBodyState extends ConsumerState<_PackingBody> {
     // keeps isLoading true, so only wait for a first answer.
     bool waiting(AsyncValue<Object?> v) => !v.hasValue && !v.hasError;
     if (waiting(saved) || waiting(sharedAsync)) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: CircularProgressIndicator.adaptive());
     }
     final mine = _ctrl.listOf(_trip);
     final shared = sharedAsync.value ?? const <SharedPackingItem>[];

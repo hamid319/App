@@ -37,7 +37,7 @@ class CostsScreen extends ConsumerWidget {
       body: trip.when(
         loading: () => WithBackButton(
           fallbackRoute: '/trip/$groupId',
-          child: const Center(child: CircularProgressIndicator()),
+          child: const Center(child: CircularProgressIndicator.adaptive()),
         ),
         error: (e, _) => WithBackButton(
           fallbackRoute: '/trip/$groupId',
@@ -58,7 +58,8 @@ class CostsScreen extends ConsumerWidget {
               expenses.when(
                 loading: () => WithBackButton(
                   fallbackRoute: '/trip/$groupId',
-                  child: const Center(child: CircularProgressIndicator()),
+                  child:
+                      const Center(child: CircularProgressIndicator.adaptive()),
                 ),
                 error: (e, _) => WithBackButton(
                   fallbackRoute: '/trip/$groupId',
@@ -159,28 +160,24 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
         Row(
           children: [
             GlassButton(
-              icon: Icons.arrow_back_ios_new_rounded,
+              icon: appBackIcon,
               tooltip: l10n.back,
               opacity: 1,
               onTap: () => context.canPop()
                   ? context.pop()
                   : context.go('/trip/${group.groupId}'),
             ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                group.groupName ?? l10n.unnamedGroup,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style:
-                    text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-              ),
-            ),
+            const Spacer(),
             TripSyncBadge(groupId: group.groupId),
           ],
         ),
         const SizedBox(height: 16),
-        Text(l10n.tripTabCosts, style: text.displaySmall),
+        Text(
+          group.groupName ?? l10n.unnamedGroup,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: text.headlineMedium,
+        ),
         const SizedBox(height: 16),
         TripSectionControl(groupId: group.groupId, selected: TripSection.costs),
         const SizedBox(height: 16),
@@ -206,9 +203,9 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
                 money(solo ? total : mine.abs()),
                 style: text.displaySmall?.copyWith(
                   fontSize: 40,
-                  color: !solo && mine > 0
-                      ? context.swipeColors.like
-                      : scheme.onSurface,
+                  // Money coming in reads green; the heart red of "like"
+                  // says error or debt on iOS.
+                  color: !solo && mine > 0 ? scheme.primary : scheme.onSurface,
                 ),
               ),
               if (!solo && transfers.isNotEmpty) ...[

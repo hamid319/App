@@ -74,7 +74,7 @@ class _PhrasePracticeScreenState extends ConsumerState<PhrasePracticeScreen> {
         child: Padding(
           padding: const EdgeInsets.all(AppSizes.screenEdge),
           child: lang == null || queue == null
-              ? const Center(child: CircularProgressIndicator())
+              ? const Center(child: CircularProgressIndicator.adaptive())
               : queue.isEmpty
                   ? _Done(total: _total, onRestart: _start)
                   : _Card(

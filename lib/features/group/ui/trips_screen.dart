@@ -59,7 +59,7 @@ class TripsScreen extends ConsumerWidget {
               const SizedBox(height: 8),
               _Destinations(onPick: (city) => _create(context, city: city)),
             ];
-            return RefreshIndicator(
+            return RefreshIndicator.adaptive(
               onRefresh: () async => ref.invalidate(userGroupsProvider),
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),

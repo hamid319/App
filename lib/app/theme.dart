@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../core/constants/colors.dart';
@@ -163,6 +164,15 @@ class _DarkTabMarker extends InheritedWidget {
   bool updateShouldNotify(_DarkTabMarker oldWidget) => false;
 }
 
+/// Whether the app runs on Apple's platforms (HIG look) or Android (Material).
+bool get _apple =>
+    defaultTargetPlatform == TargetPlatform.iOS ||
+    defaultTargetPlatform == TargetPlatform.macOS;
+
+/// Back glyph per platform: the iOS chevron, the Material arrow on Android.
+IconData get appBackIcon =>
+    _apple ? Icons.arrow_back_ios_new_rounded : Icons.arrow_back_rounded;
+
 class AppTheme {
   static final ThemeData light = _build(AppPalette.light);
   static final ThemeData dark = _build(AppPalette.dark);
@@ -227,8 +237,9 @@ class AppTheme {
       scaffoldBackgroundColor: p.bg,
       canvasColor: p.bg,
       textTheme: textTheme,
-      // iOS has no ink ripples; a quick highlight reads more native.
-      splashFactory: NoSplash.splashFactory,
+      // iOS has no ink ripples, a quick highlight reads native there;
+      // Android users expect Material's ripple as touch feedback.
+      splashFactory: _apple ? NoSplash.splashFactory : InkSparkle.splashFactory,
       highlightColor: p.ink.withValues(alpha: 0.06),
       appBarTheme: AppBarTheme(
         centerTitle: false,
@@ -242,8 +253,7 @@ class AppTheme {
         actionsIconTheme: IconThemeData(color: p.primary),
       ),
       actionIconTheme: ActionIconThemeData(
-        backButtonIconBuilder: (_) =>
-            const Icon(Icons.arrow_back_ios_new_rounded),
+        backButtonIconBuilder: (_) => Icon(appBackIcon),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(

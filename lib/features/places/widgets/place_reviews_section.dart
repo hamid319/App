@@ -12,6 +12,7 @@ import '../../../l10n/l10n.dart';
 import '../../auth/logic/auth_controller.dart';
 import '../logic/review_controller.dart';
 import 'review_sheet.dart';
+import '../../../common/widgets/confirm_dialog.dart';
 
 /// Reviews on the place detail page: the average (from
 /// [ReviewSummary.minCountForAverage] reviews on), a button to write or
@@ -145,24 +146,11 @@ class _ReviewTile extends ConsumerWidget {
   Future<void> _report(BuildContext context, WidgetRef ref) async {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.reviewReportTitle),
-        content: Text(l10n.reviewReportBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(l10n.reviewReport),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
+    final confirmed = await confirmDialog(context,
+        title: l10n.reviewReportTitle,
+        body: l10n.reviewReportBody,
+        confirm: l10n.reviewReport);
+    if (!confirmed) return;
     try {
       await ref.read(reviewControllerProvider.notifier).report(review);
       messenger.showSnackBar(SnackBar(content: Text(l10n.reviewReported)));

@@ -34,9 +34,10 @@ class PrimaryButton extends StatelessWidget {
           ? SizedBox(
               height: 20,
               width: 20,
-              child: CircularProgressIndicator(
+              child: CircularProgressIndicator.adaptive(
                 strokeWidth: 2,
-                color: textColor ?? Theme.of(context).colorScheme.onSurface,
+                valueColor: AlwaysStoppedAnimation(
+                    textColor ?? Theme.of(context).colorScheme.onSurface),
               ),
             )
           : icon != null

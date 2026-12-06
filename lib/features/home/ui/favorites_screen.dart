@@ -14,6 +14,7 @@ import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../../swipe/logic/swipe_controller.dart';
 import '../widgets/place_ticket_tile.dart';
+import '../../../common/widgets/confirm_dialog.dart';
 
 /// Two-column photo grid of saved places with category chips as filters.
 class FavoritesScreen extends ConsumerStatefulWidget {
@@ -122,34 +123,20 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
 
   void _confirmReset(BuildContext context) {
     final l10n = context.l10n;
-    showDialog(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.clearEverythingTitle),
-        content: Text(l10n.clearEverythingBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(l10n.cancel),
-          ),
-          TextButton(
-            style: TextButton.styleFrom(
-              foregroundColor: Theme.of(context).colorScheme.error,
-            ),
-            onPressed: () async {
-              Navigator.pop(ctx);
-              await ref.read(swipeControllerProvider.notifier).resetAll();
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(l10n.clearedSnack)),
-                );
-              }
-            },
-            child: Text(l10n.clear),
-          ),
-        ],
-      ),
-    );
+    confirmDialog(context,
+            title: l10n.clearEverythingTitle,
+            body: l10n.clearEverythingBody,
+            confirm: l10n.clear,
+            destructive: true)
+        .then((ok) async {
+      if (!ok) return;
+      await ref.read(swipeControllerProvider.notifier).resetAll();
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.clearedSnack)),
+        );
+      }
+    });
   }
 }
 

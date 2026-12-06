@@ -56,7 +56,8 @@ class _PlaceSearchScreenState extends ConsumerState<PlaceSearchScreen> {
         ),
       ),
       body: city.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+        loading: () =>
+            const Center(child: CircularProgressIndicator.adaptive()),
         error: (e, _) => _Message(
           icon: Icons.cloud_off_rounded,
           text: userMessage(e, fallback: l10n.errorLoadPlaces, l10n: l10n),
@@ -85,7 +86,7 @@ class _Results extends ConsumerWidget {
         ? null
         : ref.watch(tripPlaceIdsProvider(groupId!)).value ?? const <String>{};
     return index.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => const Center(child: CircularProgressIndicator.adaptive()),
       error: (e, _) => _Message(
         icon: Icons.cloud_off_rounded,
         text: userMessage(e, fallback: l10n.errorLoadPlaces, l10n: l10n),
