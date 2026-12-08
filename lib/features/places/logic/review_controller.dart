@@ -1,16 +1,27 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../common/models/place_review.dart';
 import '../../../common/models/user_model.dart';
+import '../../../main_providers.dart';
 import '../../auth/logic/auth_controller.dart';
 import '../data/review_repository.dart';
 
 final reviewRepositoryProvider =
     Provider<ReviewRepository>((ref) => ReviewRepository());
 
-/// Visible reviews of a place, newest first.
-final placeReviewsProvider =
-    StreamProvider.autoDispose.family<List<PlaceReview>, String>((ref, placeId) {
-  return ref.watch(reviewRepositoryProvider).watchReviews(placeId);
+/// Visible reviews of a place, newest first, without those of people the
+/// user blocked.
+final placeReviewsProvider = StreamProvider.autoDispose
+    .family<List<PlaceReview>, String>((ref, placeId) {
+  final blocked = ref.watch(blockedUsersProvider).value ?? const {};
+  return ref
+      .watch(reviewRepositoryProvider)
+      .watchReviews(placeId)
+      .map((reviews) => blocked.isEmpty
+          ? reviews
+          : [
+              for (final r in reviews)
+                if (!blocked.containsKey(r.uid)) r
+            ]);
 });
 
 final reviewSummaryProvider =
@@ -74,6 +85,15 @@ class ReviewController extends Notifier<void> {
       reporterUid: _signedInUser().uid,
     );
     _refresh(review.placeId);
+  }
+
+  /// Hides every review of [review]'s author for this user (block).
+  Future<void> blockAuthor(PlaceReview review) async {
+    await ref.read(blockedUsersRepositoryProvider).block(
+          _signedInUser().uid,
+          blockedUid: review.uid,
+          name: review.authorName,
+        );
   }
 
   UserModel _signedInUser() {

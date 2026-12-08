@@ -938,5 +938,22 @@
   "placeSearchAdded": "{place} ist auf der Wunschliste",
   "tripNextTrip": "Nächste Reise",
   "tripDatesOpen": "Datum offen",
-  "tripStepDone": "Erledigt"
+  "tripStepDone": "Erledigt",
+  "termsOfUse": "Nutzungsbedingungen",
+  "termsSubtitle": "Was du posten darfst und was bei Verstößen passiert",
+  "privacyPolicy": "Datenschutzerklärung",
+  "legalConsentLead": "Mit dem Fortfahren stimmst du den",
+  "legalConsentAnd": "und der",
+  "reviewTermsLead": "Bleib fair und freundlich: keine Beleidigungen, kein Hass, keine Werbung. Es gelten die",
+  "reviewBlock": "Bewertungen dieser Person ausblenden",
+  "reviewBlockTitle": "Bewertungen dieser Person ausblenden?",
+  "reviewBlockBody": "Du siehst keine Bewertungen mehr von ihr. Rückgängig machen kannst du das unter Einstellungen → Blockierte Personen.",
+  "reviewBlocked": "Du siehst keine Bewertungen dieser Person mehr.",
+  "blockedPeopleTitle": "Blockierte Personen",
+  "blockedPeopleSubtitle": "Personen, deren Bewertungen du ausgeblendet hast",
+  "blockedPeopleBody": "Bewertungen dieser Personen siehst du nicht. Sie erfahren davon nichts.",
+  "blockedPeopleEmpty": "Du hast niemanden blockiert.",
+  "blockedPeopleUnblock": "Freigeben",
+  "legalConsentTail": " zu",
+  "reviewTermsAnd": "und die"
 }

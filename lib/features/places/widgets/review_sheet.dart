@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme.dart';
 import '../../../common/models/place_review.dart';
+import '../../../common/widgets/legal_links.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
@@ -153,6 +154,9 @@ class _ReviewSheetState extends ConsumerState<_ReviewSheet> {
                 onPressed: _busy ? null : _save,
                 child: Text(l10n.save),
               ),
+              const SizedBox(height: AppSizes.space8),
+              LegalConsentText(
+                  lead: l10n.reviewTermsLead, and: l10n.reviewTermsAnd),
               if (widget.existing != null) ...[
                 const SizedBox(height: AppSizes.space8),
                 TextButton(

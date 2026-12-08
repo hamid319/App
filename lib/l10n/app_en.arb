@@ -1580,5 +1580,22 @@
   "@placeSearchAdded": {"placeholders": {"place": {"type": "String"}}},
   "tripNextTrip": "Next trip",
   "tripDatesOpen": "Dates open",
-  "tripStepDone": "Done"
+  "tripStepDone": "Done",
+  "termsOfUse": "Terms of Use",
+  "termsSubtitle": "What you may post, and what happens if you don't",
+  "privacyPolicy": "Privacy Policy",
+  "legalConsentLead": "By continuing you agree to the",
+  "legalConsentAnd": "and the",
+  "reviewTermsLead": "Be fair and friendly: no insults, hate or ads. Reviews must follow the",
+  "reviewBlock": "Hide this person's reviews",
+  "reviewBlockTitle": "Hide reviews from this person?",
+  "reviewBlockBody": "You won't see any of their reviews again. You can undo this in Settings → Blocked people.",
+  "reviewBlocked": "You won't see reviews from this person any more.",
+  "blockedPeopleTitle": "Blocked people",
+  "blockedPeopleSubtitle": "People whose reviews you hid",
+  "blockedPeopleBody": "You don't see reviews from these people. They are not told.",
+  "blockedPeopleEmpty": "You haven't blocked anyone.",
+  "blockedPeopleUnblock": "Unblock",
+  "legalConsentTail": "",
+  "reviewTermsAnd": "and the"
 }

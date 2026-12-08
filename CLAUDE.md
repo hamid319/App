@@ -125,6 +125,7 @@ Env.googlePlacesApiKey  // from .env via flutter_dotenv; .env is NOT bundled, so
 ```
 /users/{uid}           favorites: string[], groups: string[],
                        checkIns: map<cityKey, Timestamp> (passport GPS check-ins; no check-in = pale stamp)
+  /moderation/blocked  names: map<uid, name> ≤500 (people whose reviews the user hid; private, filtered on the device)
   /packing/{groupId}   items [{id, category, key?|name?, qty?, done}] ≤150, complete (own packing list, private;
                        complete feeds suitcase miles and the evening-before reminder)
 /publicProfiles/{uid}  displayName?, photoUrl?, paypalHandle? (what trip members see of each other; get only,

@@ -162,6 +162,26 @@ class _ReviewTile extends ConsumerWidget {
     }
   }
 
+  Future<void> _block(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await confirmDialog(context,
+        title: l10n.reviewBlockTitle,
+        body: l10n.reviewBlockBody,
+        confirm: l10n.reviewBlock,
+        destructive: true);
+    if (!confirmed) return;
+    try {
+      await ref.read(reviewControllerProvider.notifier).blockAuthor(review);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.reviewBlocked)));
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(
+        content:
+            Text(userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n)),
+      ));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -195,6 +215,10 @@ class _ReviewTile extends ConsumerWidget {
                   PopupMenuItem(
                     onTap: () => _report(context, ref),
                     child: Text(l10n.reviewReport),
+                  ),
+                  PopupMenuItem(
+                    onTap: () => _block(context, ref),
+                    child: Text(l10n.reviewBlock),
                   ),
                 ],
               ),

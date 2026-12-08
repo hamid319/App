@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../logic/auth_controller.dart';
+import '../../../common/widgets/legal_links.dart';
 import '../widgets/social_sign_in_buttons.dart';
 import '../../../common/widgets/ticket.dart';
 import '../../../core/constants/sizes.dart';
@@ -178,6 +179,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: AppSizes.space16),
+                LegalConsentText(
+                  lead: context.l10n.legalConsentLead,
+                  and: context.l10n.legalConsentAnd,
+                  tail: context.l10n.legalConsentTail,
+                ),
+                const SizedBox(height: AppSizes.space8),
                 TextButton(
                   onPressed: () => context.pushReplacement('/register'),
                   child: Text(context.l10n.noAccountRegister),

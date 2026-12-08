@@ -3373,4 +3373,60 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tripStepDone => 'Erledigt';
+
+  @override
+  String get termsOfUse => 'Nutzungsbedingungen';
+
+  @override
+  String get termsSubtitle =>
+      'Was du posten darfst und was bei Verstößen passiert';
+
+  @override
+  String get privacyPolicy => 'Datenschutzerklärung';
+
+  @override
+  String get legalConsentLead => 'Mit dem Fortfahren stimmst du den';
+
+  @override
+  String get legalConsentAnd => 'und der';
+
+  @override
+  String get reviewTermsLead =>
+      'Bleib fair und freundlich: keine Beleidigungen, kein Hass, keine Werbung. Es gelten die';
+
+  @override
+  String get reviewBlock => 'Bewertungen dieser Person ausblenden';
+
+  @override
+  String get reviewBlockTitle => 'Bewertungen dieser Person ausblenden?';
+
+  @override
+  String get reviewBlockBody =>
+      'Du siehst keine Bewertungen mehr von ihr. Rückgängig machen kannst du das unter Einstellungen → Blockierte Personen.';
+
+  @override
+  String get reviewBlocked => 'Du siehst keine Bewertungen dieser Person mehr.';
+
+  @override
+  String get blockedPeopleTitle => 'Blockierte Personen';
+
+  @override
+  String get blockedPeopleSubtitle =>
+      'Personen, deren Bewertungen du ausgeblendet hast';
+
+  @override
+  String get blockedPeopleBody =>
+      'Bewertungen dieser Personen siehst du nicht. Sie erfahren davon nichts.';
+
+  @override
+  String get blockedPeopleEmpty => 'Du hast niemanden blockiert.';
+
+  @override
+  String get blockedPeopleUnblock => 'Freigeben';
+
+  @override
+  String get legalConsentTail => ' zu';
+
+  @override
+  String get reviewTermsAnd => 'und die';
 }

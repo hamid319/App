@@ -5731,6 +5731,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get tripStepDone;
+
+  /// No description provided for @termsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get termsOfUse;
+
+  /// No description provided for @termsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you may post, and what happens if you don\'t'**
+  String get termsSubtitle;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @legalConsentLead.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you agree to the'**
+  String get legalConsentLead;
+
+  /// No description provided for @legalConsentAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'and the'**
+  String get legalConsentAnd;
+
+  /// No description provided for @reviewTermsLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Be fair and friendly: no insults, hate or ads. Reviews must follow the'**
+  String get reviewTermsLead;
+
+  /// No description provided for @reviewBlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this person\'s reviews'**
+  String get reviewBlock;
+
+  /// No description provided for @reviewBlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide reviews from this person?'**
+  String get reviewBlockTitle;
+
+  /// No description provided for @reviewBlockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see any of their reviews again. You can undo this in Settings → Blocked people.'**
+  String get reviewBlockBody;
+
+  /// No description provided for @reviewBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see reviews from this person any more.'**
+  String get reviewBlocked;
+
+  /// No description provided for @blockedPeopleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked people'**
+  String get blockedPeopleTitle;
+
+  /// No description provided for @blockedPeopleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'People whose reviews you hid'**
+  String get blockedPeopleSubtitle;
+
+  /// No description provided for @blockedPeopleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t see reviews from these people. They are not told.'**
+  String get blockedPeopleBody;
+
+  /// No description provided for @blockedPeopleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t blocked anyone.'**
+  String get blockedPeopleEmpty;
+
+  /// No description provided for @blockedPeopleUnblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get blockedPeopleUnblock;
+
+  /// No description provided for @legalConsentTail.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get legalConsentTail;
+
+  /// No description provided for @reviewTermsAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'and the'**
+  String get reviewTermsAnd;
 }
 
 class _AppLocalizationsDelegate

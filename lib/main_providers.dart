@@ -9,6 +9,7 @@ import 'core/services/trip_reminder_service.dart';
 import 'common/models/group_model.dart';
 import 'features/group/data/packing_repository.dart';
 import 'features/group/data/trip_repository.dart';
+import 'features/profile/data/blocked_users_repository.dart';
 import 'features/profile/data/profile_repository.dart';
 import 'features/swipe/data/places_repository.dart';
 
@@ -46,6 +47,18 @@ final currentAccountProvider =
     StreamProvider<({String uid, bool isGuest})?>((ref) {
   return ref.watch(authServiceProvider).userChanges().map((user) =>
       user == null ? null : (uid: user.uid, isGuest: user.isAnonymous));
+});
+
+/// People whose reviews the signed-in user hid. Global because the place
+/// reviews (places) filter by it and settings (profile) lists it.
+final blockedUsersRepositoryProvider =
+    Provider<BlockedUsersRepository>((ref) => BlockedUsersRepository());
+
+/// uid -> name of the blocked people; empty for guests and when signed out.
+final blockedUsersProvider = StreamProvider<Map<String, String>>((ref) {
+  final account = ref.watch(currentAccountProvider).value;
+  if (account == null || account.isGuest) return Stream.value(const {});
+  return ref.watch(blockedUsersRepositoryProvider).watch(account.uid);
 });
 
 /// The signed-in user's trips, the same data as the trips tab.

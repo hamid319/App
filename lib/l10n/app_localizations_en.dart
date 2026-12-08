@@ -3337,4 +3337,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripStepDone => 'Done';
+
+  @override
+  String get termsOfUse => 'Terms of Use';
+
+  @override
+  String get termsSubtitle =>
+      'What you may post, and what happens if you don\'t';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get legalConsentLead => 'By continuing you agree to the';
+
+  @override
+  String get legalConsentAnd => 'and the';
+
+  @override
+  String get reviewTermsLead =>
+      'Be fair and friendly: no insults, hate or ads. Reviews must follow the';
+
+  @override
+  String get reviewBlock => 'Hide this person\'s reviews';
+
+  @override
+  String get reviewBlockTitle => 'Hide reviews from this person?';
+
+  @override
+  String get reviewBlockBody =>
+      'You won\'t see any of their reviews again. You can undo this in Settings → Blocked people.';
+
+  @override
+  String get reviewBlocked =>
+      'You won\'t see reviews from this person any more.';
+
+  @override
+  String get blockedPeopleTitle => 'Blocked people';
+
+  @override
+  String get blockedPeopleSubtitle => 'People whose reviews you hid';
+
+  @override
+  String get blockedPeopleBody =>
+      'You don\'t see reviews from these people. They are not told.';
+
+  @override
+  String get blockedPeopleEmpty => 'You haven\'t blocked anyone.';
+
+  @override
+  String get blockedPeopleUnblock => 'Unblock';
+
+  @override
+  String get legalConsentTail => '';
+
+  @override
+  String get reviewTermsAnd => 'and the';
 }
