@@ -3393,4 +3393,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewTermsAnd => 'and the';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get devTitle => 'Developer';
+
+  @override
+  String get devInfoSection => 'App';
+
+  @override
+  String get devBuildMode => 'Build';
+
+  @override
+  String get devPlatform => 'Platform';
+
+  @override
+  String get devLanguage => 'Language';
+
+  @override
+  String get devUserId => 'User ID';
+
+  @override
+  String get devSignedOut => 'Not signed in';
+
+  @override
+  String get devCopied => 'Copied';
+
+  @override
+  String get devOnboardingSection => 'Onboarding';
+
+  @override
+  String get devOnboardingPreview => 'Show onboarding';
+
+  @override
+  String get devOnboardingPreviewSubtitle =>
+      'Plays it without changing anything';
+
+  @override
+  String get devOnboardingReset => 'Show it again on the next start';
+
+  @override
+  String get devHintsReset => 'Show tips again';
+
+  @override
+  String get devHintsResetSubtitle => 'Swipe tip and guest favourite tip';
+
+  @override
+  String get devDone => 'Done';
+
+  @override
+  String get devCelebrationsSection => 'Celebrations';
+
+  @override
+  String get devTripCreated => 'Trip created';
+
+  @override
+  String get devTripJoined => 'Joined a trip';
+
+  @override
+  String get devPackingDone => 'Packing list complete';
+
+  @override
+  String get devMatch => 'It\'s a match';
+
+  @override
+  String get devStamp => 'Passport stamp';
+
+  @override
+  String get devStampSubtitle => 'Tap the stamp to press it again';
+
+  @override
+  String get devDuckSection => 'Duck';
+
+  @override
+  String get devDuckIdle => 'Idle';
+
+  @override
+  String get devDuckWave => 'Wave';
+
+  @override
+  String get devDuckHop => 'Hop';
+
+  @override
+  String get devDuckSleep => 'Sleep';
+
+  @override
+  String get devMessagesSection => 'Messages';
+
+  @override
+  String get devSnackbar => 'Short message';
+
+  @override
+  String get devSnackbarText => 'This is how a short message looks.';
+
+  @override
+  String get devErrorMessage => 'Error message';
+
+  @override
+  String get devDialog => 'Confirmation';
+
+  @override
+  String get devDialogDestructive => 'Delete confirmation';
+
+  @override
+  String get devDialogTitle => 'Really do this?';
+
+  @override
+  String get devDialogBody => 'Only a preview, nothing happens.';
+
+  @override
+  String get devConfirm => 'Confirm';
+
+  @override
+  String get devHapticsSection => 'Haptics';
+
+  @override
+  String get devHapticLight => 'Light';
+
+  @override
+  String get devHapticMedium => 'Medium';
+
+  @override
+  String get devHapticHeavy => 'Heavy';
+
+  @override
+  String get devHapticSelection => 'Selection';
+
+  @override
+  String get devSampleCity => 'Lisbon';
+
+  @override
+  String get devSamplePlace => 'Belém Tower';
+
+  @override
+  String get devVersion => 'Version';
 }

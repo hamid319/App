@@ -16,7 +16,10 @@ import '../widgets/onboarding_scenes.dart';
 const _pageCount = 3;
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key});
+  const OnboardingScreen({super.key, this.preview = false});
+
+  /// Opened from the dev page: finishing goes back and changes nothing.
+  final bool preview;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -46,6 +49,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Future<void> _finish() async {
+    if (widget.preview) {
+      context.pop();
+      return;
+    }
     await PreferencesService.setOnboardingShown();
     if (mounted) context.go('/home');
   }
