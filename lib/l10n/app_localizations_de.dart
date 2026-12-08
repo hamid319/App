@@ -3429,4 +3429,143 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reviewTermsAnd => 'und die';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get devTitle => 'Entwickler';
+
+  @override
+  String get devInfoSection => 'App';
+
+  @override
+  String get devBuildMode => 'Build';
+
+  @override
+  String get devPlatform => 'Plattform';
+
+  @override
+  String get devLanguage => 'Sprache';
+
+  @override
+  String get devUserId => 'Nutzer-ID';
+
+  @override
+  String get devSignedOut => 'Nicht angemeldet';
+
+  @override
+  String get devCopied => 'Kopiert';
+
+  @override
+  String get devOnboardingSection => 'Onboarding';
+
+  @override
+  String get devOnboardingPreview => 'Onboarding ansehen';
+
+  @override
+  String get devOnboardingPreviewSubtitle =>
+      'Spielt es ab, ohne etwas zu ändern';
+
+  @override
+  String get devOnboardingReset => 'Beim nächsten Start wieder zeigen';
+
+  @override
+  String get devHintsReset => 'Hinweise wieder zeigen';
+
+  @override
+  String get devHintsResetSubtitle =>
+      'Swipe-Hinweis und Gast-Favoriten-Hinweis';
+
+  @override
+  String get devDone => 'Erledigt';
+
+  @override
+  String get devCelebrationsSection => 'Feiern';
+
+  @override
+  String get devTripCreated => 'Reise angelegt';
+
+  @override
+  String get devTripJoined => 'Reise beigetreten';
+
+  @override
+  String get devPackingDone => 'Packliste fertig';
+
+  @override
+  String get devMatch => 'Match';
+
+  @override
+  String get devStamp => 'Passstempel';
+
+  @override
+  String get devStampSubtitle => 'Tippe auf den Stempel, um ihn neu zu drücken';
+
+  @override
+  String get devDuckSection => 'Ente';
+
+  @override
+  String get devDuckIdle => 'Ruhig';
+
+  @override
+  String get devDuckWave => 'Winken';
+
+  @override
+  String get devDuckHop => 'Hüpfen';
+
+  @override
+  String get devDuckSleep => 'Schlafen';
+
+  @override
+  String get devMessagesSection => 'Meldungen';
+
+  @override
+  String get devSnackbar => 'Kurze Meldung';
+
+  @override
+  String get devSnackbarText => 'So sieht eine kurze Meldung aus.';
+
+  @override
+  String get devErrorMessage => 'Fehlermeldung';
+
+  @override
+  String get devDialog => 'Rückfrage';
+
+  @override
+  String get devDialogDestructive => 'Rückfrage zum Löschen';
+
+  @override
+  String get devDialogTitle => 'Wirklich machen?';
+
+  @override
+  String get devDialogBody => 'Nur eine Vorschau, es passiert nichts.';
+
+  @override
+  String get devConfirm => 'Bestätigen';
+
+  @override
+  String get devHapticsSection => 'Haptik';
+
+  @override
+  String get devHapticLight => 'Leicht';
+
+  @override
+  String get devHapticMedium => 'Mittel';
+
+  @override
+  String get devHapticHeavy => 'Stark';
+
+  @override
+  String get devHapticSelection => 'Auswahl';
+
+  @override
+  String get devSampleCity => 'Lissabon';
+
+  @override
+  String get devSamplePlace => 'Torre de Belém';
+
+  @override
+  String get devVersion => 'Version';
 }

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/onboarding/ui/onboarding_screen.dart';
+import 'dev_screen.dart';
 import '../features/auth/ui/login_screen.dart';
 import '../features/auth/ui/register_screen.dart';
 import '../features/home/ui/collection_screen.dart';
@@ -74,7 +75,13 @@ GoRouter createRouter(Ref ref) {
     routes: [
       GoRoute(
         path: '/onboarding',
-        builder: (ctx, state) => const OnboardingScreen(),
+        builder: (ctx, state) => OnboardingScreen(
+            preview: state.uri.queryParameters['preview'] == '1'),
+      ),
+      // Hidden: long press on the version in settings.
+      GoRoute(
+        path: '/dev',
+        builder: (ctx, state) => const DevScreen(),
       ),
       // Auth screens sit outside the shell so logged-out users never see the
       // bottom navigation.

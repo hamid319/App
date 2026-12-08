@@ -40,6 +40,19 @@ class PreferencesService {
     await prefs.setBool('swipe_hint_seen', true);
   }
 
+  /// Dev page: show the onboarding again on the next start.
+  static Future<void> resetOnboarding() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_keyOnboardingShown);
+  }
+
+  /// Dev page: show the one-time tips (swipe, guest favourite) again.
+  static Future<void> resetHints() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('swipe_hint_seen');
+    await prefs.remove(_keyGuestFavoriteHintShown);
+  }
+
   static Future<bool> hasSeenGuestFavoriteHint() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_keyGuestFavoriteHintShown) ?? false;

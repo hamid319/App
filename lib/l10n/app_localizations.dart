@@ -5833,6 +5833,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'and the'**
   String get reviewTermsAnd;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersion(String version);
+
+  /// No description provided for @devTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer'**
+  String get devTitle;
+
+  /// No description provided for @devInfoSection.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get devInfoSection;
+
+  /// No description provided for @devBuildMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Build'**
+  String get devBuildMode;
+
+  /// No description provided for @devPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get devPlatform;
+
+  /// No description provided for @devLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get devLanguage;
+
+  /// No description provided for @devUserId.
+  ///
+  /// In en, this message translates to:
+  /// **'User ID'**
+  String get devUserId;
+
+  /// No description provided for @devSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in'**
+  String get devSignedOut;
+
+  /// No description provided for @devCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get devCopied;
+
+  /// No description provided for @devOnboardingSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Onboarding'**
+  String get devOnboardingSection;
+
+  /// No description provided for @devOnboardingPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Show onboarding'**
+  String get devOnboardingPreview;
+
+  /// No description provided for @devOnboardingPreviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plays it without changing anything'**
+  String get devOnboardingPreviewSubtitle;
+
+  /// No description provided for @devOnboardingReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Show it again on the next start'**
+  String get devOnboardingReset;
+
+  /// No description provided for @devHintsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Show tips again'**
+  String get devHintsReset;
+
+  /// No description provided for @devHintsResetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe tip and guest favourite tip'**
+  String get devHintsResetSubtitle;
+
+  /// No description provided for @devDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get devDone;
+
+  /// No description provided for @devCelebrationsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrations'**
+  String get devCelebrationsSection;
+
+  /// No description provided for @devTripCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip created'**
+  String get devTripCreated;
+
+  /// No description provided for @devTripJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined a trip'**
+  String get devTripJoined;
+
+  /// No description provided for @devPackingDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing list complete'**
+  String get devPackingDone;
+
+  /// No description provided for @devMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s a match'**
+  String get devMatch;
+
+  /// No description provided for @devStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport stamp'**
+  String get devStamp;
+
+  /// No description provided for @devStampSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the stamp to press it again'**
+  String get devStampSubtitle;
+
+  /// No description provided for @devDuckSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Duck'**
+  String get devDuckSection;
+
+  /// No description provided for @devDuckIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Idle'**
+  String get devDuckIdle;
+
+  /// No description provided for @devDuckWave.
+  ///
+  /// In en, this message translates to:
+  /// **'Wave'**
+  String get devDuckWave;
+
+  /// No description provided for @devDuckHop.
+  ///
+  /// In en, this message translates to:
+  /// **'Hop'**
+  String get devDuckHop;
+
+  /// No description provided for @devDuckSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get devDuckSleep;
+
+  /// No description provided for @devMessagesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get devMessagesSection;
+
+  /// No description provided for @devSnackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Short message'**
+  String get devSnackbar;
+
+  /// No description provided for @devSnackbarText.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how a short message looks.'**
+  String get devSnackbarText;
+
+  /// No description provided for @devErrorMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Error message'**
+  String get devErrorMessage;
+
+  /// No description provided for @devDialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmation'**
+  String get devDialog;
+
+  /// No description provided for @devDialogDestructive.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete confirmation'**
+  String get devDialogDestructive;
+
+  /// No description provided for @devDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Really do this?'**
+  String get devDialogTitle;
+
+  /// No description provided for @devDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a preview, nothing happens.'**
+  String get devDialogBody;
+
+  /// No description provided for @devConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get devConfirm;
+
+  /// No description provided for @devHapticsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptics'**
+  String get devHapticsSection;
+
+  /// No description provided for @devHapticLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get devHapticLight;
+
+  /// No description provided for @devHapticMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get devHapticMedium;
+
+  /// No description provided for @devHapticHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get devHapticHeavy;
+
+  /// No description provided for @devHapticSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Selection'**
+  String get devHapticSelection;
+
+  /// No description provided for @devSampleCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Lisbon'**
+  String get devSampleCity;
+
+  /// No description provided for @devSamplePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Belém Tower'**
+  String get devSamplePlace;
+
+  /// No description provided for @devVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get devVersion;
 }
 
 class _AppLocalizationsDelegate

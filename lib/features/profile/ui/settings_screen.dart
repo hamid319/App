@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../auth/logic/account_deletion_controller.dart';
 import '../../auth/logic/auth_controller.dart';
+import '../../../app/app_version.dart';
 import '../../../app/home_city_controller.dart';
 import '../../../app/language_picker.dart';
 import '../../../app/locale_controller.dart';
@@ -233,6 +235,7 @@ class SettingsScreen extends ConsumerWidget {
                     const _DeleteAccountTile(),
                   ],
           ),
+          const _VersionLine(),
         ],
       ),
     );
@@ -615,6 +618,36 @@ class _DeleteAccountTile extends ConsumerWidget {
 }
 
 /// A [SectionLabel] above a ticket holding [tiles], split by hairlines.
+/// The app version, small and centred under the last group. A long press
+/// opens the hidden dev page.
+class _VersionLine extends ConsumerWidget {
+  const _VersionLine();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final version = ref.watch(appVersionProvider).value;
+    if (version == null) return const SizedBox(height: AppSizes.space32);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onLongPress: () {
+        HapticFeedback.mediumImpact();
+        context.push('/dev');
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSizes.space24),
+        child: Text(
+          context.l10n.settingsVersion(version),
+          textAlign: TextAlign.center,
+          style: Theme.of(context)
+              .textTheme
+              .bodySmall
+              ?.copyWith(color: context.onBg2),
+        ),
+      ),
+    );
+  }
+}
+
 class _SettingsGroup extends StatelessWidget {
   const _SettingsGroup({required this.label, required this.tiles});
 

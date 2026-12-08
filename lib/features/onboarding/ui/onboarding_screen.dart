@@ -3,19 +3,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/locale_controller.dart';
-import '../../../app/theme.dart';
 import '../../../common/widgets/brand_mark.dart';
 import '../../../core/constants/colors.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../core/services/preferences_service.dart';
 import '../../../l10n/l10n.dart';
+import '../widgets/onboarding_scenes.dart';
 
 /// Three pages, one per promise of Out We Go: plan together, get a day plan,
-/// split costs. Each has a small drawn scene in the brand colours.
+/// split costs. Each has an animated scene in the brand colours
+/// (widgets/onboarding_scenes.dart) that drifts with the page swipe.
 const _pageCount = 3;
 
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key});
+  const OnboardingScreen({super.key, this.preview = false});
+
+  /// Opened from the dev page: finishing goes back and changes nothing.
+  final bool preview;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -45,6 +49,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Future<void> _finish() async {
+    if (widget.preview) {
+      context.pop();
+      return;
+    }
     await PreferencesService.setOnboardingShown();
     if (mounted) context.go('/home');
   }
@@ -70,6 +78,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               onPageChanged: (i) => setState(() => _currentPage = i),
               itemBuilder: (context, i) => _OnboardingPage(
                 index: i,
+                controller: _pageController,
+                active: i == _currentPage,
                 lead: pages[i].$1,
                 accent: pages[i].$2,
                 body: pages[i].$3,
@@ -140,12 +150,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 class _OnboardingPage extends StatelessWidget {
   const _OnboardingPage({
     required this.index,
+    required this.controller,
+    required this.active,
     required this.lead,
     required this.accent,
     required this.body,
   });
 
   final int index;
+  final PageController controller;
+  final bool active;
   final String lead;
   final String accent;
   final String body;
@@ -161,14 +175,36 @@ class _OnboardingPage extends StatelessWidget {
           Positioned(
             left: 0,
             right: 0,
-            top: box.maxHeight * 0.13,
-            height: box.maxHeight * 0.38,
-            child: Center(
-              child: switch (index) {
-                0 => const _PlanScene(),
-                1 => const _MapScene(),
-                _ => const _CostScene(),
+            top: box.maxHeight * 0.11,
+            height: box.maxHeight * 0.42,
+            child: AnimatedBuilder(
+              animation: controller,
+              builder: (context, scene) {
+                // -1..1 while this page slides out or in: the scene drifts
+                // a little slower than the page and fades at the edges.
+                final page = controller.hasClients &&
+                        controller.position.haveDimensions
+                    ? controller.page ?? index.toDouble()
+                    : index.toDouble();
+                final offset = (index - page).clamp(-1.0, 1.0);
+                return Opacity(
+                  opacity: 1 - offset.abs() * 0.6,
+                  child: Transform.translate(
+                    offset: Offset(offset * box.maxWidth * 0.35, 0),
+                    child: scene,
+                  ),
+                );
               },
+              child: Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: switch (index) {
+                    0 => SwipeVoteScene(active: active),
+                    1 => RouteScene(active: active),
+                    _ => SplitScene(active: active),
+                  },
+                ),
+              ),
             ),
           ),
           Positioned(
@@ -216,338 +252,6 @@ class _OnboardingPage extends StatelessWidget {
         ],
       );
     });
-  }
-}
-
-/// White rounded card with a soft shadow, slightly tilted.
-class _SceneCard extends StatelessWidget {
-  const _SceneCard({
-    required this.child,
-    this.angle = 0,
-    this.width = 220,
-  });
-
-  final Widget child;
-  final double angle;
-  final double width;
-
-  @override
-  Widget build(BuildContext context) {
-    return Transform.rotate(
-      angle: angle,
-      child: Container(
-        width: width,
-        padding: const EdgeInsets.all(AppSizes.space12),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface,
-          borderRadius: BorderRadius.circular(AppSizes.radiusMd),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x1F1F2A6B),
-              blurRadius: 24,
-              offset: Offset(0, 8),
-            ),
-          ],
-        ),
-        child: child,
-      ),
-    );
-  }
-}
-
-/// A rounded grey bar standing in for a line of text.
-class _Line extends StatelessWidget {
-  const _Line({required this.width});
-
-  final double width;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      height: 8,
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(4),
-      ),
-    );
-  }
-}
-
-/// Page 1: a wishlist idea with likes, and a poll with a clear winner.
-class _PlanScene extends StatelessWidget {
-  const _PlanScene();
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    Widget pollRow(double share, bool winner) => Padding(
-          padding: const EdgeInsets.only(top: AppSizes.space8),
-          child: Container(
-            height: 28,
-            decoration: BoxDecoration(
-              color: scheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  flex: (share * 100).round(),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: winner
-                          ? scheme.primary
-                          : scheme.outlineVariant,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                ),
-                Expanded(flex: 100 - (share * 100).round(), child: const SizedBox()),
-              ],
-            ),
-          ),
-        );
-    return SizedBox(
-      width: 320,
-      height: 240,
-      child: Stack(
-        children: [
-          Positioned(
-            left: 8,
-            top: 8,
-            child: _SceneCard(
-              angle: -0.06,
-              width: 210,
-              child: Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: BrandColors.lime,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Icon(Icons.museum_rounded,
-                        color: BrandColors.forest),
-                  ),
-                  const SizedBox(width: AppSizes.space12),
-                  const Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _Line(width: 90),
-                        SizedBox(height: 6),
-                        _Line(width: 60),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: BrandColors.coral.withValues(alpha: 0.16),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: const Icon(Icons.favorite_rounded,
-                        size: 16, color: BrandColors.coral),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            right: 8,
-            bottom: 8,
-            child: _SceneCard(
-              angle: 0.05,
-              width: 220,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const _Line(width: 120),
-                  pollRow(0.72, true),
-                  pollRow(0.28, false),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Page 2: numbered stops joined by a walking route on a small map.
-class _MapScene extends StatelessWidget {
-  const _MapScene();
-
-  @override
-  Widget build(BuildContext context) {
-    return _SceneCard(
-      width: 290,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-        child: SizedBox(
-          height: 190,
-          child: CustomPaint(
-            painter: _RoutePainter(
-              land: Theme.of(context).colorScheme.surfaceContainerHigh,
-            ),
-            child: const Stack(
-              children: [
-                Positioned(left: 26, top: 120, child: _StopDot(number: 1)),
-                Positioned(left: 118, top: 62, child: _StopDot(number: 2)),
-                Positioned(left: 214, top: 28, child: _StopDot(number: 3)),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _StopDot extends StatelessWidget {
-  const _StopDot({required this.number});
-
-  final int number;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 30,
-      height: 30,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: BrandColors.forest,
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white, width: 3),
-      ),
-      child: Text(
-        '$number',
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 13,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-}
-
-class _RoutePainter extends CustomPainter {
-  const _RoutePainter({required this.land});
-
-  final Color land;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = land);
-    // River and a park, so it reads as a map.
-    canvas.drawPath(
-      Path()
-        ..moveTo(0, size.height * 0.82)
-        ..quadraticBezierTo(size.width * 0.5, size.height * 0.68,
-            size.width, size.height * 0.86)
-        ..lineTo(size.width, size.height)
-        ..lineTo(0, size.height)
-        ..close(),
-      Paint()..color = BrandColors.lime,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(size.width * 0.62, size.height * 0.5, 70, 40),
-        const Radius.circular(10),
-      ),
-      Paint()..color = const Color(0xFFCFE8C9),
-    );
-    final route = Path()
-      ..moveTo(41, 135)
-      ..cubicTo(70, 100, 100, 90, 133, 77)
-      ..cubicTo(170, 62, 200, 52, 229, 43);
-    canvas.drawPath(
-      route,
-      Paint()
-        ..color = BrandColors.coral
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4
-        ..strokeCap = StrokeCap.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_RoutePainter old) => old.land != land;
-}
-
-/// Page 3: one person paid, the others settle up.
-class _CostScene extends StatelessWidget {
-  const _CostScene();
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    Widget person(Color color) => Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          child: const Icon(Icons.person_rounded, color: Colors.white),
-        );
-    Widget transfer(Color from) => Padding(
-          padding: const EdgeInsets.only(top: AppSizes.space12),
-          child: Row(
-            children: [
-              person(from),
-              const SizedBox(width: AppSizes.space8),
-              Expanded(
-                child: Container(
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: scheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              Icon(Icons.arrow_forward_rounded, color: scheme.onSurfaceVariant),
-              const SizedBox(width: AppSizes.space8),
-              person(BrandColors.forest),
-            ],
-          ),
-        );
-    return _SceneCard(
-      width: 280,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: context.swipeColors.mint,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Icon(Icons.euro_rounded, color: scheme.onSurface),
-              ),
-              const SizedBox(width: AppSizes.space12),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _Line(width: 110),
-                    SizedBox(height: 6),
-                    _Line(width: 70),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          transfer(BrandColors.coral),
-          transfer(const Color(0xFF0E9F7E)),
-        ],
-      ),
-    );
   }
 }
 
