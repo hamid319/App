@@ -10,9 +10,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:outwego/app/app.dart';
+import 'package:outwego/app/launch_intro.dart';
 
 void main() {
   testWidgets('App starts correctly', (WidgetTester tester) async {
+    LaunchIntro.enabled = false;
     // Build our app and trigger a frame.
     await tester.pumpWidget(
       const ProviderScope(

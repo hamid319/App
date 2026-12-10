@@ -3568,4 +3568,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get devVersion => 'Version';
+
+  @override
+  String get appBrandName => 'Out We Go';
+
+  @override
+  String get launchTagline => 'Gemeinsam Reisen planen.';
 }

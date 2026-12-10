@@ -6103,6 +6103,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version'**
   String get devVersion;
+
+  /// No description provided for @appBrandName.
+  ///
+  /// In en, this message translates to:
+  /// **'Out We Go'**
+  String get appBrandName;
+
+  /// No description provided for @launchTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan trips together.'**
+  String get launchTagline;
 }
 
 class _AppLocalizationsDelegate

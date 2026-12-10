@@ -1000,5 +1000,7 @@
   "devHapticSelection": "Auswahl",
   "devSampleCity": "Lissabon",
   "devSamplePlace": "Torre de Belém",
-  "devVersion": "Version"
+  "devVersion": "Version",
+  "appBrandName": "Out We Go",
+  "launchTagline": "Gemeinsam Reisen planen."
 }
