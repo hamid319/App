@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'check_in_watcher.dart';
+import 'launch_intro.dart';
 import 'push_watcher.dart';
 import 'theme.dart';
 import 'routes.dart';
@@ -27,7 +28,9 @@ class OutWeGoApp extends ConsumerWidget {
       // except where a page (DarkTabPage, photo headers) sets light ones.
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.dark,
-        child: CheckInWatcher(child: PushWatcher(child: child!)),
+        child: CheckInWatcher(
+          child: PushWatcher(child: LaunchIntro(child: child!)),
+        ),
       ),
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
