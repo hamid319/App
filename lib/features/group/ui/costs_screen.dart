@@ -11,6 +11,7 @@ import '../../../common/utils/money.dart';
 import '../../../common/widgets/error_view.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../core/services/link_launcher.dart';
+import '../../../common/widgets/duck_moment.dart';
 import '../../../l10n/l10n.dart';
 import '../../auth/logic/auth_controller.dart';
 import '../logic/trip_controller.dart';
@@ -278,10 +279,19 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
         ),
         const SizedBox(height: 8),
         if (expenses.isEmpty)
-          TripCard(
-            child: Text(
-              solo ? l10n.tripExpensesEmptySolo : l10n.tripExpensesEmpty,
-              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: Column(
+              children: [
+                const DuckMoment(mood: DuckMood.sleep, size: 110),
+                const SizedBox(height: 8),
+                Text(
+                  solo ? l10n.tripExpensesEmptySolo : l10n.tripExpensesEmpty,
+                  textAlign: TextAlign.center,
+                  style:
+                      text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ],
             ),
           )
         else

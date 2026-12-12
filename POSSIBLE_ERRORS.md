@@ -216,3 +216,6 @@ them are on hold until then.
 | # | Decision | Options | Blocks |
 |---|---|---|---|
 | 10.1 | ~~**When does a place count as a group match?**~~ **Decided 2026-10-23: (a) majority of participants, minimum 2 likes** (`matchThreshold` in `common/utils/group_swipes.dart`; alone on a trip every like counts). A super-like matches with one more like; one veto per member removes a place. | — | — |
+| 10.2 | ~~**Travel friends: is "show where I travel" on by default?**~~ **Decided 2026-12-12: off.** The trips tab asks once, as soon as a trip is under way; settings can change it later. Stored on the device (shortcut: a second device asks again). | — | — |
+| 10.3 | ~~**Travel friends: what do friends see?**~~ **Decided 2026-12-12: the trip's destination (country and city) and its end date**, taken from the ongoing trip, never the GPS position. Gone when the trip ends. | — | — |
+| 10.4 | ~~**Travel friends: who counts as a friend?**~~ **Decided 2026-12-12: everyone who shares a trip with you**, past or present, minus blocked people. A deleted trip or leaving it removes the link. Adding friends by code is a later step. "Start a trip together" from a friend's status: not wanted for now. | — | — |

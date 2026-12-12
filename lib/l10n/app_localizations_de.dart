@@ -1147,6 +1147,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get interestsTitle => 'Interessen';
 
   @override
+  String get interestAll => 'Alles';
+
+  @override
   String get interestsHint => 'Zeigt Orte, die zu mindestens einem passen.';
 
   @override
@@ -3599,4 +3602,36 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get devCitySceneHint =>
       'Test für Reise-Titelbilder: gezeichnet statt Foto. Oben die große Karte (animiert), hier das kleine Listenbild (still). „Jetzt“ nimmt die Uhrzeit in der Stadt.';
+
+  @override
+  String get travelFriendsTitle => 'Reisefreunde unterwegs';
+
+  @override
+  String travelFriendWhere(String place, String date) {
+    return '$place · bis $date';
+  }
+
+  @override
+  String get travelShareTitle => 'Deinen Reisefreunden zeigen, wo du bist?';
+
+  @override
+  String travelShareBody(String city) {
+    return 'Leute, mit denen du gereist bist, sehen $city und wann deine Reise endet, nie deinen genauen Standort. Ändern kannst du das in den Einstellungen.';
+  }
+
+  @override
+  String get travelShareYes => 'Zeigen';
+
+  @override
+  String get travelShareNo => 'Lieber nicht';
+
+  @override
+  String get settingsShareTravel => 'Reisefreunden zeigen, wo ich reise';
+
+  @override
+  String get settingsShareTravelSubtitle =>
+      'Ziel und Ende deiner laufenden Reise, für Leute, mit denen du gereist bist';
+
+  @override
+  String get travelMapFriends => 'Reisefreunde gerade';
 }

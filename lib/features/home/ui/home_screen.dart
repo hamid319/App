@@ -17,6 +17,7 @@ import '../../swipe/logic/swipe_controller.dart';
 import '../../swipe/widgets/discover_filters.dart';
 import '../logic/home_feed_controller.dart';
 import '../widgets/city_tip_banner.dart';
+import '../widgets/interest_chips.dart';
 import '../../../core/services/location_service.dart';
 import '../widgets/location_needed.dart';
 import '../widgets/place_ticket_tile.dart';
@@ -85,6 +86,7 @@ class _Feed extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: AppSizes.space32),
         children: [
           const _Headline(),
+          const InterestChips(),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSizes.screenEdge,

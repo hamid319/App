@@ -170,6 +170,35 @@ service cloud.firestore {
       return isOwner(group) && group.members.size() == 1;
     }
 
+    // Travel status: the destination of the user's ongoing trip, readable
+    // by the travel friends listed in visibleTo (people who share a trip;
+    // the app filters blocked ones out). Only the owner writes it.
+    match /presence/{userId} {
+      allow read: if isAuthenticated() && (
+        request.auth.uid == userId
+        || request.auth.uid in resource.data.visibleTo
+      );
+      allow create, update: if isAuthenticated()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['countryCode', 'countryName',
+             'cityId', 'cityName', 'lat', 'lng', 'until', 'visibleTo', 'updatedAt'])
+        && request.resource.data.countryCode is string
+        && request.resource.data.countryCode.size() <= 3
+        && request.resource.data.countryName is string
+        && request.resource.data.countryName.size() <= 100
+        && request.resource.data.cityId is string
+        && request.resource.data.cityId.size() <= 100
+        && request.resource.data.cityName is string
+        && request.resource.data.cityName.size() <= 100
+        && request.resource.data.lat is number
+        && request.resource.data.lng is number
+        && request.resource.data.until is timestamp
+        && request.resource.data.visibleTo is list
+        && request.resource.data.visibleTo.size() <= 500
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAuthenticated() && request.auth.uid == userId;
+    }
+
     // Public name and photo. Legacy documents containing a PayPal handle
     // are readable only by their owner until the field is removed.
     match /publicProfiles/{userId} {

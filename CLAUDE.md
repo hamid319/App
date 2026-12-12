@@ -130,6 +130,9 @@ Env.googlePlacesApiKey  // from .env via flutter_dotenv; .env is NOT bundled, so
                        complete feeds suitcase miles and the evening-before reminder)
 /publicProfiles/{uid}  displayName?, photoUrl?, paypalHandle? (what trip members see of each other; get only,
                        owner writes; /users itself is readable only by its owner)
+/presence/{uid}        countryCode, countryName, cityId, cityName, lat, lng, until, visibleTo: string[] ≤500
+                       (travel status: the ongoing trip's destination, never GPS; written by the owner while
+                       "show travel friends" is on, read by the uids in visibleTo = people who share a trip)
 /pushTokens/{token}    uid, lang, updatedAt (one per device; written by the app, read only by the
                        push Cloud Functions in functions/push.js: match, member joined, expense, journal)
 /inviteCodes/{code}    groupId, createdAt, title, cityName, ownerName (get only, no list; written by the owner)

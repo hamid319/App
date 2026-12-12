@@ -339,6 +339,7 @@
   "noCityFound": "Keine passende Stadt",
   "filtersTitle": "Filter",
   "interestsTitle": "Interessen",
+  "interestAll": "Alles",
   "interestsHint": "Zeigt Orte, die zu mindestens einem passen.",
   "radiusTitle": "Umkreis",
   "radiusKm": "{km} km",
@@ -1010,5 +1011,14 @@
   "devCitySceneSunset": "Abend",
   "devCitySceneNight": "Nacht",
   "devCitySceneNow": "Jetzt",
-  "devCitySceneHint": "Test für Reise-Titelbilder: gezeichnet statt Foto. Oben die große Karte (animiert), hier das kleine Listenbild (still). „Jetzt“ nimmt die Uhrzeit in der Stadt."
+  "devCitySceneHint": "Test für Reise-Titelbilder: gezeichnet statt Foto. Oben die große Karte (animiert), hier das kleine Listenbild (still). „Jetzt“ nimmt die Uhrzeit in der Stadt.",
+  "travelFriendsTitle": "Reisefreunde unterwegs",
+  "travelFriendWhere": "{place} · bis {date}",
+  "travelShareTitle": "Deinen Reisefreunden zeigen, wo du bist?",
+  "travelShareBody": "Leute, mit denen du gereist bist, sehen {city} und wann deine Reise endet, nie deinen genauen Standort. Ändern kannst du das in den Einstellungen.",
+  "travelShareYes": "Zeigen",
+  "travelShareNo": "Lieber nicht",
+  "settingsShareTravel": "Reisefreunden zeigen, wo ich reise",
+  "settingsShareTravelSubtitle": "Ziel und Ende deiner laufenden Reise, für Leute, mit denen du gereist bist",
+  "travelMapFriends": "Reisefreunde gerade"
 }

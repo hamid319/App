@@ -4,11 +4,13 @@ import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import '../../core/constants/colors.dart';
 
 /// A world map with a glowing orange dot on every city in [cities]
-/// (lat, lng). Without cities it shows the plain world.
+/// (lat, lng) and a green one where a travel friend is ([friends]).
+/// Without either it shows the plain world.
 class VisitedMap extends StatefulWidget {
-  const VisitedMap({super.key, required this.cities});
+  const VisitedMap({super.key, required this.cities, this.friends = const []});
 
   final List<(double lat, double lng)> cities;
+  final List<(double lat, double lng)> friends;
 
   @override
   State<VisitedMap> createState() => _VisitedMapState();
@@ -28,7 +30,10 @@ class _VisitedMapState extends State<VisitedMap> {
   @override
   void didUpdateWidget(VisitedMap old) {
     super.didUpdateWidget(old);
-    if (old.cities.length != widget.cities.length) _draw();
+    if (old.cities.length != widget.cities.length ||
+        old.friends.length != widget.friends.length) {
+      _draw();
+    }
   }
 
   Future<void> _onMapCreated(MapboxMap map) async {
@@ -58,10 +63,14 @@ class _VisitedMapState extends State<VisitedMap> {
     if (map == null || dots == null || !mounted) return;
     await dots.deleteAll();
     final cities = widget.cities;
-    if (cities.isEmpty) return;
+    if (cities.isEmpty && widget.friends.isEmpty) return;
     final orange = BrandColors.orange.toARGB32();
     final points = [
       for (final (lat, lng) in cities) Point(coordinates: Position(lng, lat)),
+    ];
+    final friends = [
+      for (final (lat, lng) in widget.friends)
+        Point(coordinates: Position(lng, lat)),
     ];
     await dots.createMulti([
       // A soft halo under each dot, so a city reads as lit up.
@@ -81,10 +90,18 @@ class _VisitedMapState extends State<VisitedMap> {
           circleStrokeColor: Colors.white.toARGB32(),
           circleStrokeWidth: 2,
         ),
+      for (final p in friends)
+        CircleAnnotationOptions(
+          geometry: p,
+          circleColor: BrandColors.forest.toARGB32(),
+          circleRadius: 9,
+          circleStrokeColor: BrandColors.lime.toARGB32(),
+          circleStrokeWidth: 3,
+        ),
     ]);
     // Never closer than a region: the dot marks a city, not a street.
     final camera = await map.cameraForCoordinatesPadding(
-      points,
+      [...points, ...friends],
       CameraOptions(),
       MbxEdgeInsets(top: 80, left: 60, bottom: 80, right: 60),
       4,

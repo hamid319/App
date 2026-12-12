@@ -279,7 +279,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
               height: 280,
               child: PlacesMap(
                 places: places,
-                onTapPlace: (place) => context.push('/place/${place.id}'),
+                onTapPlace: (place) => context.push('/place/${place.id}', extra: place),
               ),
             ),
           ),

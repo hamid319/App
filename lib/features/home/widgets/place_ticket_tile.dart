@@ -52,7 +52,7 @@ class PlaceTicketTile extends StatelessWidget {
     final name = place.nameFor(Localizations.localeOf(context).languageCode);
     final photo = PlacePhoto(place: place);
     return Ticket(
-      onTap: () => context.push('/place/${place.id}'),
+      onTap: () => context.push('/place/${place.id}', extra: place),
       onLongPress: () => showAddToTripSheet(context, place),
       notchFromBottom: placeTicketStubHeight,
       child: Column(
@@ -63,7 +63,10 @@ class PlaceTicketTile extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 hero
-                    ? Hero(tag: placePhotoHeroTag(place.id), child: photo)
+                    ? Hero(
+                        tag: placePhotoHeroTag(place.id),
+                        flightShuttleBuilder: placePhotoFlight,
+                        child: photo)
                     : photo,
                 if (overlay != null)
                   Positioned(

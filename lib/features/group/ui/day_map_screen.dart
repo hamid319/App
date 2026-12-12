@@ -23,6 +23,7 @@ import '../logic/trip_controller.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_ui.dart';
+import 'trip_detail_screen.dart' show TripSection, TripSectionControl;
 import '../../../app/theme.dart';
 
 /// One day of the trip plan on a map: numbered stops joined in walking
@@ -178,9 +179,29 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
     );
 
     final syncBadge = Positioned(
-      top: MediaQuery.paddingOf(context).top + 14,
+      top: MediaQuery.paddingOf(context).top + 62,
       right: 16,
       child: TripSyncBadge(groupId: widget.groupId),
+    );
+
+    // The trip's sections stay in reach over the map, as on the other tabs.
+    final sections = Positioned(
+      top: MediaQuery.paddingOf(context).top + 10,
+      left: 68,
+      right: 16,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: context.swipeColors.sheet.withValues(alpha: 0.94),
+          borderRadius: BorderRadius.circular(12),
+          boxShadow: const [
+            BoxShadow(color: Color(0x22000000), blurRadius: 8),
+          ],
+        ),
+        child: TripSectionControl(
+          groupId: widget.groupId,
+          selected: TripSection.map,
+        ),
+      ),
     );
 
     return Scaffold(
@@ -244,6 +265,7 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                   ],
                 ),
                 back,
+                sections,
               ],
             );
           }
@@ -279,6 +301,7 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                       ),
               ),
               back,
+              sections,
               syncBadge,
               _DaySheet(
                 group: group,
@@ -325,7 +348,7 @@ class _DayMap extends StatelessWidget {
       places: stops,
       numbered: true,
       bottomInset: MediaQuery.sizeOf(context).height * _sheetStart,
-      onTapPlace: (place) => context.push('/place/${place.id}'),
+      onTapPlace: (place) => context.push('/place/${place.id}', extra: place),
     );
   }
 }
@@ -657,7 +680,7 @@ class _StopRow extends StatelessWidget {
     final types = placeTypeLabels(l10n, place.types);
     final detail = [time, if (types.isNotEmpty) types.first].join(' · ');
     return InkWell(
-      onTap: () => context.push('/place/${place.id}'),
+      onTap: () => context.push('/place/${place.id}', extra: place),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(

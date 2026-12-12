@@ -9,6 +9,7 @@ import 'routes.dart';
 import 'locale_controller.dart';
 import 'theme_mode_controller.dart';
 import '../l10n/l10n.dart';
+import '../main_providers.dart';
 
 class OutWeGoApp extends ConsumerWidget {
   const OutWeGoApp({super.key});
@@ -17,6 +18,8 @@ class OutWeGoApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(localeControllerProvider);
     final themeMode = ref.watch(themeModeControllerProvider);
+    // Keeps the user's travel status in step with their trips.
+    ref.listen(travelStatusProvider, (_, __) {});
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => 'Out We Go',

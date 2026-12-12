@@ -141,4 +141,28 @@ class PreferencesService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt('city_tip_paused_until', until.millisecondsSinceEpoch);
   }
+
+  /// Whether travel friends may see where the user travels; null until
+  /// asked (POSSIBLE_ERRORS.md 10.2).
+  static Future<bool?> getShareTravelStatus() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool('share_travel_status');
+  }
+
+  static Future<void> setShareTravelStatus(bool share) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('share_travel_status', share);
+  }
+
+  /// What was last written to `presence/{uid}` ('' = deleted), so the app
+  /// writes only when something changed.
+  static Future<String?> getPresenceSignature() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('presence_signature');
+  }
+
+  static Future<void> setPresenceSignature(String signature) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('presence_signature', signature);
+  }
 }

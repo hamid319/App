@@ -23,7 +23,8 @@ class PlacePhoto extends StatelessWidget {
       {super.key,
       required this.place,
       this.placeholder,
-      this.fullSize = false});
+      this.fullSize = false,
+      this.decodeWidth});
 
   final PlaceModel place;
 
@@ -34,6 +35,17 @@ class PlacePhoto extends StatelessWidget {
   /// resize every frame (a stretching header): a new decode width is a new
   /// cache key, so the photo would reload and flicker.
   final bool fullSize;
+
+  /// Decode width in pixels instead of the box's (the hero flight: the box
+  /// changes every frame, the photo must not reload).
+  final int? decodeWidth;
+
+  /// The detail header right after a hero flight: the card's photo (in
+  /// memory) until the large one is decoded, instead of a shimmer.
+  Widget? _flownPhoto() {
+    final width = fullSize ? _flightDecodeWidths[place.id] : null;
+    return width == null ? null : PlacePhoto(place: place, decodeWidth: width);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,14 +61,75 @@ class PlacePhoto extends StatelessWidget {
       builder: (context, box) => CachedNetworkImage(
         imageUrl: urls.first,
         cacheManager: imageCacheManager,
-        memCacheWidth: fullSize ? null : coverCacheWidth(context, box),
+        memCacheWidth:
+            fullSize ? null : decodeWidth ?? coverCacheWidth(context, box),
         fit: BoxFit.cover,
         fadeInDuration: const Duration(milliseconds: 180),
-        placeholder: (_, __) => placeholder ?? const SkeletonImage(),
+        placeholder: (_, __) =>
+            placeholder ?? _flownPhoto() ?? const SkeletonImage(),
         errorWidget: (_, __, ___) => fallback,
       ),
     );
   }
+}
+
+/// Decode width of each place's card photo that last flew into its detail
+/// page (a few ints per session).
+final _flightDecodeWidths = <String, int>{};
+
+/// Hero flight between a card photo and the place detail header. The
+/// default flight shows the detail photo at the flying size: a new decode
+/// width every frame, so the photo reloads (shimmer, fade) while it moves.
+/// This one keeps the card's photo, already in memory, rounds its top
+/// corners like the card's, and starts decoding the large photo.
+Widget placePhotoFlight(
+  BuildContext flightContext,
+  Animation<double> animation,
+  HeroFlightDirection direction,
+  BuildContext fromContext,
+  BuildContext toContext,
+) {
+  PlacePhoto? photoOf(BuildContext c) {
+    final child = (c.widget as Hero).child;
+    return child is PlacePhoto ? child : null;
+  }
+
+  final fromPhoto = photoOf(fromContext);
+  final toPhoto = photoOf(toContext);
+  if (fromPhoto == null || toPhoto == null) {
+    return (toContext.widget as Hero).child;
+  }
+  // The card side: its photo is decoded at its own box size.
+  final cardSide = fromPhoto.fullSize ? toContext : fromContext;
+  final size = (cardSide.findRenderObject() as RenderBox?)?.size;
+  final width = size == null
+      ? null
+      : coverCacheWidth(flightContext, BoxConstraints.tight(size));
+  final place = fromPhoto.place;
+  if (width != null) _flightDecodeWidths[place.id] = width;
+  if (direction == HeroFlightDirection.push && place.imageUrls.isNotEmpty) {
+    // Same provider the detail header uses (no resize), so it lands ready.
+    precacheImage(
+      CachedNetworkImageProvider(place.imageUrls.first,
+          cacheManager: imageCacheManager),
+      flightContext,
+      onError: (_, __) {},
+    );
+  }
+  final cardIsFrom = identical(cardSide, fromContext);
+  return AnimatedBuilder(
+    animation: animation,
+    builder: (_, child) => ClipRRect(
+      borderRadius: BorderRadius.vertical(
+        top: Radius.circular(AppSizes.radiusTicket *
+            (cardIsFrom == (direction == HeroFlightDirection.push)
+                ? 1 - animation.value
+                : animation.value)),
+      ),
+      child: child,
+    ),
+    child: PlacePhoto(place: place, decodeWidth: width),
+  );
 }
 
 /// Downloads a place's first photo into the disk cache without showing it,

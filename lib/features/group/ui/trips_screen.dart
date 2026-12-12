@@ -22,6 +22,7 @@ import '../widgets/join_trip_dialog.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_create_sheet.dart';
 import '../widgets/trip_next_steps.dart';
+import '../widgets/travel_friends_section.dart';
 import '../widgets/trip_ui.dart';
 
 /// "Trips" tab: the next trip as a large card, other planned trips and
@@ -93,6 +94,7 @@ class TripsScreen extends ConsumerWidget {
                     const SizedBox(height: 24),
                     TripNextSteps(group: hero),
                   ],
+                  const TravelFriendsSection(),
                   // Nothing coming up: inspiration for the next trip.
                   if (hero == null) ...destinations,
                   if (groups.isEmpty) ...[

@@ -96,7 +96,7 @@ class _FavoritesMap extends StatelessWidget {
   Widget build(BuildContext context) {
     return PlacesMap(
       places: places,
-      onTapPlace: (place) => context.push('/place/${place.id}'),
+      onTapPlace: (place) => context.push('/place/${place.id}', extra: place),
     );
   }
 }

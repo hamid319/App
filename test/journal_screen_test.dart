@@ -44,7 +44,13 @@ Future<void> _pump(WidgetTester tester, List<JournalEntry> entries) async {
       home: const JournalScreen(groupId: 'g1'),
     ),
   ));
-  await tester.pumpAndSettle();
+  if (entries.isNotEmpty) {
+    await tester.pumpAndSettle();
+    return;
+  }
+  // Not pumpAndSettle: the empty state's duck keeps breathing.
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
 }
 
 void main() {

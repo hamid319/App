@@ -19,6 +19,7 @@ import '../../../core/services/link_launcher.dart';
 import '../../../core/services/social_sign_in_service.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
+import '../../../main_providers.dart';
 import '../logic/push_settings_controller.dart';
 import '../../../common/widgets/member_avatar.dart';
 import '../../group/logic/group_controller.dart';
@@ -110,6 +111,15 @@ class SettingsScreen extends ConsumerWidget {
                       .setEnabled(on,
                           languageCode:
                               Localizations.localeOf(context).languageCode),
+                ),
+              if (hasAccount)
+                SwitchListTile(
+                  secondary: const Icon(Icons.people_alt_outlined),
+                  title: Text(l10n.settingsShareTravel),
+                  subtitle: Text(l10n.settingsShareTravelSubtitle),
+                  value: ref.watch(travelStatusProvider).value ?? false,
+                  onChanged: (on) =>
+                      ref.read(travelStatusProvider.notifier).setSharing(on),
                 ),
             ],
           ),

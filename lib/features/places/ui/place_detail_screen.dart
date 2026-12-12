@@ -37,6 +37,12 @@ class PlaceDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final placeId = GoRouterState.of(context).pathParameters['id'] ?? '';
     final placeAsync = ref.watch(placeDetailProvider(placeId));
+    // The card's place (route extra) while the full one loads: the page and
+    // its photo are there at once, so the photo can fly in from the card.
+    final shown = GoRouterState.of(context).extra;
+    if (placeAsync.isLoading && shown is PlaceModel && shown.id == placeId) {
+      return _PlaceDetailContent(place: shown);
+    }
 
     return placeAsync.when(
       loading: () => const Scaffold(body: SkeletonDetail()),
@@ -216,6 +222,7 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
                   children: [
                     Hero(
                       tag: placePhotoHeroTag(place.id),
+                      flightShuttleBuilder: placePhotoFlight,
                       child: PlacePhoto(place: place, fullSize: true),
                     ),
                     if (place.photoCredits.isNotEmpty)

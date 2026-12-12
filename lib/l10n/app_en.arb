@@ -455,6 +455,7 @@
   "noCityFound": "No matching city",
   "filtersTitle": "Filters",
   "interestsTitle": "Interests",
+  "interestAll": "All",
   "interestsHint": "Shows places that match at least one.",
   "radiusTitle": "Distance",
   "radiusKm": "{km} km",
@@ -1653,5 +1654,16 @@
   "devCitySceneSunset": "Sunset",
   "devCitySceneNight": "Night",
   "devCitySceneNow": "Now",
-  "devCitySceneHint": "Test for trip covers: drawn instead of a photo. Above the big card (animated), here the small list picture (still). \"Now\" uses the local time in the city."
+  "devCitySceneHint": "Test for trip covers: drawn instead of a photo. Above the big card (animated), here the small list picture (still). \"Now\" uses the local time in the city.",
+  "travelFriendsTitle": "Travel friends on the road",
+  "travelFriendWhere": "{place} · until {date}",
+  "@travelFriendWhere": {"placeholders": {"place": {"type": "String"}, "date": {"type": "String"}}},
+  "travelShareTitle": "Show your travel friends where you are?",
+  "travelShareBody": "People you have travelled with see {city} and when your trip ends, never your exact location. You can change this in the settings.",
+  "@travelShareBody": {"placeholders": {"city": {"type": "String"}}},
+  "travelShareYes": "Show",
+  "travelShareNo": "Not now",
+  "settingsShareTravel": "Show travel friends where I travel",
+  "settingsShareTravelSubtitle": "Destination and end of your current trip, for people you have travelled with",
+  "travelMapFriends": "Travel friends right now"
 }

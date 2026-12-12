@@ -97,7 +97,7 @@ class _SwipeContent extends ConsumerWidget {
           canUndo: ctrl.canUndo,
           onUndo: ctrl.undo,
           onSkip: ctrl.skip,
-          onDetail: () => context.push('/place/${current.id}'),
+          onDetail: () => context.push('/place/${current.id}', extra: current),
           onLike: () async {
             unawaited(ctrl.like());
             final messenger = ScaffoldMessenger.of(context);

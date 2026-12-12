@@ -12,10 +12,12 @@ import {
   doc,
   getDoc,
   getDocs,
+  query,
   serverTimestamp,
   setDoc,
   Timestamp,
   updateDoc,
+  where,
   writeBatch,
 } from 'firebase/firestore';
 
@@ -102,6 +104,41 @@ describe('users and public profiles', () => {
     assertFails(setDoc(doc(db('alice'), 'publicProfiles/alice'), { email: 'a@example.com' })));
   test('name is capped at 100 characters', () =>
     assertFails(setDoc(doc(db('alice'), 'publicProfiles/alice'), { displayName: 'x'.repeat(101) })));
+});
+
+describe('travel status (presence/{uid})', () => {
+  const status = (visibleTo, extra = {}) => ({
+    countryCode: 'GR', countryName: 'Greece', cityId: 'athens', cityName: 'Athens',
+    lat: 37.98, lng: 23.73, until: Timestamp.now(), visibleTo,
+    updatedAt: serverTimestamp(), ...extra,
+  });
+  test('owner shares a status with travel friends', () =>
+    assertSucceeds(setDoc(doc(db('alice'), 'presence/alice'), status(['bob']))));
+  test('a listed friend reads it, a stranger does not', async () => {
+    await setDoc(doc(db('alice'), 'presence/alice'), status(['bob']));
+    await assertSucceeds(getDoc(doc(db('bob'), 'presence/alice')));
+    await assertFails(getDoc(doc(db('carol'), 'presence/alice')));
+    await assertFails(getDoc(doc(signedOut(), 'presence/alice')));
+  });
+  test('friends query the statuses shared with them, nobody lists all', async () => {
+    await setDoc(doc(db('alice'), 'presence/alice'), status(['bob']));
+    await assertSucceeds(getDocs(query(collection(db('bob'), 'presence'),
+      where('visibleTo', 'array-contains', 'bob'))));
+    await assertFails(getDocs(collection(db('bob'), 'presence')));
+  });
+  test("nobody writes someone else's status", () =>
+    assertFails(setDoc(doc(db('bob'), 'presence/alice'), status(['bob']))));
+  test('only the known fields, a GPS-free shape and at most 500 friends', async () => {
+    await assertFails(setDoc(doc(db('alice'), 'presence/alice'), status(['bob'], { accuracy: 5 })));
+    await assertFails(setDoc(doc(db('alice'), 'presence/alice'),
+      status(Array.from({ length: 501 }, (_, i) => `u${i}`))));
+    await assertFails(setDoc(doc(db('alice'), 'presence/alice'), status(['bob'], { until: 'soon' })));
+  });
+  test('owner deletes the status', async () => {
+    await setDoc(doc(db('alice'), 'presence/alice'), status(['bob']));
+    await assertFails(deleteDoc(doc(db('bob'), 'presence/alice')));
+    await assertSucceeds(deleteDoc(doc(db('alice'), 'presence/alice')));
+  });
 });
 
 describe('blocked people (users/{uid}/moderation/blocked)', () => {

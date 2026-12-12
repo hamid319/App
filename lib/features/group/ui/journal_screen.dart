@@ -9,8 +9,8 @@ import '../../../common/utils/trip_days.dart';
 import '../../../common/utils/trip_journal.dart';
 import '../../../common/widgets/error_view.dart';
 import '../../../common/widgets/member_avatar.dart';
-import '../../../common/widgets/ticket.dart';
 import '../../../core/errors/user_message.dart';
+import '../../../common/widgets/duck_moment.dart';
 import '../../../l10n/l10n.dart';
 import '../../auth/logic/auth_controller.dart';
 import '../logic/trip_controller.dart';
@@ -165,9 +165,8 @@ class _JournalBody extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 32, 16, 0),
             child: Column(
               children: [
-                const IconBadge(
-                    icon: Icons.photo_camera_outlined, tone: ChipTone.sky),
-                const SizedBox(height: 16),
+                const DuckMoment(mood: DuckMood.idle, size: 130),
+                const SizedBox(height: 12),
                 Text(l10n.journalEmptyTitle,
                     textAlign: TextAlign.center, style: text.titleLarge),
                 const SizedBox(height: 6),

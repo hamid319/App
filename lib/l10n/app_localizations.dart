@@ -2132,6 +2132,12 @@ abstract class AppLocalizations {
   /// **'Interests'**
   String get interestsTitle;
 
+  /// No description provided for @interestAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get interestAll;
+
   /// No description provided for @interestsHint.
   ///
   /// In en, this message translates to:
@@ -6163,6 +6169,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test for trip covers: drawn instead of a photo. Above the big card (animated), here the small list picture (still). \"Now\" uses the local time in the city.'**
   String get devCitySceneHint;
+
+  /// No description provided for @travelFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel friends on the road'**
+  String get travelFriendsTitle;
+
+  /// No description provided for @travelFriendWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · until {date}'**
+  String travelFriendWhere(String place, String date);
+
+  /// No description provided for @travelShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show your travel friends where you are?'**
+  String get travelShareTitle;
+
+  /// No description provided for @travelShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'People you have travelled with see {city} and when your trip ends, never your exact location. You can change this in the settings.'**
+  String travelShareBody(String city);
+
+  /// No description provided for @travelShareYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get travelShareYes;
+
+  /// No description provided for @travelShareNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get travelShareNo;
+
+  /// No description provided for @settingsShareTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show travel friends where I travel'**
+  String get settingsShareTravel;
+
+  /// No description provided for @settingsShareTravelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination and end of your current trip, for people you have travelled with'**
+  String get settingsShareTravelSubtitle;
+
+  /// No description provided for @travelMapFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel friends right now'**
+  String get travelMapFriends;
 }
 
 class _AppLocalizationsDelegate

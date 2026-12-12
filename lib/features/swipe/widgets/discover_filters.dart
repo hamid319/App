@@ -200,8 +200,9 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
                 for (final i in Interest.values.where((i) => i != Interest.food))
                   Builder(builder: (context) {
                     final on = _interests.contains(i);
-                    final fg =
-                        on ? scheme.onInverseSurface : scheme.onSurface;
+                    // The theme tints a selected chip (primarySoft), so
+                    // its text is the brand green, not white.
+                    final fg = on ? scheme.primary : scheme.onSurface;
                     return FilterChip(
                       avatar: Icon(interestIcon(i), size: 18, color: fg),
                       label: Text(interestLabel(l10n, i)),

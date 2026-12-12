@@ -366,7 +366,9 @@ class TripSegmentedControl extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerHigh,
+        // A tint, not a fixed colour: the track shows on the sheet and on
+        // the page background alike.
+        color: scheme.onSurface.withValues(alpha: 0.07),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(

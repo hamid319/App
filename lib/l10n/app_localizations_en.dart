@@ -1122,6 +1122,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interestsTitle => 'Interests';
 
   @override
+  String get interestAll => 'All';
+
+  @override
   String get interestsHint => 'Shows places that match at least one.';
 
   @override
@@ -3562,4 +3565,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devCitySceneHint =>
       'Test for trip covers: drawn instead of a photo. Above the big card (animated), here the small list picture (still). \"Now\" uses the local time in the city.';
+
+  @override
+  String get travelFriendsTitle => 'Travel friends on the road';
+
+  @override
+  String travelFriendWhere(String place, String date) {
+    return '$place · until $date';
+  }
+
+  @override
+  String get travelShareTitle => 'Show your travel friends where you are?';
+
+  @override
+  String travelShareBody(String city) {
+    return 'People you have travelled with see $city and when your trip ends, never your exact location. You can change this in the settings.';
+  }
+
+  @override
+  String get travelShareYes => 'Show';
+
+  @override
+  String get travelShareNo => 'Not now';
+
+  @override
+  String get settingsShareTravel => 'Show travel friends where I travel';
+
+  @override
+  String get settingsShareTravelSubtitle =>
+      'Destination and end of your current trip, for people you have travelled with';
+
+  @override
+  String get travelMapFriends => 'Travel friends right now';
 }

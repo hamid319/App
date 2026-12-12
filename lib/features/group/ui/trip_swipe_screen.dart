@@ -239,7 +239,7 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
         onLike: () => _vote(current, SwipeVote.like, uid),
         onSkip: () => _vote(current, SwipeVote.nope, uid),
         onSuperLike: () => _vote(current, SwipeVote.superLike, uid),
-        onDetail: () => context.push('/place/${current.id}'),
+        onDetail: () => context.push('/place/${current.id}', extra: current),
         onUndo: _undo,
         canUndo: _last != null,
       );

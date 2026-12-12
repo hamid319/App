@@ -240,6 +240,23 @@ void main() {
     expect(HomeCollection.fromSlug('nope'), isNull);
   });
 
+  test('feed: interests filter the rows and the deck count', () {
+    final museum = PlaceModel(
+        id: 'museum', name: 'M', lat: 0, lng: 0, types: const ['museum']);
+    final park = PlaceModel(
+        id: 'park', name: 'P', lat: 0, lng: 0, types: const ['park']);
+    final feed = buildHomeFeed(
+      sights: [museum, park],
+      venues: [_venue('bar', 'Mo-Su 18:00-02:00')],
+      now: _friday,
+      interests: {Interest.culture},
+    );
+    expect(feed.sightCount, 1);
+    expect(feed.mustSees.map((p) => p.id), ['museum']);
+    expect(feed.tonight, isEmpty);
+    expect(feed.hasVenues, isTrue);
+  });
+
   test('loadCityVenues returns active venues of the city, best first',
       () async {
     final db = FakeFirebaseFirestore();

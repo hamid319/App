@@ -131,8 +131,8 @@ class _SwipeDeckState extends State<SwipeDeck>
     VoidCallback? onDone,
   }) {
     _animating = true;
-    final tween = Tween(begin: _drag, end: target)
-        .chain(CurveTween(curve: curve));
+    final tween =
+        Tween(begin: _drag, end: target).chain(CurveTween(curve: curve));
     void tick() => setState(() => _drag = tween.evaluate(_anim));
     _anim
       ..duration = duration
@@ -165,8 +165,9 @@ class _SwipeDeckState extends State<SwipeDeck>
   }
 
   void _flyUp() {
-    _animateTo(Offset(_drag.dx, -_height * 1.4), AppSizes.cardOut,
-        Curves.easeIn, onDone: () => widget.onSuperLike?.call());
+    _animateTo(
+        Offset(_drag.dx, -_height * 1.4), AppSizes.cardOut, Curves.easeIn,
+        onDone: () => widget.onSuperLike?.call());
   }
 
   void _buttonSuperLike() {
@@ -317,7 +318,7 @@ const _onGold = Color(0xFF221A14);
 
 /// Height of the ticket stub under the perforation: name, one line of
 /// description and the tags.
-const double _stubHeight = 140;
+const double _stubHeight = 112;
 
 class _CardFace extends StatelessWidget {
   const _CardFace({
@@ -352,6 +353,7 @@ class _CardFace extends StatelessWidget {
               children: [
                 Hero(
                   tag: placePhotoHeroTag(place.id),
+                  flightShuttleBuilder: placePhotoFlight,
                   child: PlacePhoto(place: place),
                 ),
                 Positioned(
@@ -380,8 +382,41 @@ class _CardFace extends StatelessWidget {
                     ),
                   ),
                 ),
+                // The name sits on the photo, over a dark fade, so the
+                // picture gets the room and the stub only the details.
+                const Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: 120,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color(0x00000000), Color(0x99000000)],
+                      ),
+                    ),
+                  ),
+                ),
                 Positioned(
-                  bottom: 28,
+                  left: AppSizes.space16 + 4,
+                  right: AppSizes.space16 + 4,
+                  bottom: AppSizes.space16,
+                  child: Text(
+                    place.nameFor(lang),
+                    style: AppTypography.cardTitle().copyWith(
+                      shadows: const [
+                        Shadow(color: Color(0x66000000), blurRadius: 8),
+                      ],
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Positioned(
+                  top: 0,
+                  bottom: 0,
                   left: 0,
                   right: 0,
                   child: Center(
@@ -404,22 +439,14 @@ class _CardFace extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSizes.space16 + 4,
-                AppSizes.space16 + 2,
+                AppSizes.space12,
                 AppSizes.space16 + 4,
                 AppSizes.space12,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    place.nameFor(lang),
-                    style: AppTypography.cardTitle()
-                        .copyWith(color: theme.colorScheme.onSurface),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
                   if (description.isNotEmpty) ...[
-                    const SizedBox(height: AppSizes.space4),
                     Text(
                       description,
                       maxLines: 2,
@@ -529,7 +556,8 @@ class SwipeDeckSkeleton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                for (final (i, size) in const [46.0, 64.0, 64.0, 46.0].indexed) ...[
+                for (final (i, size)
+                    in const [46.0, 64.0, 64.0, 46.0].indexed) ...[
                   if (i > 0) const SizedBox(width: AppSizes.space16),
                   SkeletonBox(width: size, height: size, radius: size / 2),
                 ],

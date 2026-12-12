@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../common/models/interest.dart';
 import '../../../common/models/place_model.dart';
 import '../../../common/utils/opening_hours_format.dart';
 import '../../../core/services/location_service.dart';
@@ -138,21 +139,27 @@ List<PlaceModel> selectTonight(Iterable<PlaceModel> venues,
 }
 
 /// Builds the feed from loaded [sights] and [venues] (null: venues are not
-/// available here, e.g. no import for this city yet).
+/// available here, e.g. no import for this city yet). With [interests],
+/// only places that fit one of them are shown, as in the deck.
 HomeFeed buildHomeFeed({
   required List<PlaceModel> sights,
   required List<PlaceModel>? venues,
   required DateTime now,
   String salt = '',
+  Set<Interest> interests = const {},
 }) {
-  final onlySights = sights.where((p) => !p.isVenue).toList();
+  final onlySights = sights
+      .where((p) => !p.isVenue && placeMatchesInterests(p, interests))
+      .toList();
+  final venuesShown =
+      venues?.where((p) => placeMatchesInterests(p, interests)).toList();
   return HomeFeed(
     sightCount: onlySights.length,
     mustSees: selectMustSees(onlySights),
     hiddenGems: selectHiddenGems(onlySights, day: now, salt: salt),
     tonight: selectTonight(
       // Already ordered: by popularity in a city, by relevance near the user.
-      venues ?? const [],
+      venuesShown ?? const [],
       now: now,
     ),
     hasVenues: venues != null && venues.isNotEmpty,
@@ -228,6 +235,7 @@ final homeFeedProvider = FutureProvider<HomeFeed>((ref) async {
       sights: places.where((p) => !p.isVenue).toList(),
       venues: places.where((p) => p.isVenue).toList(),
       now: now,
+      interests: prefs.interests,
     );
   }
   final sights = ref.watch(citySightsProvider(city.id).future);
@@ -237,6 +245,7 @@ final homeFeedProvider = FutureProvider<HomeFeed>((ref) async {
     venues: await venues,
     now: now,
     salt: city.id,
+    interests: prefs.interests,
   );
 });
 

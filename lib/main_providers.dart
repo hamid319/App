@@ -7,9 +7,13 @@ import 'core/services/push_service.dart';
 import 'core/services/social_sign_in_service.dart';
 import 'core/services/trip_reminder_service.dart';
 import 'common/models/group_model.dart';
+import 'common/models/travel_presence.dart';
+import 'common/utils/travel_friends.dart';
 import 'features/group/data/packing_repository.dart';
 import 'features/group/data/trip_repository.dart';
 import 'features/profile/data/blocked_users_repository.dart';
+import 'features/profile/data/presence_repository.dart';
+import 'features/profile/logic/travel_status_controller.dart';
 import 'features/profile/data/profile_repository.dart';
 import 'features/swipe/data/places_repository.dart';
 
@@ -66,6 +70,33 @@ final myTripsProvider = StreamProvider<List<GroupModel>>((ref) {
   final uid = ref.watch(currentAccountProvider).value?.uid;
   if (uid == null) return Stream.value(const []);
   return ref.watch(tripRepositoryProvider).streamUserTrips(uid);
+});
+
+/// Travel statuses (`presence/{uid}`). Global because the trips tab
+/// (group) and the travel map (profile) both show travel friends.
+final presenceRepositoryProvider =
+    Provider<PresenceRepository>((ref) => PresenceRepository());
+
+/// Whether travel friends see where the user travels (null: not asked);
+/// keeps the user's own status in step while it is alive (app.dart).
+final travelStatusProvider =
+    AsyncNotifierProvider<TravelStatusController, bool?>(
+        TravelStatusController.new);
+
+/// Travel friends who are on a trip right now (people who share a trip
+/// with the user and share their status), latest trip end first.
+final friendsTravellingProvider = StreamProvider<List<TravelPresence>>((ref) {
+  final account = ref.watch(currentAccountProvider).value;
+  if (account == null || account.isGuest) return Stream.value(const []);
+  final trips = ref.watch(myTripsProvider).value ?? const [];
+  final blocked = ref.watch(blockedUsersProvider).value ?? const {};
+  final friends =
+      travelFriendUids(trips, account.uid, blocked.keys.toSet()).toSet();
+  if (friends.isEmpty) return Stream.value(const []);
+  return ref
+      .watch(presenceRepositoryProvider)
+      .watchSharedWith(account.uid)
+      .map((all) => friendsTravelling(all, friends, DateTime.now()));
 });
 
 /// Cities the signed-in user checked in at on site (passport stamps).

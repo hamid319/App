@@ -183,7 +183,7 @@ class AccountDeletionRepository {
   }
 
   /// The user document, its subcollections (hidden-gem tips, packing
-  /// lists, blocked people) and the public profile.
+  /// lists, blocked people), the public profile and the travel status.
   Future<void> deleteUserDocument(String uid) async {
     final user = _db.collection('users').doc(uid);
     await _deleteDocs(await user.collection('cityTips').get());
@@ -191,6 +191,7 @@ class AccountDeletionRepository {
     await _deleteDocs(await user.collection('moderation').get());
     await user.delete();
     await _db.collection('publicProfiles').doc(uid).delete();
+    await _db.collection('presence').doc(uid).delete();
   }
 
   Future<void> _deleteDocs(QuerySnapshot<Map<String, dynamic>> snapshot) async {
