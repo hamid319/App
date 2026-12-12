@@ -127,5 +127,30 @@ void main() {
       await ctrl.setCity(null);
       expect(container.read(discoverPreferencesProvider).value!.city, isNull);
     });
+
+    test('an ongoing trip switches the city once, a later pick stays',
+        () async {
+      await PreferencesService.setDiscoverPreferences(
+          jsonEncode({'cityId': 'nl_amsterdam'}));
+      final athens = PopularCity.byId('gr_athens')!;
+      final container = ProviderContainer(overrides: [
+        ongoingTripCityProvider
+            .overrideWith((ref) async => (groupId: 'trip1', city: athens)),
+      ]);
+      addTearDown(container.dispose);
+      container.listen(discoverPreferencesProvider, (_, __) {});
+      await container.read(ongoingTripCityProvider.future);
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      var prefs = container.read(discoverPreferencesProvider).value!;
+      expect(prefs.city?.id, 'gr_athens');
+      expect(prefs.followedTripId, 'trip1');
+
+      final ctrl = container.read(discoverPreferencesProvider.notifier);
+      await ctrl.setCity(PopularCity.byId('it_rome'));
+      await ctrl.followTrip('trip1', athens);
+      prefs = container.read(discoverPreferencesProvider).value!;
+      expect(prefs.city?.id, 'it_rome');
+    });
   });
 }

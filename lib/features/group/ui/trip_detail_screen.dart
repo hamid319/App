@@ -91,6 +91,13 @@ class TripDetailScreen extends ConsumerStatefulWidget {
 
 class _TripDetailScreenState extends ConsumerState<TripDetailScreen> {
   bool _building = false;
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -151,12 +158,18 @@ class _TripDetailScreenState extends ConsumerState<TripDetailScreen> {
           }
           final ideas =
               ref.watch(tripWishlistProvider(widget.groupId)).value ?? const [];
-          return _PlanBody(
-            group: group,
-            uid: uid,
-            ideas: ideas,
-            building: _building,
-            onBuildPlan: () => _buildPlan(group, ideas),
+          return Stack(
+            children: [
+              _PlanBody(
+                group: group,
+                uid: uid,
+                ideas: ideas,
+                building: _building,
+                onBuildPlan: () => _buildPlan(group, ideas),
+                controller: _scroll,
+              ),
+              _StickyTripBar(group: group, controller: _scroll),
+            ],
           );
         },
       ),
@@ -171,6 +184,7 @@ class _PlanBody extends ConsumerWidget {
     required this.ideas,
     required this.building,
     required this.onBuildPlan,
+    required this.controller,
   });
 
   final GroupModel group;
@@ -178,6 +192,7 @@ class _PlanBody extends ConsumerWidget {
   final List<TripIdea> ideas;
   final bool building;
   final VoidCallback onBuildPlan;
+  final ScrollController controller;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -199,6 +214,7 @@ class _PlanBody extends ConsumerWidget {
     final topPadding = MediaQuery.paddingOf(context).top;
 
     return ListView(
+      controller: controller,
       padding: EdgeInsets.zero,
       children: [
         SizedBox(
@@ -342,6 +358,76 @@ class _PlanBody extends ConsumerWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Back, the trip name and the sections, pinned once the cover has
+/// scrolled away, so they stay in reach on a long plan.
+class _StickyTripBar extends StatelessWidget {
+  const _StickyTripBar({required this.group, required this.controller});
+
+  final GroupModel group;
+  final ScrollController controller;
+
+  /// Scroll offset from which the cover has left the screen.
+  static const double showFrom = 190;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final visible = controller.hasClients && controller.offset > showFrom;
+        return AnimatedSwitcher(
+          duration: const Duration(milliseconds: 150),
+          child: !visible
+              ? const SizedBox.shrink()
+              : Material(
+                  color: context.swipeColors.sheet,
+                  elevation: 2,
+                  child: SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 0, 16, 10),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Row(
+                            children: [
+                              IconButton(
+                                icon: Icon(appBackIcon),
+                                tooltip: l10n.back,
+                                onPressed: () => context.canPop()
+                                    ? context.pop()
+                                    : context.go('/trips'),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  group.groupName ?? l10n.unnamedGroup,
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 12),
+                            child: TripSectionControl(
+                              groupId: group.groupId,
+                              selected: TripSection.plan,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+        );
+      },
     );
   }
 }

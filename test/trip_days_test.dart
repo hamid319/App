@@ -79,4 +79,20 @@ void main() {
     expect(split.past.map((t) => t.groupId), ['past', 'older']);
     expect(daysUntil(DateTime(2026, 10, 30, 8), today), 3);
   });
+
+  test('ongoingTrip picks the trip under way, latest start first', () {
+    final today = DateTime(2026, 12, 12);
+    GroupModel g(String id, DateTime? start, [DateTime? end]) =>
+        GroupModel(groupId: id, tripStart: start, tripEnd: end);
+    final trips = [
+      g('undated', null),
+      g('past', DateTime(2026, 12, 1), DateTime(2026, 12, 11)),
+      g('long', DateTime(2026, 12, 5), DateTime(2026, 12, 20)),
+      g('today', DateTime(2026, 12, 12)),
+      g('soon', DateTime(2026, 12, 13)),
+    ];
+    expect(ongoingTrip(trips, today)?.groupId, 'today');
+    expect(ongoingTrip(trips.take(3).toList(), today)?.groupId, 'long');
+    expect(ongoingTrip([g('undated', null)], today), isNull);
+  });
 }

@@ -2278,7 +2278,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dein Konto konnte nicht gelöscht werden. Bitte versuch es noch einmal.';
 
   @override
-  String get addToTrip => 'Zu Reise hinzufügen';
+  String get addToTrip => 'Zur Reise hinzufügen';
 
   @override
   String addToTripSaved(String trip) {
