@@ -76,6 +76,9 @@ Future<void> _pump(WidgetTester tester,
       tripPollsProvider.overrideWith((ref, id) => Stream.value([_poll])),
       tripSwipesProvider.overrideWith((ref, id) => Stream.value(swipes)),
       tripSwipeBadgePlacesProvider.overrideWith((ref, id) async => const []),
+      tripJournalProvider.overrideWith((ref, id) => Stream.value(const [])),
+      tripExpensesProvider.overrideWith((ref, id) => Stream.value(const [])),
+      tripClaimsProvider.overrideWith((ref, id) => Stream.value(const {})),
       tripPlacesProvider.overrideWith((ref, key) async => const [
             PlaceModel(id: 'p1', name: 'Oceanarium', lat: 38.76, lng: -9.09),
           ]),
@@ -104,8 +107,9 @@ void main() {
     expect(find.textContaining('Hamid, lea'), findsOneWidget);
     expect(find.textContaining('@'), findsNothing);
 
-    for (final tab in ['Overview', 'Map', 'Journal', 'Costs']) {
-      expect(find.text(tab), findsOneWidget);
+    // The dashboard leads into map, journal and costs, with their state.
+    for (final tile in ['Map', 'Album', 'Costs', 'No photos']) {
+      expect(find.text(tile), findsOneWidget);
     }
     // The journal is live now, no "soon" badge.
     expect(find.text('soon'), findsNothing);
@@ -131,7 +135,9 @@ void main() {
     // Swipe and search add to the wishlist; phrases are for the trip.
     expect(find.text('Swipe'), findsOneWidget);
     expect(find.text('Search'), findsOneWidget);
-    expect(find.text('For the trip'), findsOneWidget);
+    // Packing and phrases sit on the dashboard, not at the bottom.
+    expect(find.text('For the trip'), findsNothing);
+    expect(find.text('Packing list'), findsOneWidget);
     expect(find.text('Phrases'), findsOneWidget);
   });
 
@@ -184,8 +190,8 @@ void main() {
   testWidgets('German texts', (tester) async {
     await _pump(tester, locale: const Locale('de'));
     expect(find.text('Wunschliste'), findsOneWidget);
-    expect(find.text('Tagebuch'), findsOneWidget);
-    expect(find.text('Übersicht'), findsOneWidget);
+    expect(find.text('Album'), findsOneWidget);
+    expect(find.text('Keine Fotos'), findsOneWidget);
     expect(find.text('So plant ihr eure Reise'), findsOneWidget);
     expect(find.text('Jetzt swipen'), findsOneWidget);
     expect(find.text('1 von 2 haben abgestimmt'), findsOneWidget);
@@ -214,7 +220,7 @@ void main() {
     expect(find.text('Freunde einladen'), findsOneWidget);
   });
 
-  testWidgets('name and sections stay pinned once the cover scrolls away',
+  testWidgets('the name stays pinned once the cover scrolls away',
       (tester) async {
     await _pump(tester);
     // A phone-sized screen, so the plan is longer than the screen.
@@ -226,6 +232,5 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Weekend trip'), findsNWidgets(2));
-    expect(find.text('Journal'), findsNWidgets(2));
   });
 }

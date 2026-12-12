@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../common/models/group_model.dart';
+import '../../../common/models/member_location.dart';
 import '../../../common/models/place_model.dart';
 import '../../../common/models/trip_idea.dart';
 import '../../../common/models/trip_plan.dart';
@@ -15,15 +16,17 @@ import '../../../common/utils/place_type_labels.dart';
 import '../../../common/utils/trip_days.dart';
 import '../../../common/widgets/error_view.dart';
 import '../../../common/widgets/places_map.dart';
+import '../../../core/constants/colors.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../core/services/maps_launcher.dart';
 import '../../../l10n/l10n.dart';
 import '../../auth/logic/auth_controller.dart';
+import '../logic/group_location_controller.dart';
 import '../logic/trip_controller.dart';
+import '../widgets/group_location_bar.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_ui.dart';
-import 'trip_detail_screen.dart' show TripSection, TripSectionControl;
 import '../../../app/theme.dart';
 
 /// One day of the trip plan on a map: numbered stops joined in walking
@@ -178,32 +181,6 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
       ),
     );
 
-    final syncBadge = Positioned(
-      top: MediaQuery.paddingOf(context).top + 62,
-      right: 16,
-      child: TripSyncBadge(groupId: widget.groupId),
-    );
-
-    // The trip's sections stay in reach over the map, as on the other tabs.
-    final sections = Positioned(
-      top: MediaQuery.paddingOf(context).top + 10,
-      left: 68,
-      right: 16,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: context.swipeColors.sheet.withValues(alpha: 0.94),
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: const [
-            BoxShadow(color: Color(0x22000000), blurRadius: 8),
-          ],
-        ),
-        child: TripSectionControl(
-          groupId: widget.groupId,
-          selected: TripSection.map,
-        ),
-      ),
-    );
-
     return Scaffold(
       body: trip.when(
         loading: () => WithBackButton(
@@ -226,6 +203,24 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
           if (_local != null && group.tripPlan?.updatedAt != _localBase) {
             _local = null;
           }
+          // While the trip is under way the group can see who is where.
+          final now = DateTime.now();
+          final live = !group.isSolo && ongoingTrip([group], now) != null;
+          final others = live
+              ? visibleMemberLocations(
+                  ref.watch(memberLocationsProvider(group.groupId)).value ??
+                      const [],
+                  group.members,
+                  ref.watch(authControllerProvider).value?.uid ?? '',
+                  now,
+                )
+              : const <MemberLocation>[];
+          final locationBar = GroupLocationBar(group: group, locations: others);
+          final syncBadge = Positioned(
+            top: MediaQuery.paddingOf(context).top + (live ? 110 : 62),
+            right: 16,
+            child: TripSyncBadge(groupId: widget.groupId),
+          );
           final plan = _local ?? group.tripPlan;
           if (plan == null || plan.isEmpty) {
             final ideas =
@@ -241,6 +236,7 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                   padding: EdgeInsets.fromLTRB(
                       16, MediaQuery.paddingOf(context).top + 72, 16, 40),
                   children: [
+                    if (live) ...[locationBar, const SizedBox(height: 24)],
                     Icon(Icons.map_outlined, size: 48, color: scheme.primary),
                     const SizedBox(height: 12),
                     Text(l10n.tripNoPlanTitle,
@@ -265,7 +261,6 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                   ],
                 ),
                 back,
-                sections,
               ],
             );
           }
@@ -279,12 +274,23 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
             for (final id in plan.days[day])
               if (byId[id] case final p?) p,
           ];
+          final people = [
+            for (final l in others)
+              MapPerson(
+                id: l.uid,
+                initial: _initial(memberName(ref, l.uid, '')),
+                color: AvatarColors.forId(l.uid),
+                lat: l.lat,
+                lng: l.lng,
+              ),
+          ];
           final configured = ref.watch(mapsConfiguredProvider).value;
           return Stack(
             children: [
               Positioned.fill(
-                child: configured == true && stops.isNotEmpty
-                    ? _DayMap(key: ValueKey(day), stops: stops)
+                child: configured == true &&
+                        (stops.isNotEmpty || people.isNotEmpty)
+                    ? _DayMap(key: ValueKey(day), stops: stops, people: people)
                     : ColoredBox(
                         color:
                             Theme.of(context).colorScheme.surfaceContainerHigh,
@@ -301,7 +307,13 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                       ),
               ),
               back,
-              sections,
+              if (live)
+                Positioned(
+                  top: MediaQuery.paddingOf(context).top + 62,
+                  left: 16,
+                  right: 16,
+                  child: locationBar,
+                ),
               syncBadge,
               _DaySheet(
                 group: group,
@@ -337,15 +349,17 @@ const double _sheetStart = 0.58;
 /// Mapbox map with numbered pins and the walking order as a line; tapping
 /// a pin opens the place.
 class _DayMap extends StatelessWidget {
-  const _DayMap({super.key, required this.stops});
+  const _DayMap({super.key, required this.stops, required this.people});
 
   final List<PlaceModel> stops;
+  final List<MapPerson> people;
 
   @override
   Widget build(BuildContext context) {
     // The sheet covers the lower half; keep the stops above it.
     return PlacesMap(
       places: stops,
+      people: people,
       numbered: true,
       bottomInset: MediaQuery.sizeOf(context).height * _sheetStart,
       onTapPlace: (place) => context.push('/place/${place.id}', extra: place),
@@ -859,3 +873,6 @@ class _DashPainter extends CustomPainter {
   @override
   bool shouldRepaint(_DashPainter old) => old.color != color;
 }
+
+String _initial(String name) =>
+    name.trim().isEmpty ? '?' : name.trim()[0].toUpperCase();

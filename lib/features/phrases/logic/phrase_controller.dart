@@ -1,12 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../common/models/phrase_book.dart';
 import '../../../core/services/speech_service.dart';
 import '../../../main_providers.dart';
-import '../data/phrase_repository.dart';
-
-final phraseRepositoryProvider =
-    Provider<PhraseRepository>((ref) => PhraseRepository());
 
 final speechServiceProvider = Provider<SpeechService>((ref) {
   final speech = SpeechService();
@@ -23,10 +18,6 @@ final myDisplayNameProvider = FutureProvider<String?>((ref) async {
       await ref.watch(profileRepositoryProvider).getPublicProfile(uid);
   return profile.displayName;
 });
-
-/// The bundled phrasebook, loaded once.
-final phraseBookProvider = FutureProvider<PhraseBook>(
-    (ref) => ref.watch(phraseRepositoryProvider).load());
 
 /// Ids of the phrases the user marked as known, per language code.
 final knownPhrasesProvider =

@@ -66,6 +66,16 @@ class LocationService {
     }
   }
 
+  /// Positions while the app is in use (no background location), once the
+  /// device has moved [distance] metres. Ask for permission first.
+  Stream<Position> positions({int distance = 50}) =>
+      Geolocator.getPositionStream(
+        locationSettings: LocationSettings(
+          accuracy: LocationAccuracy.high,
+          distanceFilter: distance,
+        ),
+      );
+
   /// Opens where [problem] can be fixed: the device's location settings
   /// when they are off, else the app's settings (permission).
   Future<void> openSettingsFor(LocationProblem problem) async {

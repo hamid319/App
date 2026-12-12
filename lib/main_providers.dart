@@ -7,9 +7,11 @@ import 'core/services/push_service.dart';
 import 'core/services/social_sign_in_service.dart';
 import 'core/services/trip_reminder_service.dart';
 import 'common/models/group_model.dart';
+import 'common/models/phrase_book.dart';
 import 'common/models/travel_presence.dart';
 import 'common/utils/travel_friends.dart';
 import 'features/group/data/packing_repository.dart';
+import 'features/phrases/data/phrase_repository.dart';
 import 'features/group/data/trip_repository.dart';
 import 'features/profile/data/blocked_users_repository.dart';
 import 'features/profile/data/presence_repository.dart';
@@ -123,3 +125,11 @@ final placeInTripProvider = StreamProvider.autoDispose
     .family<bool, ({String groupId, String placeId})>((ref, key) => ref
         .watch(tripRepositoryProvider)
         .streamHasPlaceIdea(key.groupId, key.placeId));
+
+final phraseRepositoryProvider =
+    Provider<PhraseRepository>((ref) => PhraseRepository());
+
+/// The bundled phrasebook, loaded once. Global because the phrasebook and
+/// the trip page (its language) both use it.
+final phraseBookProvider = FutureProvider<PhraseBook>(
+    (ref) => ref.watch(phraseRepositoryProvider).load());

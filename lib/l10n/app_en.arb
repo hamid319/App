@@ -14,7 +14,7 @@
   "dayPlanReplanTitle": "Plan again?",
   "dayPlanReplanBody": "The plan is made again from the wishlist. Your changes to the days are replaced.",
   "pushSettingTitle": "Notifications",
-  "pushSettingSubtitle": "Matches, members, costs, journal",
+  "pushSettingSubtitle": "Matches, members, costs, album",
   "checkInReminderTitle": "Arrived in {city}?",
   "@checkInReminderTitle": {"placeholders": {"city": {"type": "String"}}},
   "checkInReminderBody": "Open Out We Go and get your stamp.",
@@ -320,7 +320,7 @@
   "privacyRights": "Your rights",
   "privacyRightsBody": "You can request access, correction, deletion and restriction, and withdraw consent at any time. You can delete your account yourself under Settings → Delete account.",
   "privacyItemAccount": "• Account: email address, display name, profile picture and, optionally, your PayPal.Me name. Trip members see your name, picture and PayPal.Me name, never your email.",
-  "privacyItemTrips": "• Trips: members, swipes, wishlist, day plans, costs, packing list and journal with photos, visible to the trip's members.",
+  "privacyItemTrips": "• Trips: members, swipes, wishlist, day plans, costs, packing list and the photo album, visible to the trip's members.",
   "privacyItemReceipts": "• Receipt photos are read on your device and never uploaded. We store only the recognised items.",
   "privacyItemDiagnostics": "• Crash reports through Firebase Crashlytics (90 days) and a push token if you allow notifications.",
   "privacyFullPolicy": "Full privacy policy",
@@ -757,19 +757,16 @@
   "tripStepPlanBody": "The app spreads your wishlist over the trip days, with a route on the map. You can change everything afterwards.",
   "tripStepPlanEarly": "Create the day plan now",
   "tripStepsDoneTitle": "Trip planned",
-  "tripStepsDoneBody": "Your day plan is ready. The map shows each day with its route.",
-  "tripStepsOpenMap": "Open the map",
   "tripStepsOptional": "Optional",
   "tripStepsTitleSolo": "How this trip works",
   "tripGuideSwipeBodySolo": "Swipe through places at your destination: right if you like one, left if not. What you like lands on the wishlist.",
   "tripStepWishlistBodySolo": "Collect at least 3 places: by swiping, with search or with \"+ Idea\".",
   "tripStepPlanBodySolo": "The app spreads your wishlist over the trip days, with a route on the map. You can change everything afterwards.",
-  "tripStepsDoneBodySolo": "Your day plan is ready. The map shows each day with its route.",
   "tripStepPlanNeedsDatesSolo": "Set your travel dates first, otherwise everything lands on one day.",
   "tripMapNoPlanBodySolo": "Your day plan appears here with its route once you have created it. This is how you get there:",
   "tripWishlistEmptySolo": "Collect what you want to see and do. Ideas with a place go into the day plan.",
   "tripExpensesEmptySolo": "No expenses yet. Add what you spend on the trip to keep track of your budget.",
-  "journalEmptyBodySolo": "Add the first photo or note of your trip.",
+  "journalEmptyBodySolo": "Upload your trip photos to keep them in one place.",
   "recapPlacesSolo": "Your places",
   "tripSpentSolo": "You spent",
   "receiptItemsSolo": "Items",
@@ -783,7 +780,7 @@
   "tripPhrasesSubtitle": "Key phrases for the local language",
   "tripMapNoPlanBody": "Your day plan appears here with its route once you have created it. This is how you get there:",
   "tripTabMap": "Map",
-  "tripTabJournal": "Journal",
+  "tripTabJournal": "Album",
   "tripTabCosts": "Costs",
   "tripInvite": "Invite",
   "tripInviteFriends": "Invite friends",
@@ -1114,9 +1111,9 @@
   "tripOffline": "Offline",
   "tripSyncing": "Syncing…",
   "tripOfflineHint": "Changes are saved on this device and synced when you're back online.",
-  "journalAddEntry": "Add entry",
-  "journalEmptyTitle": "No memories yet",
-  "journalEmptyBody": "Add the first photo or note of your trip. Everyone on the trip sees it.",
+  "journalAddEntry": "Add note",
+  "journalEmptyTitle": "No photos yet",
+  "journalEmptyBody": "Upload your photos. Everyone on the trip sees them and can save them, iPhone or Android.",
   "journalDayHeader": "Day {day} · {date}",
   "@journalDayHeader": {
     "placeholders": {
@@ -1170,7 +1167,7 @@
   },
   "journalOpenRecap": "View recap",
   "journalRecapShort": "Recap",
-  "journalAddShort": "Entry",
+  "journalAddShort": "Photos",
   "passportTitle": "Stamps",
   "passportCoverTitle": "STAMPS",
   "passportCoverSubtitle": "YOUR TRAVELS",
@@ -1665,5 +1662,83 @@
   "travelShareNo": "Not now",
   "settingsShareTravel": "Show travel friends where I travel",
   "settingsShareTravelSubtitle": "Destination and end of your current trip, for people you have travelled with",
-  "travelMapFriends": "Travel friends right now"
+  "travelMapFriends": "Travel friends right now",
+  "groupLocationShare": "Share my location",
+  "groupLocationSharing": "Sharing my location",
+  "groupLocationTitle": "Show the group where you are?",
+  "groupLocationBody": "While the app is open, the others on this trip see your position on the trip map, so you find each other again. Only your latest point is kept, and sharing stops when the trip ends.",
+  "groupLocationYes": "Share",
+  "groupLocationDenied": "Allow location access so the group can see you.",
+  "groupLocationNow": "just now",
+  "groupLocationMinutes": "{minutes} min ago",
+  "@groupLocationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "groupLocationHours": "{hours} h ago",
+  "@groupLocationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "groupLocationOpen": "Directions to {name}",
+  "@groupLocationOpen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripDashToday": "Today",
+  "tripDashDays": "{count, plural, =1{1 day} other{{count} days}}",
+  "@tripDashDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tripDashStops": "{count, plural, =1{1 stop} other{{count} stops}}",
+  "@tripDashStops": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tripDashPacked": "packed",
+  "tripDashReady": "{ready}/{total} ready",
+  "@tripDashReady": {
+    "placeholders": {
+      "ready": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "tripDashPhrasesPick": "Pick a language",
+  "albumAddNote": "Note",
+  "albumSaveAll": "Save all photos",
+  "albumSave": "Save photo",
+  "albumPreparing": "Getting the photos ready …",
+  "albumUploadFailed": "{count, plural, =1{1 photo could not be uploaded.} other{{count} photos could not be uploaded.}}",
+  "@albumUploadFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "albumDeletePhoto": "Delete this photo?",
+  "albumDeletePhotoBody": "It disappears for everyone on the trip.",
+  "albumWhichDay": "Which day are these photos from?",
+  "albumNoPhotos": "No photos",
+  "tripStepsDoneSub": "All steps done"
 }

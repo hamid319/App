@@ -75,6 +75,7 @@ class AccountDeletionRepository {
     await _deleteJournal(groupRef, authorUid: uid);
     await groupRef.collection('swipes').doc(uid).delete();
     await groupRef.collection('packingProgress').doc(uid).delete();
+    await groupRef.collection('locations').doc(uid).delete();
     if (group['ownerUid'] == uid) {
       // The web invite shows the organizer's first name; drop it while the
       // user still owns the trip (only the owner may write the entry).

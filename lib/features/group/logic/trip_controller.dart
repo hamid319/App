@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
@@ -224,6 +225,60 @@ final openPollCountProvider =
 final tripActionsProvider =
     NotifierProvider<TripActions, void>(TripActions.new);
 
+/// Bytes and pixel size of a picked photo, read from the header without
+/// decoding.
+Future<JournalPhotoUpload> readJournalPhoto(XFile file) async {
+  final bytes = await file.readAsBytes();
+  final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
+  final descriptor = await ui.ImageDescriptor.encoded(buffer);
+  final size = (width: descriptor.width, height: descriptor.height);
+  descriptor.dispose();
+  buffer.dispose();
+  return (bytes: bytes, width: size.width, height: size.height);
+}
+
+/// Album uploads under way, per trip: photos done and in all.
+final albumUploadProvider =
+    NotifierProvider<AlbumUpload, Map<String, ({int done, int total})>>(
+        AlbumUpload.new);
+
+/// Uploads many photos to a trip's album, one after the other. Each photo
+/// becomes its own entry (no text), so it can be deleted on its own and
+/// the journal rules need no change. Global, so leaving the album does
+/// not stop it; closing the app does.
+class AlbumUpload extends Notifier<Map<String, ({int done, int total})>> {
+  @override
+  Map<String, ({int done, int total})> build() => const {};
+
+  /// Uploads [files] for [day]; returns how many failed.
+  Future<int> add(String groupId, DateTime day, List<XFile> files) async {
+    final uid = ref.read(authControllerProvider).value?.uid;
+    if (uid == null) throw StateError('Not authenticated');
+    final repo = ref.read(journalRepositoryProvider);
+    final key = journalDayKey(day);
+    var failed = 0;
+    for (final (i, file) in files.indexed) {
+      _set(groupId, (done: i, total: files.length));
+      try {
+        await repo.addEntry(groupId,
+            authorUid: uid,
+            day: key,
+            text: '',
+            photos: [await readJournalPhoto(file)]);
+      } catch (e) {
+        // Offline or a broken file: the others still go up.
+        debugPrint('Album upload: $e');
+        failed++;
+      }
+    }
+    state = {...state}..remove(groupId);
+    return failed;
+  }
+
+  void _set(String groupId, ({int done, int total}) progress) =>
+      state = {...state, groupId: progress};
+}
+
 /// Writes of the trip planning screens. Every action needs a signed-in user.
 class TripActions extends Notifier<void> {
   @override
@@ -380,7 +435,7 @@ class TripActions extends Notifier<void> {
     void Function(int done, int total)? onProgress,
   }) async {
     final uid = _uid;
-    final uploads = [for (final f in photos) await _readPhoto(f)];
+    final uploads = [for (final f in photos) await readJournalPhoto(f)];
     await ref.read(journalRepositoryProvider).addEntry(
           groupId,
           authorUid: uid,
@@ -389,17 +444,6 @@ class TripActions extends Notifier<void> {
           photos: uploads,
           onProgress: onProgress,
         );
-  }
-
-  /// Bytes and pixel size, read from the header without decoding.
-  Future<JournalPhotoUpload> _readPhoto(XFile file) async {
-    final bytes = await file.readAsBytes();
-    final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
-    final descriptor = await ui.ImageDescriptor.encoded(buffer);
-    final size = (width: descriptor.width, height: descriptor.height);
-    descriptor.dispose();
-    buffer.dispose();
-    return (bytes: bytes, width: size.width, height: size.height);
   }
 
   Future<void> editJournalText(

@@ -63,14 +63,10 @@ class TripStepsCard extends ConsumerWidget {
     final done = core.where((s) => steps[s]!).length;
 
     if (current == null) {
-      return InsetGroup(children: [
-        _Done(
-          solo: group.isSolo,
-          onOpenMap: () => context.push('/trip/$id/day/0'),
-          showInvite: !steps[TripPackStep.friends]!,
-          onInvite: () => copyTripInvite(context, group),
-        ),
-      ]);
+      return _Done(
+        showInvite: !steps[TripPackStep.friends]!,
+        onInvite: () => copyTripInvite(context, group),
+      );
     }
 
     Widget step(TripPackStep s, int number) {
@@ -300,59 +296,67 @@ class _StepRow extends StatelessWidget {
   }
 }
 
+/// All steps done: a small green banner, since the map tile above already
+/// leads to the plan. Inviting stays here until someone joins.
 class _Done extends StatelessWidget {
-  const _Done({
-    required this.solo,
-    required this.onOpenMap,
-    required this.showInvite,
-    required this.onInvite,
-  });
+  const _Done({required this.showInvite, required this.onInvite});
 
-  final bool solo;
-  final VoidCallback onOpenMap;
   final bool showInvite;
   final VoidCallback onInvite;
+
+  static const _green = Color(0xFF0E9F7E);
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.all(AppSizes.space16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      decoration: BoxDecoration(
+        color: _green.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
         children: [
-          Row(
-            children: [
-              Icon(Icons.check_circle_rounded, color: scheme.primary),
-              const SizedBox(width: AppSizes.space12),
-              Expanded(
-                  child:
-                      Text(l10n.tripStepsDoneTitle, style: text.titleMedium)),
-            ],
+          Container(
+            width: 36,
+            height: 36,
+            decoration:
+                const BoxDecoration(color: _green, shape: BoxShape.circle),
+            child:
+                const Icon(Icons.check_rounded, color: Colors.white, size: 22),
           ),
-          const SizedBox(height: 4),
-          Text(solo ? l10n.tripStepsDoneBodySolo : l10n.tripStepsDoneBody,
-              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-          const SizedBox(height: AppSizes.space12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              FilledButton.icon(
-                onPressed: onOpenMap,
-                icon: const Icon(Icons.map_outlined, size: 20),
-                label: Text(l10n.tripStepsOpenMap),
+          const SizedBox(width: AppSizes.space12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(l10n.tripStepsDoneTitle,
+                    style: text.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.w700)),
+                Text(l10n.tripStepsDoneSub,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.bodySmall
+                        ?.copyWith(color: scheme.onSurfaceVariant)),
+              ],
+            ),
+          ),
+          if (showInvite)
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: _green,
+                foregroundColor: Colors.white,
+                visualDensity: VisualDensity.compact,
+                // The app theme makes filled buttons full width.
+                minimumSize: const Size(0, 40),
               ),
-              if (showInvite)
-                OutlinedButton.icon(
-                  onPressed: onInvite,
-                  icon: const Icon(Icons.person_add_alt_1_rounded, size: 20),
-                  label: Text(l10n.tripInvite),
-                ),
-            ],
-          ),
+              onPressed: onInvite,
+              icon: const Icon(Icons.person_add_alt_1_rounded, size: 18),
+              label: Text(l10n.tripInvite),
+            ),
         ],
       ),
     );

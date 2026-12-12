@@ -605,6 +605,23 @@ service cloud.firestore {
         allow delete: if request.auth.uid == uid || isOwner(groupData(groupId));
       }
 
+      // Where a member is right now, while they share it with the trip:
+      // the last point only, no history. Only the member writes it.
+      match /locations/{uid} {
+        allow read: if isMember(groupData(groupId));
+        allow create, update: if isMember(groupData(groupId))
+                              && request.auth.uid == uid
+                              && request.resource.data.keys().hasOnly(['lat', 'lng', 'updatedAt'])
+                              && request.resource.data.lat is number
+                              && request.resource.data.lng is number
+                              && request.resource.data.lat >= -90
+                              && request.resource.data.lat <= 90
+                              && request.resource.data.lng >= -180
+                              && request.resource.data.lng <= 180
+                              && request.resource.data.updatedAt == request.time;
+        allow delete: if request.auth.uid == uid || isOwner(groupData(groupId));
+      }
+
       // Shared packing list: things one member brings for everybody. A
       // member may only take a free item, hand back their own, and tick
       // their own as packed.

@@ -20,65 +20,17 @@ import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../../auth/logic/auth_controller.dart';
 import '../logic/group_controller.dart';
-import '../logic/packing_controller.dart';
 import '../logic/trip_controller.dart';
 import '../widgets/idea_sheet.dart';
 import '../widgets/poll_sheet.dart';
 import '../widgets/sync_badge.dart';
+import '../widgets/trip_dashboard.dart';
 import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_members_sheet.dart';
 import '../widgets/trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
 
 /// The segments of a trip.
-enum TripSection { plan, map, journal, costs }
-
-/// Segmented control shared by the trip screens. Map, journal and costs
-/// are their own routes on top of the plan.
-class TripSectionControl extends StatelessWidget {
-  const TripSectionControl({
-    super.key,
-    required this.groupId,
-    required this.selected,
-  });
-
-  final String groupId;
-  final TripSection selected;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return TripSegmentedControl(
-      segments: [
-        TripSegment(l10n.tripTabPlan),
-        TripSegment(l10n.tripTabMap),
-        TripSegment(l10n.tripTabJournal),
-        TripSegment(l10n.tripTabCosts),
-      ],
-      selected: selected.index,
-      onSelected: (i) {
-        final target = TripSection.values[i];
-        if (target == selected) return;
-        // Map, journal and costs open on top of the plan and replace each
-        // other.
-        void open(String path) => selected == TripSection.plan
-            ? context.push(path)
-            : context.pushReplacement(path);
-        switch (target) {
-          case TripSection.plan:
-            context.canPop() ? context.pop() : context.go('/trip/$groupId');
-          case TripSection.map:
-            open('/trip/$groupId/day/0');
-          case TripSection.journal:
-            open('/trip/$groupId/journal');
-          case TripSection.costs:
-            open('/trip/$groupId/costs');
-        }
-      },
-    );
-  }
-}
-
 /// A trip's plan: polls, the wishlist and the way into the day plan.
 class TripDetailScreen extends ConsumerStatefulWidget {
   const TripDetailScreen({super.key, required this.groupId});
@@ -296,14 +248,9 @@ class _PlanBody extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                TripSectionControl(
-                    groupId: group.groupId, selected: TripSection.plan),
+                // Into the map, the journal and the costs.
+                TripDashboard(group: group, uid: uid),
                 const SizedBox(height: 16),
-                // During the trip, up top: the passport check-in.
-                if (_canCheckIn(group)) ...[
-                  InsetGroup(children: [_CheckInRow(group: group)]),
-                  const SizedBox(height: 16),
-                ],
                 // What to do, in order: swipe, wishlist, day plan.
                 TripStepsCard(
                   group: group,
@@ -338,22 +285,11 @@ class _PlanBody extends ConsumerWidget {
                       label: Text(l10n.tripNewPoll),
                     ),
                   ),
-                const SizedBox(height: 16),
-                TripSectionHeader(l10n.tripSectionOnTheWay),
-                const SizedBox(height: 8),
-                InsetGroup(children: [
-                  _PackingRow(group: group, uid: uid),
-                  _ActionRow(
-                    icon: Icons.translate_rounded,
-                    title: l10n.quickPhrases,
-                    subtitle: l10n.tripPhrasesSubtitle,
-                    onTap: () =>
-                        context.push(Uri(path: '/phrases', queryParameters: {
-                      if (group.location != null)
-                        'country': group.location!.countryCode,
-                    }).toString()),
-                  ),
-                ]),
+                // The passport stamp is a bonus, so it waits at the end.
+                if (_canCheckIn(group)) ...[
+                  const SizedBox(height: 16),
+                  InsetGroup(children: [_CheckInRow(group: group)]),
+                ],
               ],
             ),
           ),
@@ -363,8 +299,8 @@ class _PlanBody extends ConsumerWidget {
   }
 }
 
-/// Back, the trip name and the sections, pinned once the cover has
-/// scrolled away, so they stay in reach on a long plan.
+/// Back and the trip name, pinned once the cover has scrolled away, so
+/// they stay in reach on a long plan.
 class _StickyTripBar extends StatelessWidget {
   const _StickyTripBar({required this.group, required this.controller});
 
@@ -414,13 +350,6 @@ class _StickyTripBar extends StatelessWidget {
                                 ),
                               ),
                             ],
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 12),
-                            child: TripSectionControl(
-                              groupId: group.groupId,
-                              selected: TripSection.plan,
-                            ),
                           ),
                         ],
                       ),
@@ -911,31 +840,6 @@ class _AddIdeas extends ConsumerWidget {
 }
 
 /// The packing list: the user's own progress and who is ready.
-class _PackingRow extends ConsumerWidget {
-  const _PackingRow({required this.group, required this.uid});
-
-  final GroupModel group;
-  final String uid;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final progress =
-        ref.watch(packingProgressProvider(group.groupId)).value ?? const {};
-    final ready =
-        group.members.where((m) => progress[m]?.complete ?? false).length;
-    return _ActionRow(
-      icon: Icons.luggage_rounded,
-      title: l10n.packingTitle,
-      subtitle: group.isSolo
-          ? l10n.packingYouProgress(progress[uid]?.percent ?? 0)
-          : l10n.packingRowSubtitle(
-              progress[uid]?.percent ?? 0, ready, group.members.length),
-      onTap: () => context.push('/trip/${group.groupId}/packing'),
-    );
-  }
-}
-
 bool _canCheckIn(GroupModel group) {
   final place = group.location;
   return place != null &&

@@ -188,6 +188,7 @@ class GroupRepository {
     // them anyway).
     await groupRef.collection('swipes').doc(userId).delete();
     await groupRef.collection('packingProgress').doc(userId).delete();
+    await groupRef.collection('locations').doc(userId).delete();
     await _db
         .collection('users')
         .doc(userId)

@@ -294,6 +294,37 @@ describe('swipes', () => {
     assertFails(setDoc(doc(db('carol'), 'groups/g1/swipes/carol'), { votes: {} })));
 });
 
+describe('group locations (groups/{g}/locations/{uid})', () => {
+  const here = () => ({ lat: 37.97, lng: 23.72, updatedAt: serverTimestamp() });
+  test('a member shares own location', () =>
+    assertSucceeds(setDoc(doc(db('alice'), 'groups/g1/locations/alice'), here())));
+  test('other members read it', async () => {
+    await setDoc(doc(db('alice'), 'groups/g1/locations/alice'), here());
+    await assertSucceeds(getDoc(doc(db('bob'), 'groups/g1/locations/alice')));
+  });
+  test('strangers cannot read it', async () => {
+    await setDoc(doc(db('alice'), 'groups/g1/locations/alice'), here());
+    await assertFails(getDoc(doc(db('carol'), 'groups/g1/locations/alice')));
+  });
+  test("a member cannot write someone else's location", () =>
+    assertFails(setDoc(doc(db('alice'), 'groups/g1/locations/bob'), here())));
+  test('strangers cannot share', () =>
+    assertFails(setDoc(doc(db('carol'), 'groups/g1/locations/carol'), here())));
+  test('no extra fields (no history, no address)', () =>
+    assertFails(setDoc(doc(db('alice'), 'groups/g1/locations/alice'),
+      { ...here(), history: [] })));
+  test('coordinates must be on Earth', () =>
+    assertFails(setDoc(doc(db('alice'), 'groups/g1/locations/alice'),
+      { ...here(), lat: 91 })));
+  test('updatedAt must be the server time', () =>
+    assertFails(setDoc(doc(db('alice'), 'groups/g1/locations/alice'),
+      { ...here(), updatedAt: Timestamp.fromDate(new Date(2030, 0, 1)) })));
+  test('the member deletes own location', async () => {
+    await setDoc(doc(db('bob'), 'groups/g1/locations/bob'), here());
+    await assertSucceeds(deleteDoc(doc(db('bob'), 'groups/g1/locations/bob')));
+  });
+});
+
 describe('expenses and claims', () => {
   test('a member adds a valid expense', () =>
     assertSucceeds(setDoc(doc(db('alice'), 'groups/g1/expenses/e2'), expense('alice'))));

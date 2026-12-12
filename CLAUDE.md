@@ -149,8 +149,12 @@ Env.googlePlacesApiKey  // from .env via flutter_dotenv; .env is NOT bundled, so
                        lines for all, untaken lines and the tip are shared by all participants)
   /packingProgress/{uid}  done, total (only the member writes; the group sees percentages, not the list)
   /packingShared/{id}  title, addedBy, bringer?, packed (things one member brings for all; take/hand back/tick own)
+  /locations/{uid}     lat, lng, updatedAt (the member's latest position while they share it with the trip;
+                       only during the trip, only while the app is open, no history; shown on the trip map)
   /journal/{id}        authorUid, day 'yyyy-MM-dd', text ≤500, photos [{path,url,width,height}] ≤6
                        (photos in Storage trips/{groupId}/journal/{id}/{i}.jpg)
+                       (shown as the trip "Album": one grid per day; a bulk upload writes one
+                       entry per photo with empty text; saving goes through the share sheet)
 /places/{placeId}      imageUrls: string[], types: string[]
                        curated (tools/city-import): id wd_<QID> or osm_<type>_<id>, source 'wikidata', cityId, status,
                        names/descriptions/wikipediaUrls per language, interests, popularity,

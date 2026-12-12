@@ -9,6 +9,7 @@ import 'routes.dart';
 import 'locale_controller.dart';
 import 'theme_mode_controller.dart';
 import '../l10n/l10n.dart';
+import '../features/group/logic/group_location_controller.dart';
 import '../main_providers.dart';
 
 class OutWeGoApp extends ConsumerWidget {
@@ -20,6 +21,8 @@ class OutWeGoApp extends ConsumerWidget {
     final themeMode = ref.watch(themeModeControllerProvider);
     // Keeps the user's travel status in step with their trips.
     ref.listen(travelStatusProvider, (_, __) {});
+    // Shares the position with groups that asked for it, while open.
+    ref.listen(groupLocationProvider, (_, __) {});
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) => 'Out We Go',

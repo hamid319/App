@@ -9,6 +9,7 @@ import 'package:outwego/features/auth/logic/auth_controller.dart';
 import 'package:outwego/features/group/logic/group_controller.dart';
 import 'package:outwego/features/group/logic/trip_controller.dart';
 import 'package:outwego/features/group/ui/journal_screen.dart';
+import 'package:outwego/features/group/widgets/journal_photos.dart';
 import 'package:outwego/l10n/app_localizations.dart';
 
 class _StaticAuth extends AuthController {
@@ -56,10 +57,40 @@ Future<void> _pump(WidgetTester tester, List<JournalEntry> entries) async {
 void main() {
   testWidgets('empty journal invites the first memory', (tester) async {
     await _pump(tester, const []);
-    expect(find.text('No memories yet'), findsOneWidget);
-    // The trip has ended, so both buttons share the row (short labels).
-    expect(find.text('Entry'), findsOneWidget);
-    expect(find.text('Recap'), findsOneWidget);
+    expect(find.text('No photos yet'), findsOneWidget);
+    expect(find.text('Photos'), findsOneWidget);
+    expect(find.text('Note'), findsOneWidget);
+    // The trip has ended, so the recap is one tap away.
+    expect(find.byTooltip('View recap'), findsOneWidget);
+    // Nothing to save yet.
+    expect(find.byTooltip('Save all photos'), findsNothing);
+  });
+
+  testWidgets('a day shows everyone\'s photos in one grid', (tester) async {
+    JournalPhoto photo(String id) => JournalPhoto(
+        path: 'trips/g1/journal/$id/0.jpg',
+        url: 'https://example.com/$id.jpg',
+        width: 4,
+        height: 3);
+    await _pump(tester, [
+      JournalEntry(
+          id: 'a',
+          authorUid: 'lea',
+          day: '2025-10-30',
+          text: '',
+          photos: [photo('a')]),
+      JournalEntry(
+          id: 'b',
+          authorUid: 'me',
+          day: '2025-10-30',
+          text: 'Pastéis',
+          photos: [photo('b')]),
+    ]);
+    expect(find.byType(JournalImage), findsNWidgets(2));
+    // Only the entry with text gets a note card below the grid.
+    expect(find.text('Pastéis'), findsOneWidget);
+    expect(find.byTooltip('Entry options'), findsOneWidget);
+    expect(find.byTooltip('Save all photos'), findsOneWidget);
   });
 
   testWidgets('entries are grouped under their trip day', (tester) async {

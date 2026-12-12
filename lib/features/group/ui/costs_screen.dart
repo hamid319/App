@@ -19,7 +19,6 @@ import '../widgets/expense_sheet.dart';
 import '../widgets/receipt_scan.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_ui.dart';
-import 'trip_detail_screen.dart';
 
 /// Shared costs of a trip: what I get or owe, who pays whom, and the list
 /// of expenses.
@@ -173,14 +172,13 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
           ],
         ),
         const SizedBox(height: 16),
+        // Which part of the trip this is; the trip page leads here.
         Text(
-          group.groupName ?? l10n.unnamedGroup,
+          l10n.tripTabCosts,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: text.headlineMedium,
         ),
-        const SizedBox(height: 16),
-        TripSectionControl(groupId: group.groupId, selected: TripSection.costs),
         const SizedBox(height: 16),
         TripCard(
           radius: 20,

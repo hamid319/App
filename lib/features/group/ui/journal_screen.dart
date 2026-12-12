@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 
 import '../../../common/models/group_model.dart';
 import '../../../common/models/journal_entry.dart';
 import '../../../common/utils/trip_days.dart';
 import '../../../common/utils/trip_journal.dart';
+import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/error_view.dart';
 import '../../../common/widgets/member_avatar.dart';
 import '../../../core/errors/user_message.dart';
@@ -18,10 +20,10 @@ import '../widgets/journal_entry_sheet.dart';
 import '../widgets/journal_photos.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_ui.dart';
-import 'trip_detail_screen.dart';
 import '../../../app/theme.dart';
 
-/// The trip journal: everyone's notes and photos, grouped by trip day.
+/// The trip album: everyone's photos as one grid per trip day, notes
+/// below them. Anyone on the trip can save any photo to their phone.
 class JournalScreen extends ConsumerWidget {
   const JournalScreen({super.key, required this.groupId});
 
@@ -54,13 +56,6 @@ class JournalScreen extends ConsumerWidget {
           final entries = journal.value ?? const <JournalEntry>[];
           final canRecap = entries.isNotEmpty ||
               isTripOver(group.tripStart, group.tripEnd, DateTime.now());
-          // Side by side with the recap button the long label does not fit.
-          FloatingPrimaryButton add({required bool short}) =>
-              FloatingPrimaryButton(
-                label: short ? l10n.journalAddShort : l10n.journalAddEntry,
-                icon: Icons.add_rounded,
-                onPressed: () => showJournalEntrySheet(context, group),
-              );
           return Stack(
             children: [
               journal.when(
@@ -71,35 +66,39 @@ class JournalScreen extends ConsumerWidget {
                       userMessage(e, fallback: l10n.errorGeneric, l10n: l10n),
                   onRetry: () => ref.invalidate(tripJournalProvider(groupId)),
                 )),
-                data: (list) =>
-                    _JournalBody(group: group, uid: uid, entries: list),
+                data: (list) => _JournalBody(
+                    group: group, uid: uid, entries: list, canRecap: canRecap),
               ),
               BottomFloat(
-                button: canRecap
-                    ? Row(
-                        children: [
-                          Expanded(
-                            child: SizedBox(
-                              height: 54,
-                              child: OutlinedButton(
-                                style: OutlinedButton.styleFrom(
-                                  backgroundColor:
-                                      Theme.of(context).colorScheme.surface,
-                                  shape: const StadiumBorder(),
-                                ),
-                                onPressed: () =>
-                                    context.push('/trip/$groupId/recap'),
-                                child: Text(l10n.journalRecapShort,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis),
-                              ),
-                            ),
+                button: Row(
+                  children: [
+                    Expanded(
+                      child: SizedBox(
+                        height: 54,
+                        child: OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            backgroundColor:
+                                Theme.of(context).colorScheme.surface,
+                            shape: const StadiumBorder(),
                           ),
-                          const SizedBox(width: 10),
-                          Expanded(child: add(short: true)),
-                        ],
-                      )
-                    : add(short: false),
+                          icon: const Icon(Icons.edit_note_rounded),
+                          onPressed: () =>
+                              showJournalEntrySheet(context, group),
+                          label: Text(l10n.albumAddNote,
+                              maxLines: 1, overflow: TextOverflow.ellipsis),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: FloatingPrimaryButton(
+                        label: l10n.journalAddShort,
+                        icon: Icons.add_photo_alternate_outlined,
+                        onPressed: () => _addPhotos(context, ref, group),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           );
@@ -109,16 +108,74 @@ class JournalScreen extends ConsumerWidget {
   }
 }
 
+/// Picks any number of photos and uploads them for a trip day: today
+/// during the trip (or without dates), else the day the user chooses.
+Future<void> _addPhotos(
+    BuildContext context, WidgetRef ref, GroupModel group) async {
+  final l10n = context.l10n;
+  final days = tripDays(group.tripStart, group.tripEnd);
+  final now = DateTime.now();
+  var day = defaultJournalDay(days, now);
+  final List<XFile> files;
+  try {
+    // Downscaled by the picker: about 0.5-1 MB per photo.
+    files = await ImagePicker()
+        .pickMultiImage(maxWidth: 2048, maxHeight: 2048, imageQuality: 80);
+  } catch (e) {
+    if (context.mounted) {
+      showTripSnack(
+          context, userMessage(e, fallback: l10n.journalPickError, l10n: l10n),
+          error: true);
+    }
+    return;
+  }
+  if (files.isEmpty || !context.mounted) return;
+  if (days.length > 1 && !days.any((d) => daysUntil(d, now) == 0)) {
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final picked = await showModalBottomSheet<DateTime>(
+      context: context,
+      useSafeArea: true,
+      builder: (context) => ListView(
+        shrinkWrap: true,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+            child: Text(l10n.albumWhichDay,
+                style: Theme.of(context).textTheme.titleMedium),
+          ),
+          for (final (i, d) in days.indexed)
+            ListTile(
+              title: Text(l10n.journalDayHeader(
+                  i + 1, DateFormat.MMMMEEEEd(locale).format(d))),
+              onTap: () => Navigator.pop(context, d),
+            ),
+          const SizedBox(height: 12),
+        ],
+      ),
+    );
+    if (picked == null) return;
+    day = picked;
+  }
+  final failed = await ref
+      .read(albumUploadProvider.notifier)
+      .add(group.groupId, day, files);
+  if (failed > 0 && context.mounted) {
+    showTripSnack(context, l10n.albumUploadFailed(failed), error: true);
+  }
+}
+
 class _JournalBody extends ConsumerWidget {
   const _JournalBody({
     required this.group,
     required this.uid,
     required this.entries,
+    required this.canRecap,
   });
 
   final GroupModel group;
   final String uid;
   final List<JournalEntry> entries;
+  final bool canRecap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -147,18 +204,38 @@ class _JournalBody extends ConsumerWidget {
             ),
             const Spacer(),
             TripSyncBadge(groupId: group.groupId),
+            if (canRecap)
+              IconButton(
+                tooltip: l10n.journalOpenRecap,
+                icon: const Icon(Icons.auto_awesome_outlined),
+                onPressed: () => context.push('/trip/${group.groupId}/recap'),
+              ),
+            if (photos > 0)
+              Builder(
+                builder: (context) => IconButton(
+                  tooltip: l10n.albumSaveAll,
+                  icon: Icon(Icons.adaptive.share),
+                  onPressed: () => shareJournalPhotos(
+                      context, [for (final e in entries) ...e.photos]),
+                ),
+              ),
           ],
         ),
         const SizedBox(height: 16),
+        // Which part of the trip this is; the trip page leads here.
         Text(
-          group.groupName ?? l10n.unnamedGroup,
+          l10n.tripTabJournal,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: text.headlineMedium,
         ),
-        const SizedBox(height: 16),
-        TripSectionControl(
-            groupId: group.groupId, selected: TripSection.journal),
+        if (ref.watch(albumUploadProvider)[group.groupId] case final up?) ...[
+          const SizedBox(height: 12),
+          Text(l10n.journalUploading(up.done + 1, up.total),
+              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+          const SizedBox(height: 6),
+          LinearProgressIndicator(value: up.done / up.total),
+        ],
         const SizedBox(height: 16),
         if (entries.isEmpty)
           Padding(
@@ -205,10 +282,12 @@ class _JournalBody extends ConsumerWidget {
                 ),
               ),
             ),
-            for (final entry in day.entries) ...[
-              _EntryCard(group: group, uid: uid, entry: entry),
-              const SizedBox(height: 10),
-            ],
+            _DayPhotos(group: group, uid: uid, entries: day.entries),
+            for (final entry in day.entries)
+              if (entry.text.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                _EntryCard(group: group, uid: uid, entry: entry),
+              ],
           ],
         ],
       ],
@@ -220,6 +299,101 @@ class _JournalBody extends ConsumerWidget {
     return day.tripDay == null
         ? date
         : l10n.journalDayHeader(day.tripDay!, date);
+  }
+}
+
+/// A day's photos from everyone, three in a row; a tap opens them full
+/// screen with who took each, its note, save and (own photos) delete.
+class _DayPhotos extends ConsumerWidget {
+  const _DayPhotos({
+    required this.group,
+    required this.uid,
+    required this.entries,
+  });
+
+  final GroupModel group;
+  final String uid;
+  final List<JournalEntry> entries;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final items = [
+      for (final e in entries)
+        for (final p in e.photos) (entry: e, photo: p),
+    ];
+    if (items.isEmpty) return const SizedBox.shrink();
+    final photos = [for (final i in items) i.photo];
+
+    String author(JournalEntry e) {
+      if (e.authorUid == uid) return l10n.tripYou;
+      final i = group.members.indexOf(e.authorUid);
+      return memberName(ref, e.authorUid,
+          i < 0 ? l10n.userFallbackName : l10n.memberFallback(i + 1));
+    }
+
+    Future<void> delete(BuildContext viewer, JournalEntry entry) async {
+      final ok = await confirmDialog(viewer,
+          title: l10n.albumDeletePhoto,
+          body: entry.photos.length > 1 || entry.text.isNotEmpty
+              ? l10n.journalDeleteBody
+              : l10n.albumDeletePhotoBody,
+          confirm: l10n.delete,
+          destructive: true);
+      if (!ok || !viewer.mounted) return;
+      Navigator.pop(viewer);
+      if (!context.mounted) return;
+      final actions = ref.read(tripActionsProvider.notifier);
+      runTripWrite(
+          context, () => actions.deleteJournalEntry(group.groupId, entry));
+    }
+
+    void open(int index) => showJournalPhotoViewer(
+          context,
+          photos,
+          initial: index,
+          caption: (i) => [
+            author(items[i].entry),
+            if (items[i].entry.text.isNotEmpty) items[i].entry.text,
+          ].join(' · '),
+          actions: (viewer, i) => [
+            Builder(
+              builder: (button) => IconButton(
+                tooltip: l10n.albumSave,
+                color: Colors.white,
+                icon: Icon(Icons.adaptive.share),
+                onPressed: () => shareJournalPhotos(button, [photos[i]]),
+              ),
+            ),
+            if (items[i].entry.authorUid == uid)
+              IconButton(
+                tooltip: l10n.delete,
+                color: Colors.white,
+                icon: const Icon(Icons.delete_outline_rounded),
+                onPressed: () => delete(viewer, items[i].entry),
+              ),
+          ],
+        );
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(14),
+      child: GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.zero,
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3, mainAxisSpacing: 2, crossAxisSpacing: 2),
+        itemCount: items.length,
+        itemBuilder: (context, i) => Semantics(
+          button: true,
+          label: l10n.journalPhotoOf(i + 1, items.length),
+          child: GestureDetector(
+            onTap: () => open(i),
+            child: JournalImage(photo: items[i].photo),
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -335,7 +509,6 @@ class _EntryCard extends ConsumerWidget {
                 ],
               ),
             ),
-            if (entry.photos.isNotEmpty) JournalPhotoGrid(photos: entry.photos),
             if (entry.text.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),

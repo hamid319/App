@@ -179,7 +179,7 @@ abstract class AppLocalizations {
   /// No description provided for @pushSettingSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Matches, members, costs, journal'**
+  /// **'Matches, members, costs, album'**
   String get pushSettingSubtitle;
 
   /// No description provided for @checkInReminderTitle.
@@ -1571,7 +1571,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyItemTrips.
   ///
   /// In en, this message translates to:
-  /// **'• Trips: members, swipes, wishlist, day plans, costs, packing list and journal with photos, visible to the trip\'s members.'**
+  /// **'• Trips: members, swipes, wishlist, day plans, costs, packing list and the photo album, visible to the trip\'s members.'**
   String get privacyItemTrips;
 
   /// No description provided for @privacyItemReceipts.
@@ -3182,18 +3182,6 @@ abstract class AppLocalizations {
   /// **'Trip planned'**
   String get tripStepsDoneTitle;
 
-  /// No description provided for @tripStepsDoneBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your day plan is ready. The map shows each day with its route.'**
-  String get tripStepsDoneBody;
-
-  /// No description provided for @tripStepsOpenMap.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the map'**
-  String get tripStepsOpenMap;
-
   /// No description provided for @tripStepsOptional.
   ///
   /// In en, this message translates to:
@@ -3224,12 +3212,6 @@ abstract class AppLocalizations {
   /// **'The app spreads your wishlist over the trip days, with a route on the map. You can change everything afterwards.'**
   String get tripStepPlanBodySolo;
 
-  /// No description provided for @tripStepsDoneBodySolo.
-  ///
-  /// In en, this message translates to:
-  /// **'Your day plan is ready. The map shows each day with its route.'**
-  String get tripStepsDoneBodySolo;
-
   /// No description provided for @tripStepPlanNeedsDatesSolo.
   ///
   /// In en, this message translates to:
@@ -3257,7 +3239,7 @@ abstract class AppLocalizations {
   /// No description provided for @journalEmptyBodySolo.
   ///
   /// In en, this message translates to:
-  /// **'Add the first photo or note of your trip.'**
+  /// **'Upload your trip photos to keep them in one place.'**
   String get journalEmptyBodySolo;
 
   /// No description provided for @recapPlacesSolo.
@@ -3341,7 +3323,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripTabJournal.
   ///
   /// In en, this message translates to:
-  /// **'Journal'**
+  /// **'Album'**
   String get tripTabJournal;
 
   /// No description provided for @tripTabCosts.
@@ -4061,19 +4043,19 @@ abstract class AppLocalizations {
   /// No description provided for @journalAddEntry.
   ///
   /// In en, this message translates to:
-  /// **'Add entry'**
+  /// **'Add note'**
   String get journalAddEntry;
 
   /// No description provided for @journalEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'No memories yet'**
+  /// **'No photos yet'**
   String get journalEmptyTitle;
 
   /// No description provided for @journalEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Add the first photo or note of your trip. Everyone on the trip sees it.'**
+  /// **'Upload your photos. Everyone on the trip sees them and can save them, iPhone or Android.'**
   String get journalEmptyBody;
 
   /// No description provided for @journalDayHeader.
@@ -4193,7 +4175,7 @@ abstract class AppLocalizations {
   /// No description provided for @journalAddShort.
   ///
   /// In en, this message translates to:
-  /// **'Entry'**
+  /// **'Photos'**
   String get journalAddShort;
 
   /// No description provided for @passportTitle.
@@ -6223,6 +6205,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Travel friends right now'**
   String get travelMapFriends;
+
+  /// No description provided for @groupLocationShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location'**
+  String get groupLocationShare;
+
+  /// No description provided for @groupLocationSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing my location'**
+  String get groupLocationSharing;
+
+  /// No description provided for @groupLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the group where you are?'**
+  String get groupLocationTitle;
+
+  /// No description provided for @groupLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'While the app is open, the others on this trip see your position on the trip map, so you find each other again. Only your latest point is kept, and sharing stops when the trip ends.'**
+  String get groupLocationBody;
+
+  /// No description provided for @groupLocationYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get groupLocationYes;
+
+  /// No description provided for @groupLocationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location access so the group can see you.'**
+  String get groupLocationDenied;
+
+  /// No description provided for @groupLocationNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get groupLocationNow;
+
+  /// No description provided for @groupLocationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min ago'**
+  String groupLocationMinutes(int minutes);
+
+  /// No description provided for @groupLocationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h ago'**
+  String groupLocationHours(int hours);
+
+  /// No description provided for @groupLocationOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions to {name}'**
+  String groupLocationOpen(String name);
+
+  /// No description provided for @tripDashToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tripDashToday;
+
+  /// No description provided for @tripDashDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String tripDashDays(int count);
+
+  /// No description provided for @tripDashStops.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 stop} other{{count} stops}}'**
+  String tripDashStops(int count);
+
+  /// No description provided for @tripDashPacked.
+  ///
+  /// In en, this message translates to:
+  /// **'packed'**
+  String get tripDashPacked;
+
+  /// No description provided for @tripDashReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready}/{total} ready'**
+  String tripDashReady(int ready, int total);
+
+  /// No description provided for @tripDashPhrasesPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a language'**
+  String get tripDashPhrasesPick;
+
+  /// No description provided for @albumAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get albumAddNote;
+
+  /// No description provided for @albumSaveAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Save all photos'**
+  String get albumSaveAll;
+
+  /// No description provided for @albumSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save photo'**
+  String get albumSave;
+
+  /// No description provided for @albumPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting the photos ready …'**
+  String get albumPreparing;
+
+  /// No description provided for @albumUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo could not be uploaded.} other{{count} photos could not be uploaded.}}'**
+  String albumUploadFailed(int count);
+
+  /// No description provided for @albumDeletePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this photo?'**
+  String get albumDeletePhoto;
+
+  /// No description provided for @albumDeletePhotoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It disappears for everyone on the trip.'**
+  String get albumDeletePhotoBody;
+
+  /// No description provided for @albumWhichDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Which day are these photos from?'**
+  String get albumWhichDay;
+
+  /// No description provided for @albumNoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos'**
+  String get albumNoPhotos;
+
+  /// No description provided for @tripStepsDoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'All steps done'**
+  String get tripStepsDoneSub;
 }
 
 class _AppLocalizationsDelegate

@@ -53,7 +53,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pushSettingTitle => 'Notifications';
 
   @override
-  String get pushSettingSubtitle => 'Matches, members, costs, journal';
+  String get pushSettingSubtitle => 'Matches, members, costs, album';
 
   @override
   String checkInReminderTitle(String city) {
@@ -809,7 +809,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyItemTrips =>
-      '• Trips: members, swipes, wishlist, day plans, costs, packing list and journal with photos, visible to the trip\'s members.';
+      '• Trips: members, swipes, wishlist, day plans, costs, packing list and the photo album, visible to the trip\'s members.';
 
   @override
   String get privacyItemReceipts =>
@@ -1752,13 +1752,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripStepsDoneTitle => 'Trip planned';
 
   @override
-  String get tripStepsDoneBody =>
-      'Your day plan is ready. The map shows each day with its route.';
-
-  @override
-  String get tripStepsOpenMap => 'Open the map';
-
-  @override
   String get tripStepsOptional => 'Optional';
 
   @override
@@ -1775,10 +1768,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tripStepPlanBodySolo =>
       'The app spreads your wishlist over the trip days, with a route on the map. You can change everything afterwards.';
-
-  @override
-  String get tripStepsDoneBodySolo =>
-      'Your day plan is ready. The map shows each day with its route.';
 
   @override
   String get tripStepPlanNeedsDatesSolo =>
@@ -1798,7 +1787,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get journalEmptyBodySolo =>
-      'Add the first photo or note of your trip.';
+      'Upload your trip photos to keep them in one place.';
 
   @override
   String get recapPlacesSolo => 'Your places';
@@ -1843,7 +1832,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tripTabMap => 'Map';
 
   @override
-  String get tripTabJournal => 'Journal';
+  String get tripTabJournal => 'Album';
 
   @override
   String get tripTabCosts => 'Costs';
@@ -2302,14 +2291,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Changes are saved on this device and synced when you\'re back online.';
 
   @override
-  String get journalAddEntry => 'Add entry';
+  String get journalAddEntry => 'Add note';
 
   @override
-  String get journalEmptyTitle => 'No memories yet';
+  String get journalEmptyTitle => 'No photos yet';
 
   @override
   String get journalEmptyBody =>
-      'Add the first photo or note of your trip. Everyone on the trip sees it.';
+      'Upload your photos. Everyone on the trip sees them and can save them, iPhone or Android.';
 
   @override
   String journalDayHeader(int day, String date) {
@@ -2384,7 +2373,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalRecapShort => 'Recap';
 
   @override
-  String get journalAddShort => 'Entry';
+  String get journalAddShort => 'Photos';
 
   @override
   String get passportTitle => 'Stamps';
@@ -3597,4 +3586,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get travelMapFriends => 'Travel friends right now';
+
+  @override
+  String get groupLocationShare => 'Share my location';
+
+  @override
+  String get groupLocationSharing => 'Sharing my location';
+
+  @override
+  String get groupLocationTitle => 'Show the group where you are?';
+
+  @override
+  String get groupLocationBody =>
+      'While the app is open, the others on this trip see your position on the trip map, so you find each other again. Only your latest point is kept, and sharing stops when the trip ends.';
+
+  @override
+  String get groupLocationYes => 'Share';
+
+  @override
+  String get groupLocationDenied =>
+      'Allow location access so the group can see you.';
+
+  @override
+  String get groupLocationNow => 'just now';
+
+  @override
+  String groupLocationMinutes(int minutes) {
+    return '$minutes min ago';
+  }
+
+  @override
+  String groupLocationHours(int hours) {
+    return '$hours h ago';
+  }
+
+  @override
+  String groupLocationOpen(String name) {
+    return 'Directions to $name';
+  }
+
+  @override
+  String get tripDashToday => 'Today';
+
+  @override
+  String tripDashDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tripDashStops(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stops',
+      one: '1 stop',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tripDashPacked => 'packed';
+
+  @override
+  String tripDashReady(int ready, int total) {
+    return '$ready/$total ready';
+  }
+
+  @override
+  String get tripDashPhrasesPick => 'Pick a language';
+
+  @override
+  String get albumAddNote => 'Note';
+
+  @override
+  String get albumSaveAll => 'Save all photos';
+
+  @override
+  String get albumSave => 'Save photo';
+
+  @override
+  String get albumPreparing => 'Getting the photos ready …';
+
+  @override
+  String albumUploadFailed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos could not be uploaded.',
+      one: '1 photo could not be uploaded.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get albumDeletePhoto => 'Delete this photo?';
+
+  @override
+  String get albumDeletePhotoBody => 'It disappears for everyone on the trip.';
+
+  @override
+  String get albumWhichDay => 'Which day are these photos from?';
+
+  @override
+  String get albumNoPhotos => 'No photos';
+
+  @override
+  String get tripStepsDoneSub => 'All steps done';
 }

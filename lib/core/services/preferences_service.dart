@@ -165,4 +165,15 @@ class PreferencesService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('presence_signature', signature);
   }
+
+  /// Trips whose group sees where the user is (only while the trip runs).
+  static Future<Set<String>> getSharedLocationTrips() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList('location_trips') ?? const []).toSet();
+  }
+
+  static Future<void> setSharedLocationTrips(Set<String> groupIds) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('location_trips', groupIds.toList());
+  }
 }

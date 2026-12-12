@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../common/models/journal_entry.dart';
 import '../../../common/widgets/place_photo.dart';
@@ -34,96 +35,40 @@ class JournalImage extends StatelessWidget {
   }
 }
 
-/// Photos of an entry: one full width, two or three side by side, more as
-/// a 2×2 grid whose last tile shows how many are left ("+2").
-class JournalPhotoGrid extends StatelessWidget {
-  const JournalPhotoGrid({super.key, required this.photos});
-
-  final List<JournalPhoto> photos;
-
-  static const _gap = 2.0;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    Widget tile(int i, {String? more}) => Semantics(
-          button: true,
-          label: l10n.journalPhotoOf(i + 1, photos.length),
-          child: GestureDetector(
-            onTap: () => showJournalPhotoViewer(context, photos, initial: i),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                JournalImage(photo: photos[i]),
-                if (more != null)
-                  ColoredBox(
-                    color: Colors.black45,
-                    child: Center(
-                      child: Text(more,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600)),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        );
-
-    Widget row(List<int> indexes, double height, {String? more}) => SizedBox(
-          height: height,
-          child: Row(
-            children: [
-              for (final (n, i) in indexes.indexed) ...[
-                if (n > 0) const SizedBox(width: _gap),
-                Expanded(
-                  child: tile(i, more: n == indexes.length - 1 ? more : null),
-                ),
-              ],
-            ],
-          ),
-        );
-
-    if (photos.length == 1) {
-      final p = photos.first;
-      final ratio = p.width > 0 && p.height > 0 ? p.width / p.height : 4 / 3;
-      // Very tall photos would fill the screen; keep them at 4:5.
-      return AspectRatio(aspectRatio: ratio.clamp(0.8, 2.0), child: tile(0));
-    }
-    if (photos.length <= 3) {
-      return row([for (var i = 0; i < photos.length; i++) i], 160);
-    }
-    final rest = photos.length - 4;
-    return Column(
-      children: [
-        row([0, 1], 140),
-        const SizedBox(height: _gap),
-        row([2, 3], 140, more: rest > 0 ? '+$rest' : null),
-      ],
-    );
-  }
-}
-
-/// Full-screen photos: swipe between them, pinch to zoom.
+/// Full-screen photos: swipe between them, pinch to zoom. [caption] puts
+/// a line under a photo (who, the note), [actions] buttons above it.
 Future<void> showJournalPhotoViewer(
   BuildContext context,
   List<JournalPhoto> photos, {
   int initial = 0,
+  String? Function(int index)? caption,
+  List<Widget> Function(BuildContext context, int index)? actions,
 }) {
   return showDialog<void>(
     context: context,
     useSafeArea: false,
     barrierColor: Colors.black,
-    builder: (_) => _PhotoViewer(photos: photos, initial: initial),
+    builder: (_) => _PhotoViewer(
+      photos: photos,
+      initial: initial,
+      caption: caption,
+      actions: actions,
+    ),
   );
 }
 
 class _PhotoViewer extends StatefulWidget {
-  const _PhotoViewer({required this.photos, required this.initial});
+  const _PhotoViewer({
+    required this.photos,
+    required this.initial,
+    this.caption,
+    this.actions,
+  });
 
   final List<JournalPhoto> photos;
   final int initial;
+  final String? Function(int index)? caption;
+  final List<Widget> Function(BuildContext context, int index)? actions;
 
   @override
   State<_PhotoViewer> createState() => _PhotoViewerState();
@@ -176,6 +121,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                       ),
                     ),
                   const Spacer(),
+                  ...?widget.actions?.call(context, _page),
                   IconButton(
                     tooltip: l10n.close,
                     color: Colors.white,
@@ -186,8 +132,49 @@ class _PhotoViewerState extends State<_PhotoViewer> {
               ),
             ),
           ),
+          if (widget.caption?.call(_page) case final text?)
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: SafeArea(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                  child: Text(text,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: Colors.white, height: 1.4)),
+                ),
+              ),
+            ),
         ],
       ),
     );
+  }
+}
+
+/// Hands [photos] to the system share sheet, where "Save image(s)" puts
+/// them into the phone's photos (iOS and Android alike). Files come from
+/// the image cache, so photos already seen are not downloaded again.
+Future<void> shareJournalPhotos(
+    BuildContext context, List<JournalPhoto> photos) async {
+  if (photos.isEmpty) return;
+  final l10n = context.l10n;
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  final box = context.findRenderObject() as RenderBox?;
+  final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
+  if (photos.length > 1) {
+    messenger?.showSnackBar(SnackBar(content: Text(l10n.albumPreparing)));
+  }
+  try {
+    // shortcut: downloads one after the other and holds all paths; fine
+    // for a trip's few hundred photos, batch it if albums get far bigger.
+    final files = [
+      for (final p in photos)
+        XFile((await imageCacheManager.getSingleFile(p.url)).path,
+            mimeType: 'image/jpeg'),
+    ];
+    messenger?.hideCurrentSnackBar();
+    await SharePlus.instance
+        .share(ShareParams(files: files, sharePositionOrigin: origin));
+  } catch (_) {
+    messenger?.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
   }
 }

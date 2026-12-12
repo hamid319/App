@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../common/models/phrase_book.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../l10n/l10n.dart';
+import '../../../main_providers.dart';
 import '../logic/phrase_controller.dart';
 import 'phrasebook_screen.dart';
 
