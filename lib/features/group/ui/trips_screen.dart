@@ -389,7 +389,7 @@ class _TripRow extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               child: SizedBox.square(
                 dimension: 56,
-                child: TripCover(group: group),
+                child: TripCover(group: group, animate: false),
               ),
             ),
             const SizedBox(width: 12),

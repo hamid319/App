@@ -3574,4 +3574,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get launchTagline => 'Gemeinsam Reisen planen.';
+
+  @override
+  String get devCitySceneSection => 'Animiertes Stadtbild';
+
+  @override
+  String get devCitySceneDay => 'Tag';
+
+  @override
+  String get devCitySceneSunset => 'Abend';
+
+  @override
+  String get devCitySceneNight => 'Nacht';
+
+  @override
+  String get devCitySceneNow => 'Jetzt';
+
+  @override
+  String get devCitySceneHint =>
+      'Test für Reise-Titelbilder: gezeichnet statt Foto. Oben die große Karte (animiert), hier das kleine Listenbild (still). „Jetzt“ nimmt die Uhrzeit in der Stadt.';
 }

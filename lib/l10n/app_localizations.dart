@@ -6115,6 +6115,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Plan trips together.'**
   String get launchTagline;
+
+  /// No description provided for @devCitySceneSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Animated city picture'**
+  String get devCitySceneSection;
+
+  /// No description provided for @devCitySceneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get devCitySceneDay;
+
+  /// No description provided for @devCitySceneSunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get devCitySceneSunset;
+
+  /// No description provided for @devCitySceneNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get devCitySceneNight;
+
+  /// No description provided for @devCitySceneNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get devCitySceneNow;
+
+  /// No description provided for @devCitySceneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Test for trip covers: drawn instead of a photo. Above the big card (animated), here the small list picture (still). \"Now\" uses the local time in the city.'**
+  String get devCitySceneHint;
 }
 
 class _AppLocalizationsDelegate

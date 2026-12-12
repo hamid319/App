@@ -1645,5 +1645,11 @@
   "devSamplePlace": "Belém Tower",
   "devVersion": "Version",
   "appBrandName": "Out We Go",
-  "launchTagline": "Plan trips together."
+  "launchTagline": "Plan trips together.",
+  "devCitySceneSection": "Animated city picture",
+  "devCitySceneDay": "Day",
+  "devCitySceneSunset": "Sunset",
+  "devCitySceneNight": "Night",
+  "devCitySceneNow": "Now",
+  "devCitySceneHint": "Test for trip covers: drawn instead of a photo. Above the big card (animated), here the small list picture (still). \"Now\" uses the local time in the city."
 }

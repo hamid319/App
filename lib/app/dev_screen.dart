@@ -8,9 +8,11 @@ import 'package:go_router/go_router.dart';
 
 import '../common/models/place_model.dart';
 import '../common/utils/passport_stamps.dart';
+import '../common/widgets/city_scene.dart';
 import '../common/widgets/confirm_dialog.dart';
 import '../common/widgets/duck_moment.dart';
 import '../common/widgets/ticket.dart';
+import '../core/constants/popular_cities.dart';
 import '../core/constants/sizes.dart';
 import '../core/services/preferences_service.dart';
 import '../features/group/widgets/match_celebration.dart';
@@ -138,6 +140,9 @@ class DevScreen extends ConsumerWidget {
               ),
             ),
           ]),
+          _Group(
+              label: l10n.devCitySceneSection,
+              tiles: const [_CityScenePreview()]),
           _Group(label: l10n.devStamp, tiles: [
             _StampPreview(city: l10n.devSampleCity),
           ]),
@@ -303,6 +308,95 @@ class _ActionTile extends StatelessWidget {
       trailing: Icon(Icons.chevron_right_rounded,
           color: Theme.of(context).colorScheme.onSurfaceVariant),
       onTap: onTap,
+    );
+  }
+}
+
+/// The animated Paris cover as a trip card and as the small list picture,
+/// with day, sunset and night to switch.
+class _CityScenePreview extends StatefulWidget {
+  const _CityScenePreview();
+
+  @override
+  State<_CityScenePreview> createState() => _CityScenePreviewState();
+}
+
+class _CityScenePreviewState extends State<_CityScenePreview> {
+  SceneTime? _time;
+  String _city = CityScene.cityIds.first;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final lang = Localizations.localeOf(context).languageCode;
+    final text = Theme.of(context).textTheme;
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    final name = PopularCity.byId(_city)?.nameFor(lang) ?? _city;
+    return Padding(
+      padding: const EdgeInsets.all(AppSizes.space16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: AppSizes.space8,
+            runSpacing: AppSizes.space8,
+            children: [
+              for (final id in CityScene.cityIds)
+                ChoiceChip(
+                  label: Text(PopularCity.byId(id)?.nameFor(lang) ?? id),
+                  selected: id == _city,
+                  onSelected: (_) => setState(() => _city = id),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSizes.space12),
+          SegmentedButton<SceneTime?>(
+            segments: [
+              ButtonSegment(value: null, label: Text(l10n.devCitySceneNow)),
+              ButtonSegment(
+                  value: SceneTime.day, label: Text(l10n.devCitySceneDay)),
+              ButtonSegment(
+                  value: SceneTime.sunset,
+                  label: Text(l10n.devCitySceneSunset)),
+              ButtonSegment(
+                  value: SceneTime.night, label: Text(l10n.devCitySceneNight)),
+            ],
+            selected: {_time},
+            showSelectedIcon: false,
+            onSelectionChanged: (s) => setState(() => _time = s.first),
+          ),
+          const SizedBox(height: AppSizes.space16),
+          // As on the trips tab: the big next-trip card, animated.
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: SizedBox(
+              height: 232,
+              child:
+                  CityScene(key: ValueKey(_city), cityId: _city, time: _time),
+            ),
+          ),
+          const SizedBox(height: AppSizes.space8),
+          Text(name, style: text.titleMedium),
+          const SizedBox(height: AppSizes.space16),
+          // As in the trip list: the small square picture, still.
+          Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: SizedBox.square(
+                  dimension: 56,
+                  child: CityScene(cityId: _city, time: _time, animate: false),
+                ),
+              ),
+              const SizedBox(width: AppSizes.space12),
+              Expanded(
+                child: Text(l10n.devCitySceneHint,
+                    style: text.bodySmall?.copyWith(color: muted)),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
