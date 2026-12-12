@@ -178,7 +178,7 @@ class _TripRow extends ConsumerWidget {
     final name = trip.groupName ?? l10n.unnamedGroup;
     final subtitle = trip.tripStart != null
         ? formatTripDates(trip.tripStart!, trip.tripEnd, locale)
-        : trip.location?.cityName;
+        : trip.location?.cityNameFor(l10n.localeName);
 
     void choose() {
       final messenger = ScaffoldMessenger.of(context);

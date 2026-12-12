@@ -105,8 +105,9 @@ class _IdeaSheetState extends ConsumerState<_IdeaSheet> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Text(
-                  l10n.tripIdeaSuggestions(
-                      widget.group.location?.cityName ?? ''),
+                  l10n.tripIdeaSuggestions(widget.group.location
+                          ?.cityNameFor(context.l10n.localeName) ??
+                      ''),
                   style:
                       text.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                 ),

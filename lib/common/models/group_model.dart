@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:meta/meta.dart';
 
+import '../../core/constants/popular_cities.dart';
 import 'trip_plan.dart';
 
 /// What a deleted trip's document becomes: no access, ID still reserved
@@ -35,6 +36,13 @@ class GroupLocation {
       lng: (json['lng'] as num?)?.toDouble() ?? 0.0,
     );
   }
+
+  /// The city's name in [languageCode] ("Athen" for "de") when it is a
+  /// curated city; otherwise the stored name.
+  String cityNameFor(String languageCode) =>
+      PopularCity.byId('${countryCode.toLowerCase()}_$cityId')
+          ?.nameFor(languageCode) ??
+      cityName;
 
   Map<String, dynamic> toJson() => {
         'countryCode': countryCode,

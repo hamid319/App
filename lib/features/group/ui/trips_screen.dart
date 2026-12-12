@@ -264,7 +264,8 @@ class _HeroTripCard extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final openPolls = ref.watch(openPollCountProvider(group.groupId));
     final subtitle = [
-      tripDatesLabel(context, group) ?? group.location?.cityName,
+      tripDatesLabel(context, group) ??
+          group.location?.cityNameFor(context.l10n.localeName),
       l10n.tripPeopleCount(group.members.length),
     ].whereType<String>().join(' · ');
 
@@ -375,7 +376,7 @@ class _TripRow extends StatelessWidget {
             ? DateFormat.yMMMM(locale).format(start)
             : tripDatesLabel(context, group);
     final subtitle = [
-      when ?? group.location?.cityName,
+      when ?? group.location?.cityNameFor(context.l10n.localeName),
       l10n.tripPeopleCount(group.members.length),
     ].whereType<String>().join(' · ');
 

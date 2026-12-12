@@ -87,7 +87,9 @@ class _PackingBodyState extends ConsumerState<_PackingBody> {
       return;
     }
     showPackingDoneCelebration(context,
-        cityName: _trip.location?.cityName ?? _trip.groupName ?? '');
+        cityName: _trip.location?.cityNameFor(context.l10n.localeName) ??
+            _trip.groupName ??
+            '');
   }
 
   @override
@@ -115,7 +117,7 @@ class _PackingBodyState extends ConsumerState<_PackingBody> {
           MediaQuery.paddingOf(context).top + 64, AppSizes.screenEdge, 48),
       children: [
         Text(l10n.packingTitle, style: text.headlineMedium),
-        if (_trip.location?.cityName case final city?)
+        if (_trip.location?.cityNameFor(l10n.localeName) case final city?)
           Text(city,
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
         const SizedBox(height: AppSizes.space16),

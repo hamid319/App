@@ -3968,6 +3968,12 @@ abstract class AppLocalizations {
   /// **'Add to trip'**
   String get addToTrip;
 
+  /// No description provided for @addToTripShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to trip'**
+  String get addToTripShort;
+
   /// No description provided for @addToTripSaved.
   ///
   /// In en, this message translates to:
@@ -4633,6 +4639,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everyone takes what they had'**
   String get receiptScanSubtitle;
+
+  /// No description provided for @receiptScanSubtitleSolo.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap the receipt instead of typing it'**
+  String get receiptScanSubtitleSolo;
 
   /// No description provided for @receiptTakePhoto.
   ///

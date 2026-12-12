@@ -144,7 +144,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
     final photos = recapPhotos(entries);
     final subtitle = [
       tripDatesLabel(context, group),
-      group.location?.cityName,
+      group.location?.cityNameFor(context.l10n.localeName),
     ].whereType<String>().where((s) => s.isNotEmpty).join(' · ');
     final planIds = group.tripPlan?.allPlaceIds ?? const <String>[];
     final places = planIds.isEmpty

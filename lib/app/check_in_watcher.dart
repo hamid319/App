@@ -66,8 +66,8 @@ class _CheckInWatcherState extends ConsumerState<CheckInWatcher> {
         if (done.isNotEmpty && mounted) {
           unawaited(HapticFeedback.mediumImpact());
           ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-              content: Text(
-                  context.l10n.checkInDone(done.first.location!.cityName))));
+              content: Text(context.l10n.checkInDone(
+                  done.first.location!.cityNameFor(context.l10n.localeName)))));
         }
       }
       if (!mounted) return;
@@ -87,7 +87,8 @@ class _CheckInWatcherState extends ConsumerState<CheckInWatcher> {
           (
             groupId: t.trip.groupId,
             at: t.at,
-            title: l10n.checkInReminderTitle(t.trip.location!.cityName),
+            title: l10n.checkInReminderTitle(
+                t.trip.location!.cityNameFor(l10n.localeName)),
             body: l10n.checkInReminderBody,
           ),
         for (final t in packing.take(20))
@@ -95,7 +96,9 @@ class _CheckInWatcherState extends ConsumerState<CheckInWatcher> {
             groupId: '/trip/${t.trip.groupId}/packing',
             at: t.at,
             title: l10n.packingReminderTitle(
-                t.trip.location?.cityName ?? t.trip.groupName ?? ''),
+                t.trip.location?.cityNameFor(l10n.localeName) ??
+                    t.trip.groupName ??
+                    ''),
             body: l10n.packingReminderBody,
           ),
       ]);

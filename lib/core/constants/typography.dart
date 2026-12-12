@@ -1,12 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-/// The platform's system font everywhere (San Francisco on iOS, Roboto on
-/// Android), as Apple's HIG asks: `null` families let Flutter pick it.
-/// Titles get iOS's large-title weights and tight tracking.
+/// Headlines in the brand font (Bricolage Grotesque, bundled in
+/// pubspec.yaml); body text in the platform's system font (San Francisco on
+/// iOS, Roboto on Android): a `null` family lets Flutter pick it.
 class AppTypography {
   static const String? bodyFamily = null;
-  static const String? displayFamily = null;
+  static const String displayFamily = 'BricolageGrotesque';
 
   static TextStyle _display(double size, double height, FontWeight weight) =>
       TextStyle(
@@ -14,7 +14,7 @@ class AppTypography {
         fontSize: size,
         height: height,
         fontWeight: weight,
-        letterSpacing: -0.02 * size,
+        letterSpacing: -0.01 * size,
       );
 
   static TextTheme textTheme(Color ink, Color ink2) {
@@ -97,7 +97,7 @@ class AppTypography {
         fontSize: size,
         height: height,
         fontWeight: FontWeight.w700,
-        letterSpacing: -0.02 * size,
+        letterSpacing: -0.01 * size,
         color: color,
       );
 }

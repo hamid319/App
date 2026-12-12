@@ -2281,6 +2281,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get addToTrip => 'Zur Reise hinzufügen';
 
   @override
+  String get addToTripShort => 'Zur Reise';
+
+  @override
   String addToTripSaved(String trip) {
     return 'In $trip gemerkt';
   }
@@ -2720,6 +2723,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get receiptScanSubtitle => 'Jeder nimmt, was er hatte';
+
+  @override
+  String get receiptScanSubtitleSolo => 'Beleg fotografieren statt abtippen';
 
   @override
   String get receiptTakePhoto => 'Foto aufnehmen';

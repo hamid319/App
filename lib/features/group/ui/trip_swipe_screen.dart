@@ -259,7 +259,8 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
     final current = deck.firstOrNull;
     return Scaffold(
       appBar: AppBar(
-        title: Text(trip?.location?.cityName ?? l10n.tripSwipeTitle),
+        title: Text(trip?.location?.cityNameFor(l10n.localeName) ??
+            l10n.tripSwipeTitle),
         actions: [
           // A veto only means something against the others' likes.
           if (current != null &&

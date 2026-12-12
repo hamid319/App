@@ -672,7 +672,7 @@ class _ActionBar extends StatelessWidget {
                 child: ElevatedButton.icon(
                   onPressed: onAddToTrip,
                   icon: const Icon(Icons.luggage_outlined),
-                  label: Text(l10n.addToTrip),
+                  label: Text(l10n.addToTripShort),
                 ),
               ),
             ],

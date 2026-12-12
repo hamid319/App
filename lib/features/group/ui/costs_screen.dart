@@ -251,7 +251,9 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
               leading:
                   Icon(Icons.document_scanner_outlined, color: scheme.primary),
               title: Text(l10n.receiptScan),
-              subtitle: Text(l10n.receiptScanSubtitle),
+              subtitle: Text(solo
+                  ? l10n.receiptScanSubtitleSolo
+                  : l10n.receiptScanSubtitle),
               trailing: Icon(Icons.chevron_right_rounded,
                   color: Theme.of(context).colorScheme.onSurfaceVariant),
               onTap: () => startReceiptScan(context, ref, group.groupId),

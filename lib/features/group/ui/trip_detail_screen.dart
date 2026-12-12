@@ -241,7 +241,8 @@ class _PlanBody extends ConsumerWidget {
                     GlassButton(
                       icon: Icons.person_add_alt_1_rounded,
                       tooltip: l10n.tripInviteFriends,
-                      label: l10n.tripInvite,
+                      // Alone, the steps card has the big invite button.
+                      label: group.isSolo ? null : l10n.tripInvite,
                       onTap: () => copyTripInvite(context, group),
                     ),
                     const SizedBox(width: 8),
@@ -869,15 +870,31 @@ class _AddIdeas extends ConsumerWidget {
         Expanded(
           child: OutlinedButton.icon(
             onPressed: () => context.push('/trip/$id/swipe'),
-            icon: Badge(
-              isLabelVisible: left > 0,
-              label: Text('$left'),
-              // Brand colour, not alert red: a count, not a warning.
-              backgroundColor: scheme.primary,
-              textColor: scheme.onPrimary,
-              child: const Icon(Icons.swipe_rounded, size: 20),
+            icon: const Icon(Icons.swipe_rounded, size: 20),
+            // The count sits beside the label: on the icon it covered it.
+            label: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(child: Text(l10n.quickSwipe)),
+                if (left > 0) ...[
+                  const SizedBox(width: 6),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                    decoration: BoxDecoration(
+                      // Brand colour, not alert red: a count, not a warning.
+                      color: scheme.primary,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      '$left',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: scheme.onPrimary, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ],
+              ],
             ),
-            label: Text(l10n.quickSwipe),
           ),
         ),
         const SizedBox(width: 8),
@@ -941,7 +958,7 @@ class _CheckInRowState extends ConsumerState<_CheckInRow> {
 
   Future<void> _checkIn() async {
     final l10n = context.l10n;
-    final city = widget.group.location!.cityName;
+    final city = widget.group.location!.cityNameFor(l10n.localeName);
     setState(() => _busy = true);
     try {
       final km =
@@ -966,8 +983,9 @@ class _CheckInRowState extends ConsumerState<_CheckInRow> {
     return _ActionRow(
       icon: done ? Icons.verified_rounded : Icons.approval_rounded,
       title: done ? l10n.checkInStamped : l10n.checkInTitle,
-      subtitle:
-          done ? l10n.checkInOpenPass : l10n.checkInSubtitle(place.cityName),
+      subtitle: done
+          ? l10n.checkInOpenPass
+          : l10n.checkInSubtitle(place.cityNameFor(l10n.localeName)),
       trailing: _busy
           ? const SizedBox.square(
               dimension: 18,

@@ -1078,6 +1078,7 @@
   "deleteAccountDone": "Your account has been deleted.",
   "deleteAccountFailed": "Your account could not be deleted. Please try again.",
   "addToTrip": "Add to trip",
+  "addToTripShort": "Add to trip",
   "addToTripSaved": "Saved to {trip}",
   "@addToTripSaved": {
     "placeholders": {
@@ -1315,6 +1316,7 @@
   "@wishlistShowAll": {"placeholders": {"count": {"type": "int"}}},
   "receiptScan": "Scan receipt",
   "receiptScanSubtitle": "Everyone takes what they had",
+  "receiptScanSubtitleSolo": "Snap the receipt instead of typing it",
   "receiptTakePhoto": "Take photo",
   "receiptFromLibrary": "Choose from photos",
   "receiptReading": "Reading the receipt …",

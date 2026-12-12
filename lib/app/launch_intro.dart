@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../common/widgets/brand_mark.dart';
 import '../core/constants/colors.dart';
+import '../core/constants/typography.dart';
 import '../l10n/l10n.dart';
 
 /// The animated start after the native splash: it opens on the same frame
@@ -138,7 +139,7 @@ class _LaunchIntroState extends State<LaunchIntro>
                           l10n.appBrandName,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
-                            fontFamily: 'Bricolage Grotesque',
+                            fontFamily: AppTypography.displayFamily,
                             fontSize: 40,
                             height: 1.1,
                             fontWeight: FontWeight.w800,

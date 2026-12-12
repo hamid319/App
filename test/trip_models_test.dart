@@ -150,4 +150,24 @@ void main() {
     expect(const UserModel(uid: 'u', email: '').toJson().containsKey('paypalHandle'),
         isFalse);
   });
+
+  test('trip city name follows the app language for curated cities', () {
+    const athens = GroupLocation(
+        countryCode: 'GR',
+        countryName: 'Greece',
+        cityId: 'athens',
+        cityName: 'Athens',
+        lat: 0,
+        lng: 0);
+    expect(athens.cityNameFor('de'), 'Athen');
+    expect(athens.cityNameFor('en'), 'Athens');
+    const other = GroupLocation(
+        countryCode: 'XX',
+        countryName: '',
+        cityId: 'nowhere',
+        cityName: 'Nowhere',
+        lat: 0,
+        lng: 0);
+    expect(other.cityNameFor('de'), 'Nowhere');
+  });
 }
