@@ -644,7 +644,7 @@
   "deleteAccountInProgress": "Dein Konto wird gelöscht …",
   "deleteAccountDone": "Dein Konto wurde gelöscht.",
   "deleteAccountFailed": "Dein Konto konnte nicht gelöscht werden. Bitte versuch es noch einmal.",
-  "addToTrip": "Zu Reise hinzufügen",
+  "addToTrip": "Zur Reise hinzufügen",
   "addToTripSaved": "In {trip} gemerkt",
   "addToTripAlready": "Schon in {trip}",
   "addToTripOpen": "Öffnen",

@@ -661,17 +661,18 @@ class _ActionBar extends StatelessWidget {
               ),
               const SizedBox(width: AppSizes.space12),
               InkActionButton(
-                icon: Icons.luggage_outlined,
+                icon: Icons.map_outlined,
                 size: 52,
-                tooltip: l10n.addToTrip,
-                onPressed: onAddToTrip,
+                tooltip: l10n.openInMaps,
+                onPressed: onOpenMaps,
               ),
               const SizedBox(width: AppSizes.space12),
+              // Planning it is the main step; the maps app is a side trip.
               Expanded(
                 child: ElevatedButton.icon(
-                  onPressed: onOpenMaps,
-                  icon: const Icon(Icons.map_outlined),
-                  label: Text(l10n.openInMaps),
+                  onPressed: onAddToTrip,
+                  icon: const Icon(Icons.luggage_outlined),
+                  label: Text(l10n.addToTrip),
                 ),
               ),
             ],

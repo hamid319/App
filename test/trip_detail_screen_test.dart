@@ -213,4 +213,19 @@ void main() {
     // Inviting stays possible, as an optional step.
     expect(find.text('Freunde einladen'), findsOneWidget);
   });
+
+  testWidgets('name and sections stay pinned once the cover scrolls away',
+      (tester) async {
+    await _pump(tester);
+    // A phone-sized screen, so the plan is longer than the screen.
+    await tester.binding.setSurfaceSize(const Size(390, 700));
+    await tester.pumpAndSettle();
+    expect(find.text('Weekend trip'), findsOneWidget);
+
+    await tester.drag(find.byType(ListView).first, const Offset(0, -400));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Weekend trip'), findsNWidgets(2));
+    expect(find.text('Journal'), findsNWidgets(2));
+  });
 }

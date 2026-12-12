@@ -112,3 +112,16 @@ bool isTripOver(DateTime? start, DateTime? end, DateTime today) {
   past.sort((a, b) => (b.tripStart ?? epoch).compareTo(a.tripStart ?? epoch));
   return (upcoming: upcoming, past: past);
 }
+
+/// The trip under way on [today] (begun and not over); the one that began
+/// last when several overlap. Undated trips never count.
+GroupModel? ongoingTrip(List<GroupModel> trips, DateTime today) {
+  GroupModel? best;
+  for (final t in trips) {
+    final start = t.tripStart;
+    if (start == null || daysUntil(start, today) > 0) continue;
+    if (isTripOver(start, t.tripEnd, today)) continue;
+    if (best == null || start.isAfter(best.tripStart!)) best = t;
+  }
+  return best;
+}
