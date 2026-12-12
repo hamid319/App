@@ -1002,5 +1002,11 @@
   "devSamplePlace": "Torre de Belém",
   "devVersion": "Version",
   "appBrandName": "Out We Go",
-  "launchTagline": "Gemeinsam Reisen planen."
+  "launchTagline": "Gemeinsam Reisen planen.",
+  "devCitySceneSection": "Animiertes Stadtbild",
+  "devCitySceneDay": "Tag",
+  "devCitySceneSunset": "Abend",
+  "devCitySceneNight": "Nacht",
+  "devCitySceneNow": "Jetzt",
+  "devCitySceneHint": "Test für Reise-Titelbilder: gezeichnet statt Foto. Oben die große Karte (animiert), hier das kleine Listenbild (still). „Jetzt“ nimmt die Uhrzeit in der Stadt."
 }

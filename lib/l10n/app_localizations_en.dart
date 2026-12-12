@@ -3537,4 +3537,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get launchTagline => 'Plan trips together.';
+
+  @override
+  String get devCitySceneSection => 'Animated city picture';
+
+  @override
+  String get devCitySceneDay => 'Day';
+
+  @override
+  String get devCitySceneSunset => 'Sunset';
+
+  @override
+  String get devCitySceneNight => 'Night';
+
+  @override
+  String get devCitySceneNow => 'Now';
+
+  @override
+  String get devCitySceneHint =>
+      'Test for trip covers: drawn instead of a photo. Above the big card (animated), here the small list picture (still). \"Now\" uses the local time in the city.';
 }

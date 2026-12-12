@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme.dart';
 import '../../../common/models/group_model.dart';
 import '../../../common/utils/trip_dates.dart';
+import '../../../common/widgets/city_scene.dart';
 import '../../../common/widgets/member_avatar.dart';
 import '../../../common/widgets/place_photo.dart';
 import '../../../core/constants/colors.dart';
@@ -437,17 +438,22 @@ class TripSegmentedControl extends StatelessWidget {
   }
 }
 
-/// Photo of the trip's city (its best-known curated place), or a tinted
-/// gradient for cities without photos.
+/// The trip's city: its drawn picture for curated cities (animated, or
+/// still with [animate] false for small pictures), otherwise the photo of
+/// its best-known curated place, or a tinted gradient without photos.
 class TripCover extends ConsumerWidget {
-  const TripCover({super.key, required this.group});
+  const TripCover({super.key, required this.group, this.animate = true});
 
   final GroupModel group;
+  final bool animate;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Three reads (cityCoverProvider) instead of the city's 60 places.
     final key = tripCityKey(group);
+    if (CityScene.supports(key)) {
+      return CityScene(cityId: key, animate: animate);
+    }
+    // Three reads (cityCoverProvider) instead of the city's 60 places.
     final cover = key.isEmpty ? null : ref.watch(cityCoverProvider(key)).value;
     final scheme = Theme.of(context).colorScheme;
     // Also shown while the photo loads, so the cover is never a blank box.
