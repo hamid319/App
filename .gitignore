@@ -85,3 +85,6 @@ implementation_plan.md
 
 # Google Maps SDK keys (see ios/Flutter/Secrets.xcconfig.example)
 ios/Flutter/Secrets.xcconfig
+
+# Firebase CLI deploy cache
+.firebase/
