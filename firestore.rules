@@ -622,6 +622,19 @@ service cloud.firestore {
         allow delete: if request.auth.uid == uid || isOwner(groupData(groupId));
       }
 
+      // "N photos added": one marker per finished album upload, so the push
+      // function sends one message instead of one per photo. Only the
+      // function reads and deletes it.
+      match /albumUploads/{uploadId} {
+        allow create: if isMember(groupData(groupId))
+                      && request.resource.data.keys().hasOnly(['authorUid', 'count', 'createdAt'])
+                      && request.resource.data.authorUid == request.auth.uid
+                      && request.resource.data.count is int
+                      && request.resource.data.count >= 1
+                      && request.resource.data.count <= 500
+                      && request.resource.data.createdAt == request.time;
+      }
+
       // Shared packing list: things one member brings for everybody. A
       // member may only take a free item, hand back their own, and tick
       // their own as packed.

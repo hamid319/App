@@ -7,6 +7,7 @@ import {
   initializeTestEnvironment,
 } from '@firebase/rules-unit-testing';
 import {
+  addDoc,
   collection,
   deleteDoc,
   doc,
@@ -323,6 +324,25 @@ describe('group locations (groups/{g}/locations/{uid})', () => {
     await setDoc(doc(db('bob'), 'groups/g1/locations/bob'), here());
     await assertSucceeds(deleteDoc(doc(db('bob'), 'groups/g1/locations/bob')));
   });
+});
+
+describe('album upload markers (groups/{g}/albumUploads)', () => {
+  const upload = (uid, extra = {}) =>
+    ({ authorUid: uid, count: 12, createdAt: serverTimestamp(), ...extra });
+  test('a member announces own upload', () =>
+    assertSucceeds(addDoc(collection(db('alice'), 'groups/g1/albumUploads'), upload('alice'))));
+  test('not in someone else\'s name', () =>
+    assertFails(addDoc(collection(db('alice'), 'groups/g1/albumUploads'), upload('bob'))));
+  test('strangers cannot announce', () =>
+    assertFails(addDoc(collection(db('carol'), 'groups/g1/albumUploads'), upload('carol'))));
+  test('count stays within 1..500', async () => {
+    await assertFails(addDoc(collection(db('alice'), 'groups/g1/albumUploads'), upload('alice', { count: 0 })));
+    await assertFails(addDoc(collection(db('alice'), 'groups/g1/albumUploads'), upload('alice', { count: 501 })));
+  });
+  test('no extra fields', () =>
+    assertFails(addDoc(collection(db('alice'), 'groups/g1/albumUploads'), upload('alice', { text: 'hi' }))));
+  test('members cannot read markers', () =>
+    assertFails(getDocs(collection(db('bob'), 'groups/g1/albumUploads'))));
 });
 
 describe('expenses and claims', () => {

@@ -10,7 +10,9 @@ const TEXTS = {
     expenseTitle: (trip) => trip,
     expenseBody: (name, what, amount) => `${name} added ${what} (${amount}).`,
     journalTitle: (trip) => trip,
-    journalBody: (name) => `${name} added to the album.`,
+    journalBody: (name) => `${name} wrote a note in the album.`,
+    photosBody: (name, count) =>
+      `${name} added ${count === 1 ? 'a photo' : `${count} photos`} to the album.`,
     matchTitle: () => "It's a match!",
     matchBody: (place, trip) => `${place} is now on the wishlist for ${trip}.`,
     someone: 'Someone',
@@ -23,7 +25,9 @@ const TEXTS = {
     expenseBody: (name, what, amount) =>
       `${name} hat ${what} (${amount}) eingetragen.`,
     journalTitle: (trip) => trip,
-    journalBody: (name) => `${name} hat etwas ins Album gestellt.`,
+    journalBody: (name) => `${name} hat eine Notiz ins Album geschrieben.`,
+    photosBody: (name, count) =>
+      `${name} hat ${count === 1 ? 'ein Foto' : `${count} Fotos`} ins Album gestellt.`,
     matchTitle: () => 'Match!',
     matchBody: (place, trip) =>
       `${place} steht jetzt auf der Wunschliste für ${trip}.`,

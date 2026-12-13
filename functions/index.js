@@ -95,6 +95,8 @@ exports.pushOnJournalEntry = onDocumentCreated(
   { document: 'groups/{groupId}/journal/{entryId}', region: TRIGGER_REGION },
   async (event) => {
     const entry = event.data.data();
+    // Photos without text are announced once per upload (pushOnAlbumUpload).
+    if (!entry.text) return;
     const { groupId } = event.params;
     const group = await tripMembers(groupId);
     if (!group) return;
@@ -106,6 +108,31 @@ exports.pushOnJournalEntry = onDocumentCreated(
         body: t.journalBody(name ?? t.someone),
       }),
       { route: `/trip/${groupId}/journal` });
+  }
+);
+
+// One message per finished photo upload, with the count, instead of one
+// per photo. The marker is deleted once handled.
+exports.pushOnAlbumUpload = onDocumentCreated(
+  { document: 'groups/{groupId}/albumUploads/{id}', region: TRIGGER_REGION },
+  async (event) => {
+    const upload = event.data.data();
+    const { groupId } = event.params;
+    try {
+      const group = await tripMembers(groupId);
+      const members = group?.members ?? [];
+      if (!members.includes(upload.authorUid) || members.length < 2) return;
+      const name = await push.displayName(db(), upload.authorUid);
+      await push.sendToUsers(db(), getMessaging(),
+        members.filter((u) => u !== upload.authorUid),
+        (t) => ({
+          title: t.journalTitle(push.tripTitle(group)),
+          body: t.photosBody(name ?? t.someone, upload.count),
+        }),
+        { route: `/trip/${groupId}/journal` });
+    } finally {
+      await event.data.ref.delete();
+    }
   }
 );
 

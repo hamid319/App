@@ -136,6 +136,25 @@ class JournalRepository {
     return ref.id;
   }
 
+  /// Tells the trip that [count] photos were added, once per upload, so
+  /// the push function sends one message instead of one per photo.
+  /// Best effort: the photos are there either way.
+  Future<void> announcePhotos(String groupId,
+      {required String authorUid, required int count}) async {
+    if (count <= 0) return;
+    try {
+      await _db
+          .collection('groups')
+          .doc(groupId)
+          .collection('albumUploads')
+          .add({
+        'authorUid': authorUid,
+        'count': count.clamp(1, 500),
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+    } catch (_) {}
+  }
+
   /// Changes the text; an entry without photos keeps needing text.
   Future<void> editText(String groupId, JournalEntry entry, String text) {
     final trimmed = text.trim();

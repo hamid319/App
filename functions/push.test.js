@@ -50,3 +50,10 @@ test('texts fall back to English and format money', () => {
   assert.strictEqual(push.tripTitle({ location: { cityName: 'Lisbon' } }),
     'Lisbon');
 });
+
+test('album texts count photos', () => {
+  assert.strictEqual(push.textsFor('de').photosBody('Lea', 20),
+    'Lea hat 20 Fotos ins Album gestellt.');
+  assert.strictEqual(push.textsFor('en').photosBody('Lea', 1),
+    'Lea added a photo to the album.');
+});

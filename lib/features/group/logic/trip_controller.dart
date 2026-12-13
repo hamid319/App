@@ -272,6 +272,8 @@ class AlbumUpload extends Notifier<Map<String, ({int done, int total})>> {
       }
     }
     state = {...state}..remove(groupId);
+    await repo.announcePhotos(groupId,
+        authorUid: uid, count: files.length - failed);
     return failed;
   }
 
@@ -444,6 +446,12 @@ class TripActions extends Notifier<void> {
           photos: uploads,
           onProgress: onProgress,
         );
+    // A note pushes on its own; photos without text are announced as one.
+    if (text.trim().isEmpty) {
+      await ref
+          .read(journalRepositoryProvider)
+          .announcePhotos(groupId, authorUid: uid, count: uploads.length);
+    }
   }
 
   Future<void> editJournalText(

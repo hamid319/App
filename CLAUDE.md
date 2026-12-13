@@ -134,7 +134,7 @@ Env.googlePlacesApiKey  // from .env via flutter_dotenv; .env is NOT bundled, so
                        (travel status: the ongoing trip's destination, never GPS; written by the owner while
                        "show travel friends" is on, read by the uids in visibleTo = people who share a trip)
 /pushTokens/{token}    uid, lang, updatedAt (one per device; written by the app, read only by the
-                       push Cloud Functions in functions/push.js: match, member joined, expense, album)
+                       push Cloud Functions in functions/push.js: match, member joined, expense, album note/photos)
 /inviteCodes/{code}    groupId, createdAt, title, cityName, ownerName (get only, no list; written by the owner)
 /groups/{groupId}      members: string[], invite.code: string, tripPlan
   /ideas/{id}          wishlist entries (placeId?, title, addedBy, likedBy, source)
@@ -151,6 +151,8 @@ Env.googlePlacesApiKey  // from .env via flutter_dotenv; .env is NOT bundled, so
   /packingShared/{id}  title, addedBy, bringer?, packed (things one member brings for all; take/hand back/tick own)
   /locations/{uid}     lat, lng, updatedAt (the member's latest position while they share it with the trip;
                        only during the trip, only while the app is open, no history; shown on the trip map)
+  /albumUploads/{id}   authorUid, count ≤500, createdAt (one per finished photo upload; the push
+                       function sends one "N photos" message and deletes it; clients create only)
   /journal/{id}        authorUid, day 'yyyy-MM-dd', text ≤500, photos [{path,url,width,height}] ≤6
                        (photos in Storage trips/{groupId}/journal/{id}/{i}.jpg)
                        (shown as the trip "Album": one grid per day; a bulk upload writes one
