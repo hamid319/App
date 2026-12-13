@@ -810,7 +810,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyItemLocation =>
-      '• Standort nur mit deiner Erlaubnis, für Orte in der Nähe und den Check-in im Stempelheft. Genaue Koordinaten speichern wir nicht.';
+      '• Standort nur mit deiner Erlaubnis, für Orte in der Nähe, den Check-in im Stempelheft und, wenn du es einschaltest, für deine Reisegruppe. Gespeichert wird dann nur dein letzter Punkt, solange die Reise läuft.';
 
   @override
   String get privacyWhereStored => 'Wo die Daten liegen';

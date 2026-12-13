@@ -10,7 +10,7 @@ const TEXTS = {
     expenseTitle: (trip) => trip,
     expenseBody: (name, what, amount) => `${name} added ${what} (${amount}).`,
     journalTitle: (trip) => trip,
-    journalBody: (name) => `${name} wrote in the journal.`,
+    journalBody: (name) => `${name} added to the album.`,
     matchTitle: () => "It's a match!",
     matchBody: (place, trip) => `${place} is now on the wishlist for ${trip}.`,
     someone: 'Someone',
@@ -23,7 +23,7 @@ const TEXTS = {
     expenseBody: (name, what, amount) =>
       `${name} hat ${what} (${amount}) eingetragen.`,
     journalTitle: (trip) => trip,
-    journalBody: (name) => `${name} hat ins Tagebuch geschrieben.`,
+    journalBody: (name) => `${name} hat etwas ins Album gestellt.`,
     matchTitle: () => 'Match!',
     matchBody: (place, trip) =>
       `${place} steht jetzt auf der Wunschliste für ${trip}.`,

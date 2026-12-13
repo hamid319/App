@@ -787,7 +787,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyItemLocation =>
-      '• Location only with your permission, for places nearby and the stamp book check-in. We never store exact coordinates.';
+      '• Location only with your permission, for places nearby, the stamp book check-in and, if you turn it on, your trip group. Only your latest point is stored then, while the trip runs.';
 
   @override
   String get privacyWhereStored => 'Where it is stored';

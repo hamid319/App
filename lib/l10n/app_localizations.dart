@@ -1535,7 +1535,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyItemLocation.
   ///
   /// In en, this message translates to:
-  /// **'• Location only with your permission, for places nearby and the stamp book check-in. We never store exact coordinates.'**
+  /// **'• Location only with your permission, for places nearby, the stamp book check-in and, if you turn it on, your trip group. Only your latest point is stored then, while the trip runs.'**
   String get privacyItemLocation;
 
   /// No description provided for @privacyWhereStored.

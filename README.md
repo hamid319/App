@@ -2,7 +2,7 @@
 
 Plan trips together, then keep them. Out We Go is a group-trip app: friends
 swipe through places to decide what to do, turn the matches into day plans
-on a map, split costs, keep a shared journal with photos, and collect a
+on a map, split costs, keep a shared photo album, and collect a
 passport stamp for every city they travel to.
 
 > The project started as **SwipeTrip**, then was called **TripFam**. The Dart
@@ -17,7 +17,8 @@ passport stamp for every city they travel to.
   and ideas land on the trip's wishlist. **Add to trip** from any place.
 - **Day plans** on a **Mapbox** map, with walking times between stops.
 - **Costs**: shared expenses, who owes whom, edit and delete.
-- **Journal**: entries with up to 6 photos per day, and a shareable trip
+- **Album**: everyone's trip photos in one grid per day, notes, saving
+  via the share sheet, and a shareable trip
   recap (stats, collage, map, PNG via the share sheet).
 - **Out We Go Pass** (profile): a passport-style booklet with a data page, 3D page turns, and a
   stamp per city of trips that have begun.

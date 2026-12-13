@@ -314,7 +314,7 @@
   "logoutSubtitle": "Sign out on this device",
   "logoutConfirm": "Do you really want to log out?",
   "privacyWhatWeStore": "What we process",
-  "privacyItemLocation": "• Location only with your permission, for places nearby and the stamp book check-in. We never store exact coordinates.",
+  "privacyItemLocation": "• Location only with your permission, for places nearby, the stamp book check-in and, if you turn it on, your trip group. Only your latest point is stored then, while the trip runs.",
   "privacyWhereStored": "Where it is stored",
   "privacyWhereStoredBody": "Your data is stored with Google Firebase, the database in Frankfurt am Main. Maps come from Mapbox, place photos through Cloudflare. Place data comes from OpenStreetMap, Wikidata, Wikimedia Commons and Overture Maps. We don't sell data or use ad tracking.",
   "privacyRights": "Your rights",

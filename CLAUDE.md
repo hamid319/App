@@ -2,7 +2,7 @@
 
 Out We Go (formerly SwipeTrip, then TripFam; the Dart package is `outwego`,
 the Firebase project is still `travelapp-31255`) is a group-trip app: plan together,
-swipe places, day plans on a map, split costs, journal with photos, and a
+swipe places, day plans on a map, split costs, a shared photo album, and a
 passport with a stamp per city. Owner: Hamid (GitHub `hamid319/App`) & Ozan (Github @ozaneermis).
 
 ## Message from Hamid to Ozan (2026-11-30)
@@ -134,7 +134,7 @@ Env.googlePlacesApiKey  // from .env via flutter_dotenv; .env is NOT bundled, so
                        (travel status: the ongoing trip's destination, never GPS; written by the owner while
                        "show travel friends" is on, read by the uids in visibleTo = people who share a trip)
 /pushTokens/{token}    uid, lang, updatedAt (one per device; written by the app, read only by the
-                       push Cloud Functions in functions/push.js: match, member joined, expense, journal)
+                       push Cloud Functions in functions/push.js: match, member joined, expense, album)
 /inviteCodes/{code}    groupId, createdAt, title, cityName, ownerName (get only, no list; written by the owner)
 /groups/{groupId}      members: string[], invite.code: string, tripPlan
   /ideas/{id}          wishlist entries (placeId?, title, addedBy, likedBy, source)
@@ -190,7 +190,7 @@ Env.googlePlacesApiKey  // from .env via flutter_dotenv; .env is NOT bundled, so
 ## Status (October 2026)
 Built and on `main`: trips with invites (web invite page in `web_invite/` on
 Firebase Hosting), group swipe and wishlist, add to trip, day plans on
-Mapbox, costs (edit/delete), offline mode, journal with photos and trip
+Mapbox, costs (edit/delete), offline mode, shared photo album (journal) and trip
 recap, stamp book (EN "Stamps", DE "Stempelheft"), GPS check-in on site and sharing (profile), the trip's group
 swipe deck with super-like, one veto per member and matches on the
 wishlist, password reset, onboarding, dark mode, account deletion, iOS
