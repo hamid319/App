@@ -14,6 +14,7 @@ import '../logic/group_controller.dart';
 import 'calendar_trip_sheet.dart';
 import 'trip_created_celebration.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Sheet to plan a new trip: name, city and optional dates (also from a
 /// calendar event), optionally with [city] already picked. Returns the new
@@ -164,7 +165,7 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
               child: TextButton.icon(
                 style: TextButton.styleFrom(padding: EdgeInsets.zero),
                 onPressed: _fillFromCalendar,
-                icon: const Icon(Icons.event_outlined),
+                icon: const AppIcon(AppIcons.date),
                 label: Text(l10n.fromCalendar),
               ),
             ),
@@ -187,13 +188,13 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
                   ),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.place_outlined),
+                  leading: const AppIcon(AppIcons.place),
                   title: Text(l10n.cityLabel),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (city != null) Text(city.nameFor(lang), style: muted),
-                      Icon(Icons.chevron_right_rounded,
+                      AppIcon(AppIcons.chevronRight,
                           color:
                               Theme.of(context).colorScheme.onSurfaceVariant),
                     ],
@@ -206,7 +207,7 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
                   ),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.date_range_outlined),
+                  leading: const AppIcon(AppIcons.dateRange),
                   title: Text(l10n.tripDatesLabel),
                   subtitle: dates == null
                       ? null
@@ -218,10 +219,10 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
                   trailing: dates != null
                       ? IconButton(
                           tooltip: l10n.clearTripDates,
-                          icon: const Icon(Icons.close_rounded, size: 18),
+                          icon: const AppIcon(AppIcons.close, size: 18),
                           onPressed: () => setState(() => _dates = null),
                         )
-                      : Icon(Icons.chevron_right_rounded,
+                      : AppIcon(AppIcons.chevronRight,
                           color: scheme.onSurfaceVariant),
                   onTap: _pickDates,
                 ),
@@ -240,7 +241,7 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
             ],
             FloatingPrimaryButton(
               label: l10n.tripCreateButton,
-              icon: Icons.add_rounded,
+              icon: AppIcons.add,
               loading: _busy,
               onPressed: _create,
             ),

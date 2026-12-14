@@ -11,6 +11,7 @@ import '../logic/trip_controller.dart';
 import 'trip_members_sheet.dart';
 import 'trip_next_steps.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// "How this trip works": the planning steps in order (swipe, fill the
 /// wishlist, create the day plan), each with what it does, and one button
@@ -206,10 +207,9 @@ class _StepRow extends StatelessWidget {
     final muted = !current && !optional;
 
     final Widget badge = done
-        ? Icon(Icons.check_circle_rounded, color: scheme.primary, size: 28)
+        ? AppIcon(AppIcons.done, color: scheme.primary, size: 28)
         : number == 0
-            ? Icon(Icons.person_add_alt_1_rounded,
-                color: scheme.onSurfaceVariant, size: 24)
+            ? AppIcon(AppIcons.invite, color: scheme.onSurfaceVariant, size: 24)
             : Container(
                 width: 28,
                 height: 28,
@@ -324,8 +324,7 @@ class _Done extends StatelessWidget {
             height: 36,
             decoration:
                 const BoxDecoration(color: _green, shape: BoxShape.circle),
-            child:
-                const Icon(Icons.check_rounded, color: Colors.white, size: 22),
+            child: const AppIcon(AppIcons.check, color: Colors.white, size: 22),
           ),
           const SizedBox(width: AppSizes.space12),
           Expanded(
@@ -354,7 +353,7 @@ class _Done extends StatelessWidget {
                 minimumSize: const Size(0, 40),
               ),
               onPressed: onInvite,
-              icon: const Icon(Icons.person_add_alt_1_rounded, size: 18),
+              icon: const AppIcon(AppIcons.invite, size: 18),
               label: Text(l10n.tripInvite),
             ),
         ],

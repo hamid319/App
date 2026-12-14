@@ -13,6 +13,7 @@ import '../../../core/services/maps_availability.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../logic/passport_controller.dart';
+import '../../../common/widgets/app_icon.dart';
 
 final _mapsConfiguredProvider =
     FutureProvider<bool>((ref) => MapsAvailability().isConfigured());
@@ -46,7 +47,7 @@ class TravelMapScreen extends ConsumerWidget {
       appBar: WalletAppBar(
         color: BrandColors.orange,
         onColor: BrandColors.forest,
-        icon: Icons.map_rounded,
+        icon: AppIcons.map,
         title: l10n.profileMapTab,
       ),
       body: switch (configured) {
@@ -56,7 +57,7 @@ class TravelMapScreen extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const IconBadge(icon: Icons.map_outlined, tone: ChipTone.sky),
+                  const IconBadge(icon: AppIcons.map, tone: ChipTone.sky),
                   const SizedBox(height: AppSizes.space24),
                   Text(l10n.mapsNotConfigured, textAlign: TextAlign.center),
                 ],

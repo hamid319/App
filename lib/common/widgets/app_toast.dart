@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/colors.dart';
 import '../../core/constants/sizes.dart';
+import 'app_icon.dart';
 
 /// What a toast reports. Every toast in the app uses the same dark pill; the
 /// tone only changes the icon in front of the message, so messages look the
@@ -109,10 +110,10 @@ class _ToastIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (icon, color) = switch (tone) {
-      ToastTone.info => (Icons.info_outline_rounded, Colors.white),
-      ToastTone.success => (Icons.check_circle_rounded, BrandColors.lime),
-      ToastTone.error => (Icons.error_rounded, BrandColors.errorOnDark),
+      ToastTone.info => (AppIcons.info, Colors.white),
+      ToastTone.success => (AppIcons.done, BrandColors.lime),
+      ToastTone.error => (AppIcons.error, BrandColors.errorOnDark),
     };
-    return ExcludeSemantics(child: Icon(icon, size: 20, color: color));
+    return ExcludeSemantics(child: AppIcon(icon, size: 20, color: color));
   }
 }

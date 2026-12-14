@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
+import 'app_icon.dart';
 
 /// App bar for the pages behind the profile's wallet cards. The page itself
 /// stays in the app's neutral look; only a small badge in the card's colour
@@ -12,7 +13,7 @@ class WalletAppBar extends AppBar {
     super.key,
     required Color color,
     required Color onColor,
-    required IconData icon,
+    required AppIconData icon,
     required String title,
     List<Widget>? actions,
   }) : super(
@@ -44,7 +45,7 @@ class WalletAppBar extends AppBar {
                     color: color,
                     borderRadius: BorderRadius.circular(9),
                   ),
-                  child: Icon(icon, color: onColor, size: 18),
+                  child: AppIcon(icon, color: onColor, size: 18),
                 ),
                 const SizedBox(width: 12),
                 Flexible(

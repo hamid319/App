@@ -8,6 +8,7 @@ import '../../../common/widgets/member_avatar.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// The flag emoji of a two-letter country code ("GR" → 🇬🇷).
 String countryFlag(String countryCode) {
@@ -120,7 +121,7 @@ class _ShareCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.people_alt_outlined, color: scheme.primary),
+              AppIcon(AppIcons.members, color: scheme.primary),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(l10n.travelShareTitle, style: text.titleMedium),

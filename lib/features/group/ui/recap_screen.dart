@@ -19,6 +19,7 @@ import '../widgets/recap_share_card.dart';
 import '../widgets/trip_ui.dart';
 import '../../../core/services/image_cache.dart';
 import '../../../app/theme.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Looking back on a trip: numbers, a photo collage, the planned places
 /// on a map, and a picture of it all to share.
@@ -188,7 +189,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
                             CircularProgressIndicator.adaptive(strokeWidth: 2)),
                   )
                 : GlassButton(
-                    icon: Icons.ios_share_rounded,
+                    icon: AppIcons.share,
                     tooltip: l10n.recapShare,
                     label: l10n.recapShare,
                     opacity: 1,
@@ -279,7 +280,8 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
               height: 280,
               child: PlacesMap(
                 places: places,
-                onTapPlace: (place) => context.push('/place/${place.id}', extra: place),
+                onTapPlace: (place) =>
+                    context.push('/place/${place.id}', extra: place),
               ),
             ),
           ),

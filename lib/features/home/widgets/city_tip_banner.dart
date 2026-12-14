@@ -13,6 +13,7 @@ import '../../../l10n/l10n.dart';
 import '../data/city_tip_repository.dart';
 import '../logic/city_tip_controller.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// "Know a real hidden gem in Berlin?" on the home screen. Asks for the
 /// home city first when it is not set. Hidden while paused (see
@@ -103,8 +104,8 @@ class CityTipBanner extends ConsumerWidget {
                   IconButton(
                     tooltip: l10n.cityTipBannerNotNow,
                     visualDensity: VisualDensity.compact,
-                    icon: Icon(Icons.close_rounded,
-                        color: scheme.onSurfaceVariant),
+                    icon:
+                        AppIcon(AppIcons.close, color: scheme.onSurfaceVariant),
                     onPressed: () =>
                         ref.read(cityTipBannerProvider.notifier).dismiss(),
                   ),
@@ -118,14 +119,13 @@ class CityTipBanner extends ConsumerWidget {
                     const EdgeInsets.symmetric(horizontal: AppSizes.space24),
                 child: Row(
                   children: [
-                    Icon(Icons.tips_and_updates_rounded,
-                        size: 20, color: scheme.onSurface),
+                    AppIcon(AppIcons.tip, size: 20, color: scheme.onSurface),
                     const SizedBox(width: AppSizes.space8),
                     Expanded(
                       child: Text(l10n.cityTipBannerAction,
                           style: text.labelLarge),
                     ),
-                    Icon(Icons.arrow_forward_rounded, color: scheme.onSurface),
+                    AppIcon(AppIcons.arrowForward, color: scheme.onSurface),
                   ],
                 ),
               ),

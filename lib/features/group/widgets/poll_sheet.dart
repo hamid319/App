@@ -6,6 +6,7 @@ import '../../../common/models/trip_poll.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Sheet to ask the group a question with two to six answers.
 Future<void> showPollSheet(BuildContext context, String groupId) {
@@ -117,7 +118,7 @@ class _PollSheetState extends ConsumerState<_PollSheet> {
                 child: TextButton.icon(
                   onPressed: () =>
                       setState(() => _options.add(TextEditingController())),
-                  icon: const Icon(Icons.add_rounded),
+                  icon: const AppIcon(AppIcons.add),
                   label: Text(l10n.tripPollAddOption),
                 ),
               ),

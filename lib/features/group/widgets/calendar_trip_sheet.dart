@@ -8,6 +8,7 @@ import '../../../core/constants/sizes.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../core/services/calendar_service.dart';
 import '../../../l10n/l10n.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Lists upcoming calendar events; returns the one the user picks, or null.
 Future<CalendarTrip?> showCalendarTripSheet(
@@ -41,7 +42,7 @@ class _CalendarTripSheetState extends State<_CalendarTripSheet> {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
 
-    Widget message(IconData icon, String body) => SingleChildScrollView(
+    Widget message(AppIconData icon, String body) => SingleChildScrollView(
           padding: const EdgeInsets.all(AppSizes.space24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -51,7 +52,8 @@ class _CalendarTripSheetState extends State<_CalendarTripSheet> {
               Text(
                 body,
                 textAlign: TextAlign.center,
-                style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                style:
+                    text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
               ),
             ],
           ),
@@ -109,18 +111,18 @@ class _CalendarTripSheetState extends State<_CalendarTripSheet> {
                 }
                 final error = snapshot.error;
                 if (error is CalendarPermissionDenied) {
-                  return message(Icons.lock_outline, l10n.calendarPermissionDenied);
+                  return message(AppIcons.lock, l10n.calendarPermissionDenied);
                 }
                 if (error != null) {
                   return message(
-                    Icons.error_outline,
+                    AppIcons.error,
                     userMessage(error,
                         fallback: l10n.errorLoadCalendar, l10n: l10n),
                   );
                 }
                 final trips = snapshot.data ?? const <CalendarTrip>[];
                 if (trips.isEmpty) {
-                  return message(Icons.event_busy_outlined, l10n.calendarNoEvents);
+                  return message(AppIcons.dateBusy, l10n.calendarNoEvents);
                 }
                 final locale = Localizations.localeOf(context).toLanguageTag();
                 return ListView.separated(
@@ -143,7 +145,7 @@ class _CalendarTripSheetState extends State<_CalendarTripSheet> {
                     return Ticket(
                       onTap: () => Navigator.of(context).pop(trip),
                       child: ListTile(
-                        leading: const Icon(Icons.event_outlined),
+                        leading: const AppIcon(AppIcons.date),
                         title: Text(
                           trip.title,
                           maxLines: 1,

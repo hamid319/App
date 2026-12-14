@@ -11,6 +11,7 @@ import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../logic/place_search_controller.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Search for a place by name in the city chosen on Discover (or the city
 /// near the user). Searches the city's index on the device as you type.
@@ -47,7 +48,7 @@ class _PlaceSearchScreenState extends ConsumerState<PlaceSearchScreen> {
             autofocus: true,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search),
+              prefixIcon: const AppIcon(AppIcons.search),
               hintText: cityName == null
                   ? l10n.placeSearchHint
                   : l10n.placeSearchHintCity(cityName),
@@ -60,11 +61,11 @@ class _PlaceSearchScreenState extends ConsumerState<PlaceSearchScreen> {
         loading: () =>
             const Center(child: CircularProgressIndicator.adaptive()),
         error: (e, _) => _Message(
-          icon: Icons.cloud_off_rounded,
+          icon: AppIcons.offline,
           text: userMessage(e, fallback: l10n.errorLoadPlaces, l10n: l10n),
         ),
         data: (city) => city == null
-            ? _Message(icon: Icons.location_city, text: l10n.placeSearchNoCity)
+            ? _Message(icon: AppIcons.city, text: l10n.placeSearchNoCity)
             : _Results(city: city, query: _query, groupId: groupId),
       ),
     );
@@ -89,7 +90,7 @@ class _Results extends ConsumerWidget {
     return index.when(
       loading: () => const Center(child: CircularProgressIndicator.adaptive()),
       error: (e, _) => _Message(
-        icon: Icons.cloud_off_rounded,
+        icon: AppIcons.offline,
         text: userMessage(e, fallback: l10n.errorLoadPlaces, l10n: l10n),
       ),
       data: (entries) {
@@ -103,7 +104,7 @@ class _Results extends ConsumerWidget {
           final top = entries.where((e) => !e.isVenue).take(5).toList();
           if (top.isEmpty) {
             return _Message(
-              icon: Icons.search,
+              icon: AppIcons.search,
               text: l10n.placeSearchPrompt(city.nameFor(lang)),
             );
           }
@@ -125,7 +126,7 @@ class _Results extends ConsumerWidget {
         final hits = searchPlaces(entries, query);
         if (hits.isEmpty) {
           return _Message(
-            icon: Icons.search_off,
+            icon: AppIcons.searchOff,
             text: l10n.placeSearchEmpty(query.trim()),
           );
         }
@@ -178,8 +179,8 @@ class _ResultTile extends ConsumerWidget {
       leading: CircleAvatar(
         backgroundColor: scheme.surfaceContainerHighest,
         foregroundColor: scheme.onSurfaceVariant,
-        child: Icon(
-          entry.isVenue ? Icons.restaurant_rounded : Icons.account_balance,
+        child: AppIcon(
+          entry.isVenue ? AppIcons.food : AppIcons.bank,
           size: 20,
         ),
       ),
@@ -190,11 +191,11 @@ class _ResultTile extends ConsumerWidget {
           : inTrip
               ? Tooltip(
                   message: l10n.placeSearchInTrip,
-                  child: Icon(Icons.check_circle, color: scheme.primary),
+                  child: AppIcon(AppIcons.done, color: scheme.primary),
                 )
               : IconButton.filledTonal(
                   tooltip: l10n.placeSearchAddTooltip,
-                  icon: const Icon(Icons.add),
+                  icon: const AppIcon(AppIcons.add),
                   onPressed: () => _add(context, ref),
                 ),
       onTap: () => context.push('/place/${entry.id}'),
@@ -205,7 +206,7 @@ class _ResultTile extends ConsumerWidget {
 class _Message extends StatelessWidget {
   const _Message({required this.icon, required this.text});
 
-  final IconData icon;
+  final AppIconData icon;
   final String text;
 
   @override
@@ -217,7 +218,7 @@ class _Message extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: scheme.onSurfaceVariant),
+            AppIcon(icon, size: 48, color: scheme.onSurfaceVariant),
             const SizedBox(height: AppSizes.space12),
             Text(
               text,

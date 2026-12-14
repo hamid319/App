@@ -7,6 +7,7 @@ import '../../../common/widgets/place_photo.dart';
 import '../../../core/services/image_cache.dart';
 import '../../../l10n/l10n.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// One journal photo, cropped to fill its box.
 class JournalImage extends StatelessWidget {
@@ -29,7 +30,7 @@ class JournalImage extends StatelessWidget {
         placeholder: (_, __) => ColoredBox(color: fill),
         errorWidget: (_, __, ___) => ColoredBox(
           color: fill,
-          child: const Center(child: Icon(Icons.broken_image_outlined)),
+          child: const Center(child: AppIcon(AppIcons.brokenImage)),
         ),
       ),
     );
@@ -126,7 +127,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                   IconButton(
                     tooltip: l10n.close,
                     color: Colors.white,
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const AppIcon(AppIcons.close),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],

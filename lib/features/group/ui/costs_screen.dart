@@ -19,6 +19,7 @@ import '../widgets/expense_sheet.dart';
 import '../widgets/receipt_scan.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Shared costs of a trip: what I get or owe, who pays whom, and the list
 /// of expenses.
@@ -76,7 +77,7 @@ class CostsScreen extends ConsumerWidget {
               BottomFloat(
                 button: FloatingPrimaryButton(
                   label: l10n.tripAddExpense,
-                  icon: Icons.add_rounded,
+                  icon: AppIcons.add,
                   onPressed: () => showExpenseSheet(context, group, uid),
                 ),
               ),
@@ -247,13 +248,12 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
         InsetGroup(
           children: [
             ListTile(
-              leading:
-                  Icon(Icons.document_scanner_outlined, color: scheme.primary),
+              leading: AppIcon(AppIcons.scan, color: scheme.primary),
               title: Text(l10n.receiptScan),
               subtitle: Text(solo
                   ? l10n.receiptScanSubtitleSolo
                   : l10n.receiptScanSubtitle),
-              trailing: Icon(Icons.chevron_right_rounded,
+              trailing: AppIcon(AppIcons.chevronRight,
                   color: Theme.of(context).colorScheme.onSurfaceVariant),
               onTap: () => startReceiptScan(context, ref, group.groupId),
             ),
@@ -453,10 +453,8 @@ class _ExpenseRow extends ConsumerWidget {
                 color: fill,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(
-                  expense.isReceipt
-                      ? Icons.document_scanner_outlined
-                      : Icons.receipt_long_rounded,
+              child: AppIcon(
+                  expense.isReceipt ? AppIcons.scan : AppIcons.receipt,
                   size: 20,
                   color: scheme.onSurface),
             ),
@@ -496,7 +494,7 @@ class _ExpenseRow extends ConsumerWidget {
                 style: text.titleMedium?.copyWith(fontSize: 16)),
             if (mine || expense.isReceipt) ...[
               const SizedBox(width: 4),
-              Icon(Icons.chevron_right_rounded,
+              AppIcon(AppIcons.chevronRight,
                   size: 20, color: scheme.onSurfaceVariant),
             ],
           ],
@@ -513,7 +511,7 @@ class _ExpenseRow extends ConsumerWidget {
         color: scheme.error,
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Icon(Icons.delete_outline_rounded, color: scheme.onError),
+        child: AppIcon(AppIcons.delete, color: scheme.onError),
       ),
       confirmDismiss: (_) => confirmDeleteExpense(context, expense),
       onDismissed: (_) => onDelete(),

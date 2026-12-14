@@ -17,6 +17,7 @@ import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// iOS-style building blocks of the trip screens: inset groups, section
 /// headers, the floating primary pill, glass buttons over photos.
@@ -176,7 +177,7 @@ class FloatingPrimaryButton extends StatelessWidget {
 
   final String label;
   final VoidCallback? onPressed;
-  final IconData? icon;
+  final AppIconData? icon;
   final bool loading;
 
   @override
@@ -213,7 +214,7 @@ class FloatingPrimaryButton extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (icon != null) ...[
-                      Icon(icon, size: 20),
+                      AppIcon(icon!, size: 20),
                       const SizedBox(width: 8),
                     ],
                     Flexible(
@@ -285,7 +286,7 @@ class GlassButton extends StatelessWidget {
     this.opacity = 0.75,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String tooltip;
   final VoidCallback onTap;
   final String? label;
@@ -316,7 +317,7 @@ class GlassButton extends StatelessWidget {
                     children: [
                       SizedBox(
                         width: label == null ? 44 : null,
-                        child: Icon(icon, size: 20, color: scheme.onSurface),
+                        child: AppIcon(icon, size: 20, color: scheme.onSurface),
                       ),
                       if (label != null) ...[
                         const SizedBox(width: 6),
@@ -473,7 +474,7 @@ class TripCover extends ConsumerWidget {
         ),
       ),
       child: Center(
-        child: Icon(Icons.luggage_rounded,
+        child: AppIcon(AppIcons.trips,
             size: 48, color: scheme.onPrimary.withValues(alpha: 0.9)),
       ),
     );

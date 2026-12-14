@@ -16,6 +16,7 @@ import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Sheet to add a journal entry: day, text and up to six photos. With
 /// [entry] it edits that entry's text instead.
@@ -271,7 +272,7 @@ class _JournalEntrySheetState extends ConsumerState<_JournalEntrySheet> {
                       onPressed: _saving || _room == 0
                           ? null
                           : () => _pick(ImageSource.gallery),
-                      icon: const Icon(Icons.photo_library_outlined, size: 20),
+                      icon: const AppIcon(AppIcons.album, size: 20),
                       label: Text(l10n.journalAddPhotos),
                     ),
                     IconButton(
@@ -279,7 +280,7 @@ class _JournalEntrySheetState extends ConsumerState<_JournalEntrySheet> {
                       onPressed: _saving || _room == 0
                           ? null
                           : () => _pick(ImageSource.camera),
-                      icon: const Icon(Icons.photo_camera_outlined),
+                      icon: const AppIcon(AppIcons.camera),
                     ),
                     const Spacer(),
                     if (_room == 0)
@@ -318,7 +319,7 @@ class _JournalEntrySheetState extends ConsumerState<_JournalEntrySheet> {
               const SizedBox(height: 20),
               FloatingPrimaryButton(
                 label: _editing ? l10n.save : l10n.journalAddEntry,
-                icon: _editing ? Icons.check_rounded : Icons.add_rounded,
+                icon: _editing ? AppIcons.check : AppIcons.add,
                 loading: _saving,
                 onPressed: _save,
               ),
@@ -365,7 +366,7 @@ class _Thumb extends StatelessWidget {
                       color: Colors.black54,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.close_rounded,
+                    child: const AppIcon(AppIcons.close,
                         size: 16, color: Colors.white),
                   ),
                 ),

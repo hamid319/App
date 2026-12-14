@@ -10,6 +10,7 @@ import '../../core/services/image_cache.dart';
 import '../models/place_model.dart';
 import 'skeleton.dart';
 import 'ticket.dart';
+import 'app_icon.dart';
 
 /// Hero tag shared by the swipe card photo and the place detail header, so
 /// the photo grows from the card into the detail page.
@@ -53,8 +54,7 @@ class PlacePhoto extends StatelessWidget {
     final venueIcon = venueTypeIcon(place.types);
     final Widget fallback = place.isVenue || venueIcon != null
         ? _VenueIllustration(
-            icon: venueIcon ?? Icons.storefront_rounded,
-            tone: _venueTone(place.types))
+            icon: venueIcon ?? AppIcons.store, tone: _venueTone(place.types))
         : const _PhotoFallback();
     if (urls.isEmpty) return fallback;
     return LayoutBuilder(
@@ -168,8 +168,8 @@ class _PhotoFallback extends StatelessWidget {
         ),
       ),
       child: Center(
-        child: Icon(
-          Icons.landscape_rounded,
+        child: AppIcon(
+          AppIcons.nature,
           size: 64,
           color: scheme.onSurface.withValues(alpha: 0.35),
         ),
@@ -179,15 +179,15 @@ class _PhotoFallback extends StatelessWidget {
 }
 
 /// Icon for a venue's type, or null when [types] holds no venue type.
-IconData? venueTypeIcon(List<String> types) {
+AppIconData? venueTypeIcon(List<String> types) {
   for (final type in types) {
     final icon = switch (type) {
-      'restaurant' => Icons.restaurant,
-      'cafe' => Icons.local_cafe,
-      'bar' => Icons.local_bar,
-      'pub' => Icons.sports_bar,
-      'biergarten' => Icons.deck,
-      'night_club' => Icons.nightlife,
+      'restaurant' => AppIcons.food,
+      'cafe' => AppIcons.cafe,
+      'bar' => AppIcons.bar,
+      'pub' => AppIcons.beer,
+      'biergarten' => AppIcons.outdoor,
+      'night_club' => AppIcons.nightlife,
       _ => null,
     };
     if (icon != null) return icon;
@@ -218,7 +218,7 @@ _Tone _venueTone(List<String> types) {
 class _VenueIllustration extends StatelessWidget {
   const _VenueIllustration({required this.icon, required this.tone});
 
-  final IconData icon;
+  final AppIconData icon;
   final _Tone tone;
 
   @override
@@ -251,7 +251,7 @@ class _VenueIllustration extends StatelessWidget {
                   border: Border.all(color: c.edge, width: AppSizes.edge),
                   boxShadow: printShadow(c.edge),
                 ),
-                child: Icon(icon, size: disc * 0.5, color: scheme.onSurface),
+                child: AppIcon(icon, size: disc * 0.5, color: scheme.onSurface),
               ),
             ),
           );

@@ -11,6 +11,7 @@ import '../../../main_providers.dart';
 import '../logic/group_controller.dart';
 import 'trip_members_sheet.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// What is worth doing before the next trip, under its card on the trips
 /// tab. Dates and invite tick themselves off from the trip document; swipe
@@ -29,7 +30,7 @@ class TripNextSteps extends ConsumerWidget {
       // Only the owner may change the dates.
       if (group.ownerUid == uid || group.tripStart != null)
         _Step(
-          icon: Icons.calendar_month_outlined,
+          icon: AppIcons.calendar,
           title: l10n.tripStepDates,
           subtitle: l10n.tripStepDatesBody,
           done: group.tripStart != null,
@@ -37,20 +38,20 @@ class TripNextSteps extends ConsumerWidget {
         ),
       // Swiping first, as in the trip overview's steps.
       _Step(
-        icon: Icons.swipe_rounded,
+        icon: AppIcons.swipe,
         title: l10n.tripStepSwipe,
         subtitle: l10n.tripStepSwipeBody,
         onTap: () => context.push('/trip/$id/swipe'),
       ),
       _Step(
-        icon: Icons.person_add_alt_1_outlined,
+        icon: AppIcons.invite,
         title: l10n.tripInviteFriends,
         subtitle: l10n.tripStepInviteBody,
         done: group.members.length > 1,
         onTap: () => copyTripInvite(context, group),
       ),
       _Step(
-        icon: Icons.luggage_outlined,
+        icon: AppIcons.trips,
         title: l10n.tripStepPacking,
         subtitle: l10n.tripStepPackingBody,
         onTap: () => context.push('/trip/$id/packing'),
@@ -117,7 +118,7 @@ class _Step extends StatelessWidget {
     this.done = false,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
@@ -145,8 +146,8 @@ class _Step extends StatelessWidget {
                     : context.pageFill,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
-                done ? Icons.check_rounded : icon,
+              child: AppIcon(
+                done ? AppIcons.check : icon,
                 size: 22,
                 color: done ? (dark ? tone.darkInk : tone.ink) : context.onBg,
               ),
@@ -179,7 +180,7 @@ class _Step extends StatelessWidget {
             if (done)
               TripTag(context.l10n.tripStepDone, tone: tone)
             else
-              Icon(Icons.chevron_right_rounded, color: context.onBg2),
+              AppIcon(AppIcons.chevronRight, color: context.onBg2),
           ],
         ),
       ),

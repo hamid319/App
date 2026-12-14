@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'app_icon.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final bool isLoading;
-  final IconData? icon;
+  final AppIconData? icon;
   final Color? backgroundColor;
   final Color? textColor;
   final double? width;
@@ -44,7 +45,7 @@ class PrimaryButton extends StatelessWidget {
               ? Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(icon, size: 20),
+                    AppIcon(icon!, size: 20),
                     const SizedBox(width: 8),
                     Text(label),
                   ],

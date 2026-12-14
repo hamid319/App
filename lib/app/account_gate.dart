@@ -4,16 +4,24 @@ import 'package:go_router/go_router.dart';
 import '../common/widgets/duck_moment.dart';
 import '../features/auth/logic/auth_controller.dart';
 import '../l10n/l10n.dart';
+import '../common/widgets/app_icon.dart';
 
 /// Why a guest is asked to create an account. Each reason has its own full
 /// sentence in the translations, because word order differs per language.
-enum GateReason { groupSwipe, groups, joinGroup, groupMatches, profile, favorites }
+enum GateReason {
+  groupSwipe,
+  groups,
+  joinGroup,
+  groupMatches,
+  profile,
+  favorites
+}
 
 /// Shows [child] only to users with a real account. Guests (anonymous
 /// sessions) see a short explanation with buttons to sign up or log in.
 class AccountGate extends ConsumerWidget {
   final GateReason reason;
-  final IconData icon;
+  final AppIconData icon;
   final Widget child;
 
   /// Extra app-bar actions shown to guests, e.g. a settings button.
@@ -23,7 +31,7 @@ class AccountGate extends ConsumerWidget {
     super.key,
     required this.reason,
     required this.child,
-    this.icon = Icons.lock_outline,
+    this.icon = AppIcons.lock,
     this.guestActions,
   });
 
@@ -56,7 +64,7 @@ class AccountGate extends ConsumerWidget {
               if (reason == GateReason.groups)
                 const DuckMoment(mood: DuckMood.idle, size: 150)
               else
-                Icon(icon, size: 72, color: theme.colorScheme.primary),
+                AppIcon(icon, size: 72, color: theme.colorScheme.primary),
               const SizedBox(height: 24),
               Text(
                 _title(context.l10n),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:outwego/common/widgets/app_icon.dart';
 import 'package:outwego/common/widgets/app_toast.dart';
 import 'package:outwego/core/constants/sizes.dart';
 
@@ -8,14 +9,13 @@ void main() {
     expect(buildToast('a').duration, const Duration(seconds: 3));
     expect(buildToast('a', tone: ToastTone.error).duration,
         const Duration(seconds: 5));
-    expect(
-        buildToast('a', actionLabel: 'Open', onAction: () {}).duration,
+    expect(buildToast('a', actionLabel: 'Open', onAction: () {}).duration,
         const Duration(seconds: 5));
   });
 
   test('a toast with an action does not stay forever', () {
-    expect(buildToast('a', actionLabel: 'Open', onAction: () {}).persist,
-        isFalse);
+    expect(
+        buildToast('a', actionLabel: 'Open', onAction: () {}).persist, isFalse);
   });
 
   test('bottomGap lifts the toast above bottom controls', () {
@@ -38,6 +38,8 @@ void main() {
     await tester.tap(find.text('go'));
     await tester.pump();
     expect(find.text('Saved'), findsOneWidget);
-    expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+    expect(
+        find.byWidgetPredicate((w) => w is AppIcon && w.icon == AppIcons.done),
+        findsOneWidget);
   });
 }

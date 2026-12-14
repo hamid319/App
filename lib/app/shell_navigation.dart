@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../l10n/l10n.dart';
+import '../common/widgets/app_icon.dart';
 
 /// Bottom navigation for the three main areas: trips (start), discover and
 /// profile. Favorites live inside the profile.
@@ -45,18 +46,18 @@ class ShellNavigation extends StatelessWidget {
           onDestinationSelected: (index) => context.go(_tabs[index]),
           destinations: [
             NavigationDestination(
-              icon: const Icon(Icons.luggage_outlined),
-              selectedIcon: const Icon(Icons.luggage_rounded),
+              icon: const AppIcon(AppIcons.trips),
+              selectedIcon: const AppIcon(AppIcons.trips),
               label: l10n.navTrips,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.explore_outlined),
-              selectedIcon: const Icon(Icons.explore),
+              icon: const AppIcon(AppIcons.discover),
+              selectedIcon: const AppIcon(AppIcons.discover),
               label: l10n.navDiscover,
             ),
             NavigationDestination(
-              icon: const Icon(Icons.person_outline),
-              selectedIcon: const Icon(Icons.person),
+              icon: const AppIcon(AppIcons.profile),
+              selectedIcon: const AppIcon(AppIcons.profile),
               label: l10n.navProfile,
             ),
           ],

@@ -16,6 +16,7 @@ import '../../swipe/logic/swipe_controller.dart';
 import '../widgets/place_ticket_tile.dart';
 import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Two-column photo grid of saved places with category chips as filters.
 class FavoritesScreen extends ConsumerStatefulWidget {
@@ -51,13 +52,13 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
       appBar: WalletAppBar(
         color: BrandColors.amber,
         onColor: BrandColors.forest,
-        icon: Icons.favorite_rounded,
+        icon: AppIcons.heartFilled,
         title: l10n.navFavorites,
         actions: [
           if (ids.isNotEmpty)
             IconButton(
               tooltip: l10n.favoritesShowMap,
-              icon: const Icon(Icons.map_outlined),
+              icon: const AppIcon(AppIcons.map),
               onPressed: () => context.push('/favorites-map'),
             ),
           // Destructive reset lives behind a menu here rather than as a
@@ -91,7 +92,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const IconBadge(icon: Icons.cloud_off_rounded),
+                          const IconBadge(icon: AppIcons.offline),
                           const SizedBox(height: AppSizes.space24),
                           Text(
                             userMessage(
@@ -244,7 +245,7 @@ class _Tile extends ConsumerWidget {
       subtitle: subtitle,
       tone: tone,
       overlay: InkActionButton(
-        icon: Icons.favorite_rounded,
+        icon: AppIcons.heartFilled,
         size: 36,
         iconColor: context.swipeColors.like,
         tooltip: l10n.removeFromFavoritesTooltip,
@@ -345,7 +346,7 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const IconBadge(icon: Icons.favorite_rounded),
+            const IconBadge(icon: AppIcons.heartFilled),
             const SizedBox(height: AppSizes.space24),
             Text(
               l10n.noFavoritesTitle,
@@ -363,7 +364,7 @@ class _EmptyState extends StatelessWidget {
             const SizedBox(height: AppSizes.space24),
             ElevatedButton.icon(
               onPressed: () => context.go('/home'),
-              icon: const Icon(Icons.explore_rounded),
+              icon: const AppIcon(AppIcons.discover),
               label: Text(l10n.navDiscover),
             ),
           ],

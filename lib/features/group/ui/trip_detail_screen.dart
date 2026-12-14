@@ -29,6 +29,7 @@ import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_members_sheet.dart';
 import '../widgets/trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// The segments of a trip.
 /// A trip's plan: polls, the wishlist and the way into the day plan.
@@ -191,7 +192,7 @@ class _PlanBody extends ConsumerWidget {
                 child: Row(
                   children: [
                     GlassButton(
-                      icon: Icons.person_add_alt_1_rounded,
+                      icon: AppIcons.invite,
                       tooltip: l10n.tripInviteFriends,
                       // Alone, the steps card has the big invite button.
                       label: group.isSolo ? null : l10n.tripInvite,
@@ -199,7 +200,7 @@ class _PlanBody extends ConsumerWidget {
                     ),
                     const SizedBox(width: 8),
                     GlassButton(
-                      icon: Icons.more_horiz_rounded,
+                      icon: AppIcons.more,
                       tooltip: l10n.moreOptions,
                       onTap: () => showTripActions(context, ref, group, uid),
                     ),
@@ -242,7 +243,7 @@ class _PlanBody extends ConsumerWidget {
                               ?.copyWith(color: scheme.onSurfaceVariant),
                         ),
                       ),
-                      Icon(Icons.chevron_right_rounded,
+                      AppIcon(AppIcons.chevronRight,
                           size: 18, color: scheme.onSurfaceVariant),
                     ],
                   ),
@@ -281,7 +282,7 @@ class _PlanBody extends ConsumerWidget {
                     alignment: Alignment.centerLeft,
                     child: TextButton.icon(
                       onPressed: () => showPollSheet(context, group.groupId),
-                      icon: const Icon(Icons.how_to_vote_outlined, size: 20),
+                      icon: const AppIcon(AppIcons.vote, size: 20),
                       label: Text(l10n.tripNewPoll),
                     ),
                   ),
@@ -334,7 +335,7 @@ class _StickyTripBar extends StatelessWidget {
                           Row(
                             children: [
                               IconButton(
-                                icon: Icon(appBackIcon),
+                                icon: AppIcon(appBackIcon),
                                 tooltip: l10n.back,
                                 onPressed: () => context.canPop()
                                     ? context.pop()
@@ -413,7 +414,7 @@ class _PollCard extends ConsumerWidget {
                   child: PopupMenuButton<bool>(
                     padding: EdgeInsets.zero,
                     tooltip: l10n.moreOptions,
-                    icon: Icon(Icons.more_horiz_rounded,
+                    icon: AppIcon(AppIcons.more,
                         size: 20, color: scheme.onSurfaceVariant),
                     onSelected: (close) {
                       final actions = ref.read(tripActionsProvider.notifier);
@@ -499,8 +500,7 @@ class _PollOptionBar extends StatelessWidget {
                   child: Row(
                     children: [
                       if (mine) ...[
-                        Icon(Icons.check_circle_rounded,
-                            size: 16, color: scheme.primary),
+                        AppIcon(AppIcons.done, size: 16, color: scheme.primary),
                         const SizedBox(width: 6),
                       ],
                       Expanded(
@@ -563,7 +563,7 @@ class _WishlistState extends ConsumerState<_Wishlist> {
       return TripCard(
         child: Row(
           children: [
-            Icon(Icons.lightbulb_outline_rounded, color: scheme.primary),
+            AppIcon(AppIcons.tip, color: scheme.primary),
             const SizedBox(width: 12),
             Expanded(
               child: Text(
@@ -684,10 +684,10 @@ class _IdeaRow extends ConsumerWidget {
                     ? PlacePhoto(place: placeModel)
                     : ColoredBox(
                         color: scheme.surfaceContainerHigh,
-                        child: Icon(
+                        child: AppIcon(
                           idea.source == IdeaSource.link
-                              ? Icons.link_rounded
-                              : Icons.lightbulb_outline_rounded,
+                              ? AppIcons.link
+                              : AppIcons.tip,
                           color: scheme.onSurfaceVariant,
                         ),
                       ),
@@ -738,10 +738,8 @@ class _IdeaRow extends ConsumerWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          liked
-                              ? Icons.favorite_rounded
-                              : Icons.favorite_border_rounded,
+                        AppIcon(
+                          liked ? AppIcons.heartFilled : AppIcons.heart,
                           size: 16,
                           // A liked heart is red, as everywhere else.
                           color: liked
@@ -799,7 +797,7 @@ class _AddIdeas extends ConsumerWidget {
         Expanded(
           child: OutlinedButton.icon(
             onPressed: () => context.push('/trip/$id/swipe'),
-            icon: const Icon(Icons.swipe_rounded, size: 20),
+            icon: const AppIcon(AppIcons.swipe, size: 20),
             // The count sits beside the label: on the icon it covered it.
             label: Row(
               mainAxisSize: MainAxisSize.min,
@@ -830,7 +828,7 @@ class _AddIdeas extends ConsumerWidget {
         Expanded(
           child: OutlinedButton.icon(
             onPressed: () => context.push('/trip/$id/search'),
-            icon: const Icon(Icons.search_rounded, size: 20),
+            icon: const AppIcon(AppIcons.search, size: 20),
             label: Text(l10n.quickSearch),
           ),
         ),
@@ -885,7 +883,7 @@ class _CheckInRowState extends ConsumerState<_CheckInRow> {
     final place = widget.group.location!;
     final done = ref.watch(checkInsProvider).value?[stampKey(place)] != null;
     return _ActionRow(
-      icon: done ? Icons.verified_rounded : Icons.approval_rounded,
+      icon: done ? AppIcons.verified : AppIcons.stamp,
       title: done ? l10n.checkInStamped : l10n.checkInTitle,
       subtitle: done
           ? l10n.checkInOpenPass
@@ -909,7 +907,7 @@ class _ActionRow extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String? subtitle;
   final Widget? trailing;
@@ -928,7 +926,7 @@ class _ActionRow extends StatelessWidget {
           children: [
             SizedBox(
               width: 28,
-              child: Icon(icon,
+              child: AppIcon(icon,
                   color: enabled ? scheme.primary : scheme.onSurfaceVariant),
             ),
             const SizedBox(width: 12),
@@ -950,7 +948,7 @@ class _ActionRow extends StatelessWidget {
             ),
             if (trailing != null) ...[trailing!, const SizedBox(width: 6)],
             if (enabled)
-              Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+              AppIcon(AppIcons.chevronRight, color: scheme.onSurfaceVariant),
           ],
         ),
       ),

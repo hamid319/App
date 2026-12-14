@@ -6,6 +6,7 @@ import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Settings → Blocked people: everyone whose reviews the user hid, each
 /// with a button to show their reviews again.
@@ -73,7 +74,7 @@ class _BlockedPeopleSheet extends ConsumerWidget {
                     for (final e in entries)
                       ListTile(
                         contentPadding: EdgeInsets.zero,
-                        leading: const Icon(Icons.person_off_outlined),
+                        leading: const AppIcon(AppIcons.personOff),
                         title: Text(e.value.isEmpty
                             ? l10n.reviewAnonymousAuthor
                             : e.value),

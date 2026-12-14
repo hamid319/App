@@ -60,14 +60,18 @@ Plus `999` only for pills and round buttons. `radiusTicket` (18) and
 
 ## 5. Icons
 
-- One icon family, one style per level: outline in lists and bars, filled
-  only for the selected tab and active states.
+- **Hugeicons, stroke rounded**, always through `AppIcon(AppIcons.<name>)`
+  (`common/widgets/app_icon.dart`). Never `Icons.*` or `HugeIcons.*` in a
+  screen; a missing icon is added to `AppIcons` first, by meaning
+  (`AppIcons.delete`, not `AppIcons.trash`).
+- Line width `AppSizes.iconStroke` (1.6) everywhere.
+- Selected states (tab bar, chips) show through colour, not a filled icon.
+  The only filled icons are `heartFilled` and `starFilled` (and the Apple
+  logo), from Material, because free Hugeicons has no filled style.
 - Sizes: 16 (inline with small text), 20 (list rows, buttons),
   24 (app bar, tab bar). No other sizes.
 - Every icon-only button has a tooltip / semantic label and a tap area of
   at least 44 × 44.
-- The icon set is being moved behind `AppIcons` so it can be swapped in
-  one file (candidates: Lucide, Hugeicons; status in the PR).
 
 ## 6. Reusable pieces (use these before building new ones)
 

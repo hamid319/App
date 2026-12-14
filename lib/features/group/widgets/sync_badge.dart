@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../common/models/sync_status.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Small pill for the trip screens: "Offline" without a connection,
 /// "Syncing…" while local changes are still on their way. Nothing when
@@ -17,8 +18,8 @@ class TripSyncBadge extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => SyncBadge(
-        status:
-            ref.watch(tripSyncStatusProvider(groupId)).value ?? SyncStatus.synced,
+        status: ref.watch(tripSyncStatusProvider(groupId)).value ??
+            SyncStatus.synced,
       );
 }
 
@@ -65,7 +66,9 @@ class _SyncBadgeState extends State<SyncBadge> {
   void _schedule() {
     _timer?.cancel();
     if (widget.status == SyncStatus.synced) {
-      if (_shown != SyncStatus.synced) setState(() => _shown = SyncStatus.synced);
+      if (_shown != SyncStatus.synced) {
+        setState(() => _shown = SyncStatus.synced);
+      }
       return;
     }
     _timer = Timer(SyncBadge.delay, () {
@@ -98,10 +101,10 @@ class _SyncBadgeState extends State<SyncBadge> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
+                AppIcon(
                   status == SyncStatus.offline
-                      ? Icons.cloud_off_rounded
-                      : Icons.cloud_sync_outlined,
+                      ? AppIcons.offline
+                      : AppIcons.syncing,
                   size: 14,
                   color: scheme.onSurfaceVariant,
                 ),
@@ -110,8 +113,8 @@ class _SyncBadgeState extends State<SyncBadge> {
                   status == SyncStatus.offline
                       ? l10n.tripOffline
                       : l10n.tripSyncing,
-                  style: text.labelSmall
-                      ?.copyWith(color: scheme.onSurfaceVariant),
+                  style:
+                      text.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                 ),
               ],
             ),

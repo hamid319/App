@@ -21,6 +21,7 @@ import '../widgets/journal_photos.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_ui.dart';
 import '../../../app/theme.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// The trip album: everyone's photos as one grid per trip day, notes
 /// below them. Anyone on the trip can save any photo to their phone.
@@ -81,7 +82,7 @@ class JournalScreen extends ConsumerWidget {
                                 Theme.of(context).colorScheme.surface,
                             shape: const StadiumBorder(),
                           ),
-                          icon: const Icon(Icons.edit_note_rounded),
+                          icon: const AppIcon(AppIcons.editNote),
                           onPressed: () =>
                               showJournalEntrySheet(context, group),
                           label: Text(l10n.albumAddNote,
@@ -93,7 +94,7 @@ class JournalScreen extends ConsumerWidget {
                     Expanded(
                       child: FloatingPrimaryButton(
                         label: l10n.journalAddShort,
-                        icon: Icons.add_photo_alternate_outlined,
+                        icon: AppIcons.addPhoto,
                         onPressed: () => _addPhotos(context, ref, group),
                       ),
                     ),
@@ -207,14 +208,14 @@ class _JournalBody extends ConsumerWidget {
             if (canRecap)
               IconButton(
                 tooltip: l10n.journalOpenRecap,
-                icon: const Icon(Icons.auto_awesome_outlined),
+                icon: const AppIcon(AppIcons.sparkle),
                 onPressed: () => context.push('/trip/${group.groupId}/recap'),
               ),
             if (photos > 0)
               Builder(
                 builder: (context) => IconButton(
                   tooltip: l10n.albumSaveAll,
-                  icon: Icon(Icons.adaptive.share),
+                  icon: AppIcon(AppIcons.share),
                   onPressed: () => shareJournalPhotos(
                       context, [for (final e in entries) ...e.photos]),
                 ),
@@ -361,7 +362,7 @@ class _DayPhotos extends ConsumerWidget {
               builder: (button) => IconButton(
                 tooltip: l10n.albumSave,
                 color: Colors.white,
-                icon: Icon(Icons.adaptive.share),
+                icon: AppIcon(AppIcons.share),
                 onPressed: () => shareJournalPhotos(button, [photos[i]]),
               ),
             ),
@@ -369,7 +370,7 @@ class _DayPhotos extends ConsumerWidget {
               IconButton(
                 tooltip: l10n.delete,
                 color: Colors.white,
-                icon: const Icon(Icons.delete_outline_rounded),
+                icon: const AppIcon(AppIcons.delete),
                 onPressed: () => delete(viewer, items[i].entry),
               ),
           ],
@@ -492,7 +493,7 @@ class _EntryCard extends ConsumerWidget {
                   if (mine)
                     PopupMenuButton<_EntryAction>(
                       tooltip: l10n.journalEntryOptions,
-                      icon: const Icon(Icons.more_horiz_rounded),
+                      icon: const AppIcon(AppIcons.more),
                       onSelected: onAction,
                       itemBuilder: (_) => [
                         PopupMenuItem(

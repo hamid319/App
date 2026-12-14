@@ -10,6 +10,7 @@ import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../logic/auth_controller.dart';
 import 'link_account_dialog.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// "Continue with Apple" (iOS only) and "Continue with Google", then an
 /// "or" divider above the email form. Used on the login and register
@@ -42,7 +43,7 @@ class SocialSignInButtons extends ConsumerWidget {
         if (showApple) ...[
           _ProviderButton(
             label: l10n.continueWithProvider(SocialProvider.apple.brandName),
-            icon: Icon(Icons.apple,
+            icon: AppIcon(AppIcons.apple,
                 size: 22, color: dark ? Colors.black : Colors.white),
             background: dark ? Colors.white : Colors.black,
             foreground: dark ? Colors.black : Colors.white,

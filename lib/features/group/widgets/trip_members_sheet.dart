@@ -13,6 +13,7 @@ import '../logic/group_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Opens the share sheet with an invitation: the web link (friends join in
 /// the browser, no app needed) and the code for people with the app.
@@ -93,7 +94,7 @@ class _MembersSheet extends ConsumerWidget {
                   ),
                   OutlinedButton.icon(
                     onPressed: () => copyTripInvite(context, group),
-                    icon: const Icon(Icons.ios_share_rounded, size: 18),
+                    icon: const AppIcon(AppIcons.share, size: 18),
                     label: Text(l10n.tripInvite),
                   ),
                 ],
@@ -141,13 +142,13 @@ Future<void> showTripActions(BuildContext context, WidgetRef ref,
       child: InsetGroup(
         children: [
           ListTile(
-            leading: Icon(Icons.logout_rounded, color: scheme.error),
+            leading: AppIcon(AppIcons.logout, color: scheme.error),
             title: Text(l10n.tripLeave, style: TextStyle(color: scheme.error)),
             onTap: () => Navigator.pop(sheetContext, _TripAction.leave),
           ),
           if (group.ownerUid == userId)
             ListTile(
-              leading: Icon(Icons.delete_outline_rounded, color: scheme.error),
+              leading: AppIcon(AppIcons.delete, color: scheme.error),
               title:
                   Text(l10n.tripDelete, style: TextStyle(color: scheme.error)),
               onTap: () => Navigator.pop(sheetContext, _TripAction.delete),

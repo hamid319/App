@@ -29,6 +29,7 @@ import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/legal_links.dart';
 import '../widgets/blocked_people_sheet.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Open to everyone. The "General" and "Legal" sections work for guests
 /// too; the "Account" section depends on having a real account.
@@ -62,28 +63,28 @@ class SettingsScreen extends ConsumerWidget {
             label: l10n.settingsAppSection,
             tiles: [
               ListTile(
-                leading: const Icon(Icons.language_rounded),
+                leading: const AppIcon(AppIcons.language),
                 title: Text(l10n.languageTitle),
                 subtitle: Text(languageName(l10n, languageCode)),
-                trailing: Icon(Icons.chevron_right_rounded,
+                trailing: AppIcon(AppIcons.chevronRight,
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
                 onTap: () => showLanguagePicker(context, ref),
               ),
               ListTile(
-                leading: const Icon(Icons.dark_mode_outlined),
+                leading: const AppIcon(AppIcons.darkMode),
                 title: Text(l10n.appearanceTitle),
                 subtitle: Text(themeModeName(l10n, themeMode)),
-                trailing: Icon(Icons.chevron_right_rounded,
+                trailing: AppIcon(AppIcons.chevronRight,
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
                 onTap: () => showThemeModePicker(context, ref),
               ),
               ListTile(
-                leading: const Icon(Icons.home_outlined),
+                leading: const AppIcon(AppIcons.home),
                 title: Text(l10n.homeCityTitle),
                 subtitle: Text(homeCity?.nameFor(
                         Localizations.localeOf(context).languageCode) ??
                     l10n.homeCityNotSet),
-                trailing: Icon(Icons.chevron_right_rounded,
+                trailing: AppIcon(AppIcons.chevronRight,
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
                 onTap: () => showCityPicker(
                   context,
@@ -102,7 +103,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
               if (hasAccount)
                 SwitchListTile(
-                  secondary: const Icon(Icons.notifications_outlined),
+                  secondary: const AppIcon(AppIcons.notifications),
                   title: Text(l10n.pushSettingTitle),
                   subtitle: Text(l10n.pushSettingSubtitle),
                   value:
@@ -115,7 +116,7 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               if (hasAccount)
                 SwitchListTile(
-                  secondary: const Icon(Icons.people_alt_outlined),
+                  secondary: const AppIcon(AppIcons.members),
                   title: Text(l10n.settingsShareTravel),
                   subtitle: Text(l10n.settingsShareTravelSubtitle),
                   value: ref.watch(travelStatusProvider).value ?? false,
@@ -129,43 +130,43 @@ class SettingsScreen extends ConsumerWidget {
             label: l10n.settingsLegalSection,
             tiles: [
               ListTile(
-                leading: const Icon(Icons.privacy_tip_outlined),
+                leading: const AppIcon(AppIcons.privacy),
                 title: Text(l10n.privacy),
                 subtitle: Text(l10n.privacySubtitle),
-                trailing: Icon(Icons.chevron_right_rounded,
+                trailing: AppIcon(AppIcons.chevronRight,
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
                 onTap: () => _showDataPrivacy(context),
               ),
               ListTile(
-                leading: const Icon(Icons.gavel_outlined),
+                leading: const AppIcon(AppIcons.terms),
                 title: Text(l10n.termsOfUse),
                 subtitle: Text(l10n.termsSubtitle),
-                trailing: Icon(Icons.open_in_new_rounded,
+                trailing: AppIcon(AppIcons.openExternal,
                     size: 20,
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
                 onTap: () => openLegalPage(context, LegalPage.terms),
               ),
               if (hasAccount)
                 ListTile(
-                  leading: const Icon(Icons.person_off_outlined),
+                  leading: const AppIcon(AppIcons.personOff),
                   title: Text(l10n.blockedPeopleTitle),
                   subtitle: Text(l10n.blockedPeopleSubtitle),
-                  trailing: Icon(Icons.chevron_right_rounded,
+                  trailing: AppIcon(AppIcons.chevronRight,
                       color: Theme.of(context).colorScheme.onSurfaceVariant),
                   onTap: () => showBlockedPeopleSheet(context),
                 ),
               ListTile(
-                leading: const Icon(Icons.security_outlined),
+                leading: const AppIcon(AppIcons.security),
                 title: Text(l10n.security),
                 subtitle: Text(l10n.securitySubtitle),
-                trailing: Icon(Icons.chevron_right_rounded,
+                trailing: AppIcon(AppIcons.chevronRight,
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
                 onTap: () => _showSecurity(context),
               ),
               ListTile(
-                leading: const Icon(Icons.article_outlined),
+                leading: const AppIcon(AppIcons.article),
                 title: Text(l10n.licenses),
-                trailing: Icon(Icons.chevron_right_rounded,
+                trailing: AppIcon(AppIcons.chevronRight,
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
                 onTap: () => showLicensePage(
                   context: context,
@@ -180,7 +181,7 @@ class SettingsScreen extends ConsumerWidget {
             tiles: hasAccount
                 ? [
                     ListTile(
-                      leading: const Icon(Icons.payments_outlined),
+                      leading: const AppIcon(AppIcons.payments),
                       title: Text(l10n.paypalHandleTitle),
                       subtitle: Text(
                         ref
@@ -189,17 +190,17 @@ class SettingsScreen extends ConsumerWidget {
                                 ?.paypalHandle ??
                             l10n.paypalHandleNone,
                       ),
-                      trailing: Icon(Icons.chevron_right_rounded,
+                      trailing: AppIcon(AppIcons.chevronRight,
                           color:
                               Theme.of(context).colorScheme.onSurfaceVariant),
                       onTap: () => _editPaypalHandle(context, ref),
                     ),
                     if (user.email.isNotEmpty)
                       ListTile(
-                        leading: const Icon(Icons.lock_reset_rounded),
+                        leading: const AppIcon(AppIcons.passwordReset),
                         title: Text(l10n.resetPasswordSetting),
                         subtitle: Text(l10n.resetPasswordSettingSubtitle),
-                        trailing: Icon(Icons.chevron_right_rounded,
+                        trailing: AppIcon(AppIcons.chevronRight,
                             color:
                                 Theme.of(context).colorScheme.onSurfaceVariant),
                         onTap: () => context.push(
@@ -213,7 +214,7 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                       ),
                     ListTile(
-                      leading: Icon(Icons.logout_rounded,
+                      leading: AppIcon(AppIcons.logout,
                           color: Theme.of(context).colorScheme.error),
                       title: Text(
                         l10n.logout,
@@ -227,18 +228,18 @@ class SettingsScreen extends ConsumerWidget {
                   ]
                 : [
                     ListTile(
-                      leading: const Icon(Icons.person_add_alt_1_outlined),
+                      leading: const AppIcon(AppIcons.invite),
                       title: Text(l10n.gateCreateAccount),
                       subtitle: Text(l10n.createAccountToManage),
-                      trailing: Icon(Icons.chevron_right_rounded,
+                      trailing: AppIcon(AppIcons.chevronRight,
                           color:
                               Theme.of(context).colorScheme.onSurfaceVariant),
                       onTap: () => context.push('/register'),
                     ),
                     ListTile(
-                      leading: const Icon(Icons.login_rounded),
+                      leading: const AppIcon(AppIcons.login),
                       title: Text(l10n.gateHaveAccount),
-                      trailing: Icon(Icons.chevron_right_rounded,
+                      trailing: AppIcon(AppIcons.chevronRight,
                           color:
                               Theme.of(context).colorScheme.onSurfaceVariant),
                       onTap: () => context.push('/login'),
@@ -351,7 +352,7 @@ class SettingsScreen extends ConsumerWidget {
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             style: TextButton.styleFrom(padding: EdgeInsets.zero),
-            icon: const Icon(Icons.open_in_new_rounded, size: 18),
+            icon: const AppIcon(AppIcons.openExternal, size: 18),
             label: Text(l10n.privacyFullPolicy),
             onPressed: () => _openPrivacyPolicy(context),
           ),
@@ -442,7 +443,7 @@ class _DeleteAccountTile extends ConsumerWidget {
     final busy = ref.watch(accountDeletionControllerProvider).isLoading;
     return ListTile(
       enabled: !busy,
-      leading: Icon(Icons.delete_forever_outlined, color: error),
+      leading: AppIcon(AppIcons.deleteForever, color: error),
       title: Text(l10n.deleteAccount, style: TextStyle(color: error)),
       subtitle: Text(l10n.deleteAccountSubtitle),
       trailing: busy
@@ -730,7 +731,7 @@ class _ProfileCard extends ConsumerWidget {
                 : CircleAvatar(
                     radius: 24,
                     backgroundColor: scheme.surfaceContainerHighest,
-                    child: Icon(Icons.person_outline, color: scheme.onSurface),
+                    child: AppIcon(AppIcons.profile, color: scheme.onSurface),
                   ),
           ),
           const SizedBox(width: 12),
@@ -755,7 +756,7 @@ class _ProfileCard extends ConsumerWidget {
               ],
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+          AppIcon(AppIcons.chevronRight, color: scheme.onSurfaceVariant),
         ],
       ),
     );

@@ -29,6 +29,7 @@ import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_ui.dart';
 import '../../../app/theme.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// One day of the trip plan on a map: numbered stops joined in walking
 /// order, and a sheet with the day's stops, times and walks.
@@ -95,7 +96,7 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
             for (var d = 0; d < dayCount; d++)
               if (d != except)
                 ListTile(
-                  leading: const Icon(Icons.calendar_today_outlined),
+                  leading: const AppIcon(AppIcons.date),
                   title: Text(_dayLabel(context, group, d)),
                   onTap: () => Navigator.pop(sheetContext, d),
                 ),
@@ -238,7 +239,7 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                       16, MediaQuery.paddingOf(context).top + 72, 16, 40),
                   children: [
                     if (live) ...[locationBar, const SizedBox(height: 24)],
-                    Icon(Icons.map_outlined, size: 48, color: scheme.primary),
+                    AppIcon(AppIcons.map, size: 48, color: scheme.primary),
                     const SizedBox(height: 12),
                     Text(l10n.tripNoPlanTitle,
                         textAlign: TextAlign.center, style: text.headlineSmall),
@@ -457,29 +458,28 @@ class _DaySheet extends StatelessWidget {
                       stops.isEmpty ? null : () => _openRoute(context, stops),
                   child: SizedBox.square(
                     dimension: 44,
-                    child: Icon(Icons.directions_walk_rounded,
-                        color: scheme.primary),
+                    child: AppIcon(AppIcons.walk, color: scheme.primary),
                   ),
                 ),
               ),
             ),
             PopupMenuButton<VoidCallback>(
               tooltip: l10n.moreOptions,
-              icon: const Icon(Icons.more_horiz_rounded),
+              icon: const AppIcon(AppIcons.more),
               onSelected: (action) => action(),
               itemBuilder: (_) => [
                 if (dayCount > 1)
                   PopupMenuItem(
                     value: onSwap,
                     child: ListTile(
-                      leading: const Icon(Icons.swap_vert_rounded),
+                      leading: const AppIcon(AppIcons.reorder),
                       title: Text(l10n.dayPlanSwapDay),
                     ),
                   ),
                 PopupMenuItem(
                   value: onReplan,
                   child: ListTile(
-                    leading: const Icon(Icons.auto_awesome_rounded),
+                    leading: const AppIcon(AppIcons.sparkle),
                     title: Text(l10n.dayPlanReplan),
                   ),
                 ),
@@ -530,7 +530,7 @@ class _DaySheet extends StatelessWidget {
         const SizedBox(height: 8),
         TextButton.icon(
           onPressed: loading ? null : onAdd,
-          icon: const Icon(Icons.add_rounded, size: 20),
+          icon: const AppIcon(AppIcons.add, size: 20),
           label: Text(l10n.dayPlanAddStop),
         ),
         if (stops.length > MapsLauncher.maxRouteStops)
@@ -737,22 +737,22 @@ class _StopRow extends StatelessWidget {
             ),
             PopupMenuButton<VoidCallback>(
               tooltip: l10n.moreOptions,
-              icon:
-                  Icon(Icons.more_vert_rounded, color: scheme.onSurfaceVariant),
+              icon: AppIcon(AppIcons.moreVertical,
+                  color: scheme.onSurfaceVariant),
               onSelected: (action) => action(),
               itemBuilder: (_) => [
                 if (canMove)
                   PopupMenuItem(
                     value: onMove,
                     child: ListTile(
-                      leading: const Icon(Icons.event_repeat_rounded),
+                      leading: const AppIcon(AppIcons.dateRepeat),
                       title: Text(l10n.dayPlanMoveTo),
                     ),
                   ),
                 PopupMenuItem(
                   value: onRemove,
                   child: ListTile(
-                    leading: const Icon(Icons.remove_circle_outline_rounded),
+                    leading: const AppIcon(AppIcons.removeCircle),
                     title: Text(l10n.dayPlanRemove),
                   ),
                 ),
@@ -764,8 +764,7 @@ class _StopRow extends StatelessWidget {
                 message: l10n.dayPlanDrag,
                 child: Padding(
                   padding: const EdgeInsets.all(8),
-                  child: Icon(Icons.drag_indicator_rounded,
-                      color: scheme.onSurfaceVariant),
+                  child: AppIcon(AppIcons.drag, color: scheme.onSurfaceVariant),
                 ),
               ),
             ),
@@ -812,7 +811,7 @@ class _AddStopSheet extends ConsumerWidget {
               ),
             for (final idea in ideas)
               ListTile(
-                leading: const Icon(Icons.place_outlined),
+                leading: const AppIcon(AppIcons.place),
                 title: Text(byId[idea.placeId]?.nameFor(lang) ??
                     (idea.title.isNotEmpty ? idea.title : '…')),
                 onTap: () => Navigator.pop(context, idea.placeId),

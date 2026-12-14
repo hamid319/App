@@ -11,6 +11,7 @@ import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../logic/phrase_controller.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Everyday phrases in one language, read aloud on tap, plus a shortcut to
 /// translate a photo (menu, label) with Google Translate.
@@ -111,7 +112,7 @@ class _Phrasebook extends ConsumerWidget {
         title: Text(lang.nameIn(app)),
         actions: [
           IconButton(
-            icon: const Icon(Icons.translate_rounded),
+            icon: const AppIcon(AppIcons.translate),
             tooltip: l10n.phrasesChangeLanguage,
             onPressed: () => _pickLanguage(context, book, lang),
           ),
@@ -124,10 +125,10 @@ class _Phrasebook extends ConsumerWidget {
           Card(
             margin: EdgeInsets.zero,
             child: ListTile(
-              leading: Icon(Icons.photo_camera_outlined, color: scheme.primary),
+              leading: AppIcon(AppIcons.camera, color: scheme.primary),
               title: Text(l10n.photoTranslateTitle),
               subtitle: Text(l10n.photoTranslateSubtitle),
-              trailing: const Icon(Icons.open_in_new_rounded, size: 20),
+              trailing: const AppIcon(AppIcons.openExternal, size: 20),
               onTap: () => _openPhotoTranslate(context),
             ),
           ),
@@ -144,7 +145,7 @@ class _Phrasebook extends ConsumerWidget {
             onPressed: () => context.push(Uri(
                 path: '/phrases/practice',
                 queryParameters: {'lang': lang.code}).toString()),
-            icon: const Icon(Icons.school_outlined, size: 20),
+            icon: const AppIcon(AppIcons.school, size: 20),
             label: Text(l10n.phrasesPractice),
           ),
           for (final category in PhraseCategory.values)
@@ -209,7 +210,7 @@ class _PhraseTile extends ConsumerWidget {
       onTap: () =>
           speakPhrase(context, ref, lang, fillName(t.text, name ?? '')),
       leading: IconButton(
-        icon: Icon(known ? Icons.check_circle_rounded : Icons.circle_outlined,
+        icon: AppIcon(known ? AppIcons.done : AppIcons.circle,
             color: known ? scheme.primary : scheme.outline),
         tooltip: l10n.phrasesMarkKnown,
         onPressed: () => ref
@@ -226,7 +227,7 @@ class _PhraseTile extends ConsumerWidget {
         ].join('\n'),
         style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
       ),
-      trailing: Icon(Icons.volume_up_rounded,
+      trailing: AppIcon(AppIcons.speak,
           semanticLabel: l10n.phrasesListen, color: scheme.primary),
     );
   }
@@ -251,9 +252,8 @@ Future<void> _pickLanguage(
             ListTile(
               title: Text(l.nameIn(app)),
               subtitle: Text(l.nativeName),
-              trailing: l.code == current.code
-                  ? const Icon(Icons.check_rounded)
-                  : null,
+              trailing:
+                  l.code == current.code ? const AppIcon(AppIcons.check) : null,
               onTap: () => Navigator.of(ctx).pop(l.code),
             ),
         ],

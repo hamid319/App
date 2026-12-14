@@ -7,6 +7,7 @@ import '../../../core/services/location_service.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../../swipe/widgets/discover_filters.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Shown instead of places when browsing "near me" without a position:
 /// says why and offers to pick a city (remembered like any other choice),
@@ -61,7 +62,7 @@ class LocationNeeded extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Center(child: IconBadge(icon: Icons.location_off_outlined)),
+            const Center(child: IconBadge(icon: AppIcons.locationOff)),
             const SizedBox(height: AppSizes.space24),
             Text(
               l10n.locationNeededTitle,
@@ -79,7 +80,7 @@ class LocationNeeded extends ConsumerWidget {
             const SizedBox(height: AppSizes.space24),
             FilledButton.icon(
               onPressed: () => showLocationPicker(context, ref),
-              icon: const Icon(Icons.place_outlined),
+              icon: const AppIcon(AppIcons.place),
               label: Text(l10n.locationPickCity),
             ),
             const SizedBox(height: AppSizes.space8),

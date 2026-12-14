@@ -12,6 +12,7 @@ import '../../../main_providers.dart';
 import '../logic/group_location_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Over the trip map while the trip is under way: the switch to share the
 /// user's position with the group, then everyone else who shares theirs
@@ -97,7 +98,8 @@ class GroupLocationBar extends ConsumerWidget {
         clipBehavior: Clip.none,
         children: [
           FilterChip(
-            avatar: sharing ? null : const Icon(Icons.my_location, size: 18),
+            avatar:
+                sharing ? null : const AppIcon(AppIcons.myLocation, size: 18),
             label: Text(
                 sharing ? l10n.groupLocationSharing : l10n.groupLocationShare),
             selected: sharing,

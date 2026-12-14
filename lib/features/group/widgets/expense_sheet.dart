@@ -9,6 +9,7 @@ import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Sheet to add a shared expense: title, amount in euros, who paid
 /// (default: me) and who shares it (default: everyone), split equally.
@@ -187,7 +188,7 @@ class _ExpenseSheetState extends ConsumerState<_ExpenseSheet> {
                     onPressed: _delete,
                     tooltip: l10n.delete,
                     color: scheme.error,
-                    icon: const Icon(Icons.delete_outline_rounded),
+                    icon: const AppIcon(AppIcons.delete),
                   ),
               ],
             ),
@@ -265,7 +266,7 @@ class _ExpenseSheetState extends ConsumerState<_ExpenseSheet> {
             const SizedBox(height: 20),
             FloatingPrimaryButton(
               label: _editing ? l10n.save : l10n.tripAddExpense,
-              icon: _editing ? Icons.check_rounded : Icons.add_rounded,
+              icon: _editing ? AppIcons.check : AppIcons.add,
               onPressed: _save,
             ),
           ],

@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 
 import '../../../common/utils/passport_stamps.dart';
 import '../../../l10n/l10n.dart';
+import '../../../common/widgets/app_icon.dart';
 
 // Stamp ink on passport paper. The paper stays light in dark mode too
 // (it is a physical object), so these do not follow the theme.
@@ -17,13 +18,13 @@ const _inks = [
 ];
 
 const _icons = [
-  Icons.flight_rounded,
-  Icons.train_rounded,
-  Icons.directions_boat_rounded,
-  Icons.location_city_rounded,
-  Icons.landscape_rounded,
-  Icons.beach_access_rounded,
-  Icons.castle_outlined,
+  AppIcons.flight,
+  AppIcons.train,
+  AppIcons.boat,
+  AppIcons.city,
+  AppIcons.nature,
+  AppIcons.beach,
+  AppIcons.castle,
 ];
 
 /// A city's passport stamp. Shape, ink, tilt and icon come from the
@@ -98,7 +99,7 @@ class PassportStampView extends StatelessWidget {
                         Text(stamp.countryCode.toUpperCase(),
                             style: style(0.09,
                                 weight: FontWeight.w700, spacing: size * 0.02)),
-                      Icon(icon, color: ink, size: size * 0.2),
+                      AppIcon(icon, color: ink, size: size * 0.2),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(stamp.cityName.toUpperCase(),

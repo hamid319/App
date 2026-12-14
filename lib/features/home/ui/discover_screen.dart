@@ -13,6 +13,7 @@ import '../../../common/widgets/ticket.dart';
 import '../widgets/location_needed.dart';
 import '../../../common/widgets/app_toast.dart';
 import '../../../core/constants/sizes.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// The solo swipe deck, opened full screen from the home feed's
 /// "Start swiping" ticket. Place and filters sit in its app bar.
@@ -57,7 +58,7 @@ class _SwipeContent extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.error_outline,
+              AppIcon(AppIcons.error,
                   size: 64, color: Theme.of(context).colorScheme.error),
               const SizedBox(height: 16),
               Text(
@@ -142,43 +143,43 @@ class _EmptyDeck extends ConsumerWidget {
         const DiscoverPreferences();
 
     final (
-      IconData icon,
+      AppIconData icon,
       ChipTone tone,
       String title,
       String body,
       Widget action
     ) = switch (reason) {
       DeckEmptyReason.noPlacesInArea => (
-          Icons.travel_explore,
+          AppIcons.travelExplore,
           ChipTone.sky,
           l10n.emptyNoPlacesTitle,
           l10n.emptyNoPlacesBody(placeLabel(context, prefs)),
           FilledButton.icon(
             onPressed: () => showLocationPicker(context, ref),
-            icon: const Icon(Icons.place_outlined),
+            icon: const AppIcon(AppIcons.place),
             label: Text(l10n.changePlace),
           ),
         ),
       DeckEmptyReason.filteredOut => (
-          Icons.filter_alt_off_outlined,
+          AppIcons.filtersOff,
           ChipTone.peach,
           l10n.emptyFilteredTitle,
           l10n.emptyFilteredBody,
           FilledButton.icon(
             onPressed: () =>
                 ref.read(discoverPreferencesProvider.notifier).resetFilters(),
-            icon: const Icon(Icons.restart_alt),
+            icon: const AppIcon(AppIcons.restart),
             label: Text(l10n.resetFilters),
           ),
         ),
       _ => (
-          Icons.check_circle_outline,
+          AppIcons.done,
           ChipTone.mint,
           l10n.noMorePlacesTitle,
           l10n.seenAllPlaces,
           OutlinedButton.icon(
             onPressed: () => ref.invalidate(swipeControllerProvider),
-            icon: const Icon(Icons.refresh),
+            icon: const AppIcon(AppIcons.refresh),
             label: Text(l10n.reload),
           ),
         ),

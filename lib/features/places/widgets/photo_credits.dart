@@ -7,6 +7,7 @@ import '../../../core/errors/user_message.dart';
 import '../../../core/services/link_launcher.dart';
 import '../../../l10n/l10n.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 String _authorOf(AppLocalizations l10n, PhotoCredit credit) =>
     credit.author ?? l10n.photoCreditUnknownAuthor;
@@ -45,7 +46,7 @@ class PhotoCreditChip extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.copyright_rounded,
+                const AppIcon(AppIcons.copyright,
                     size: 13, color: Colors.white),
                 const SizedBox(width: 5),
                 Flexible(

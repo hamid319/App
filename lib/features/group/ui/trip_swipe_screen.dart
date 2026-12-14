@@ -16,6 +16,7 @@ import '../logic/trip_controller.dart';
 import '../widgets/trip_members_sheet.dart';
 import '../widgets/trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// The trip's swipe deck. Always open: every member swipes through the
 /// city's places whenever they like, and a place the group agrees on goes
@@ -136,8 +137,8 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
         final text = Theme.of(dialogContext).textTheme;
         final scheme = Theme.of(dialogContext).colorScheme;
         return AlertDialog(
-          icon: const IconBadge(
-              icon: Icons.favorite_rounded, tone: ChipTone.peach),
+          icon:
+              const IconBadge(icon: AppIcons.heartFilled, tone: ChipTone.peach),
           title: Text(l10n.tripSwipeMatchTitle),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -196,14 +197,14 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
       body = const SwipeDeckSkeleton();
     } else if (places.value!.isEmpty) {
       body = _DeckMessage(
-        icon: Icons.travel_explore_rounded,
+        icon: AppIcons.travelExplore,
         title: l10n.tripSwipeNoPlaces,
       );
     } else if (deck.isEmpty) {
       // Alone, every like is already a match; inviting is what comes next.
       final alone = trip != null && trip.members.length < 2;
       body = _DeckMessage(
-        icon: Icons.check_circle_outline,
+        icon: AppIcons.done,
         title: l10n.tripSwipeDone,
         body: alone ? l10n.tripSwipeDoneAloneBody : l10n.tripSwipeDoneBody,
         action: Column(
@@ -212,7 +213,7 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
             if (alone) ...[
               FilledButton.icon(
                 onPressed: () => copyTripInvite(context, trip),
-                icon: const Icon(Icons.person_add_alt_1_rounded, size: 20),
+                icon: const AppIcon(AppIcons.invite, size: 20),
                 label: Text(l10n.tripInviteFriends),
               ),
               const SizedBox(height: 8),
@@ -271,7 +272,7 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
               onPressed: () => _veto(current, mine?.veto, places.value!),
               style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).colorScheme.error),
-              icon: const Icon(Icons.block_rounded, size: 20),
+              icon: const AppIcon(AppIcons.block, size: 20),
               label: Text(l10n.tripSwipeVeto),
             ),
           const SizedBox(width: 8),
@@ -336,7 +337,7 @@ class _DeckMessage extends StatelessWidget {
     this.action,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String? body;
   final Widget? action;

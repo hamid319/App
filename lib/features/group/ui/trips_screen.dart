@@ -24,6 +24,7 @@ import '../widgets/trip_create_sheet.dart';
 import '../widgets/trip_next_steps.dart';
 import '../widgets/travel_friends_section.dart';
 import '../widgets/trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// "Trips" tab: the next trip as a large card, other planned trips and
 /// past trips as grouped lists. "+" plans a new trip or joins one by code.
@@ -156,12 +157,12 @@ class TripsScreen extends ConsumerWidget {
             InsetGroup(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.add_location_alt_outlined),
+                  leading: const AppIcon(AppIcons.addPlace),
                   title: Text(l10n.tripNewTitle),
                   onTap: () => Navigator.pop(sheetContext, 0),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.group_add_outlined),
+                  leading: const AppIcon(AppIcons.groupAdd),
                   title: Text(l10n.tripJoinByCode),
                   onTap: () => Navigator.pop(sheetContext, 1),
                 ),
@@ -232,7 +233,7 @@ class _AddButton extends StatelessWidget {
           onTap: onTap,
           child: SizedBox.square(
             dimension: 44,
-            child: Icon(Icons.add_rounded, color: scheme.primary, size: 24),
+            child: AppIcon(AppIcons.add, color: scheme.primary, size: 24),
           ),
         ),
       ),
@@ -417,7 +418,7 @@ class _TripRow extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+            AppIcon(AppIcons.chevronRight, color: scheme.onSurfaceVariant),
           ],
         ),
       ),
@@ -479,7 +480,7 @@ class _EmptyHero extends StatelessWidget {
                       Expanded(
                         child: FilledButton.icon(
                           onPressed: onCreate,
-                          icon: const Icon(Icons.add_rounded),
+                          icon: const AppIcon(AppIcons.add),
                           label: Text(l10n.tripsPlanTrip),
                           style: FilledButton.styleFrom(
                             backgroundColor: Colors.white,
@@ -623,19 +624,19 @@ class _HowItWorks extends StatelessWidget {
       separatorIndent: 14 + 40 + 12,
       children: [
         _Step(
-          icon: Icons.style_rounded,
+          icon: AppIcons.cards,
           tint: colors.peach,
           title: l10n.tripsHowSwipe,
           body: l10n.tripsHowSwipeBody,
         ),
         _Step(
-          icon: Icons.map_rounded,
+          icon: AppIcons.map,
           tint: colors.sky,
           title: l10n.tripsHowDays,
           body: l10n.tripsHowDaysBody,
         ),
         _Step(
-          icon: Icons.receipt_long_rounded,
+          icon: AppIcons.receipt,
           tint: colors.mint,
           title: l10n.tripsHowCosts,
           body: l10n.tripsHowCostsBody,
@@ -653,7 +654,7 @@ class _Step extends StatelessWidget {
     required this.body,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final Color tint;
   final String title;
   final String body;
@@ -673,7 +674,7 @@ class _Step extends StatelessWidget {
               color: tint,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(icon, size: 22, color: scheme.onSurface),
+            child: AppIcon(icon, size: 22, color: scheme.onSurface),
           ),
           const SizedBox(width: 12),
           Expanded(

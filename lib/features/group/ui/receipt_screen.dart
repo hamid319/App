@@ -12,6 +12,7 @@ import '../../auth/logic/auth_controller.dart';
 import '../logic/trip_controller.dart';
 import '../widgets/expense_sheet.dart';
 import '../widgets/trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// A scanned receipt: every member ticks what they had; lines for all,
 /// lines nobody took and the tip are shared by all participants.
@@ -48,13 +49,13 @@ class ReceiptScreen extends ConsumerWidget {
           if (mine) ...[
             IconButton(
               tooltip: l10n.tripEditExpense,
-              icon: const Icon(Icons.edit_outlined),
+              icon: const AppIcon(AppIcons.edit),
               onPressed: () =>
                   context.push('/trip/$groupId/costs/receipt/$expenseId/edit'),
             ),
             IconButton(
               tooltip: l10n.delete,
-              icon: const Icon(Icons.delete_outline_rounded),
+              icon: const AppIcon(AppIcons.delete),
               onPressed: () async {
                 if (!await confirmDeleteExpense(context, expense) ||
                     !context.mounted) {
@@ -220,8 +221,7 @@ class _ReceiptBody extends ConsumerWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.info_outline_rounded,
-                  size: 18, color: scheme.onSurfaceVariant),
+              AppIcon(AppIcons.info, size: 18, color: scheme.onSurfaceVariant),
               const SizedBox(width: 8),
               Expanded(child: Text(l10n.receiptUnclaimedNote, style: muted)),
             ],

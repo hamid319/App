@@ -11,6 +11,7 @@ import '../../../main_providers.dart';
 import '../logic/packing_controller.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// The ways from the trip page into its parts, each with what is in it:
 /// the map (days and stops, today's during the trip), the album and the
@@ -104,7 +105,7 @@ class TripDashboard extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Tile(
-          icon: Icons.map_rounded,
+          icon: AppIcons.map,
           color: const Color(0xFF3B6FD6),
           title: l10n.tripTabMap,
           value: mapValue,
@@ -115,7 +116,7 @@ class TripDashboard extends ConsumerWidget {
         const SizedBox(height: 8),
         pair(
           _Tile(
-            icon: Icons.photo_library_rounded,
+            icon: AppIcons.album,
             color: const Color(0xFFD6336C),
             title: l10n.tripTabJournal,
             value: photos == 0
@@ -125,7 +126,7 @@ class TripDashboard extends ConsumerWidget {
             onTap: () => context.push('/trip/$id/journal'),
           ),
           _Tile(
-            icon: Icons.account_balance_wallet_rounded,
+            icon: AppIcons.wallet,
             color: const Color(0xFF0E9F7E),
             title: l10n.tripTabCosts,
             value: costValue,
@@ -139,7 +140,7 @@ class TripDashboard extends ConsumerWidget {
         const SizedBox(height: 8),
         pair(
           _Tile(
-            icon: Icons.luggage_rounded,
+            icon: AppIcons.trips,
             color: const Color(0xFFD9822B),
             title: l10n.packingTitle,
             value: '${packing[uid]?.percent ?? 0} %',
@@ -150,7 +151,7 @@ class TripDashboard extends ConsumerWidget {
             onTap: () => context.push('/trip/$id/packing'),
           ),
           _Tile(
-            icon: Icons.translate_rounded,
+            icon: AppIcons.translate,
             color: const Color(0xFF6E56CF),
             title: l10n.quickPhrases,
             value: language == null
@@ -183,7 +184,7 @@ class _Tile extends StatelessWidget {
     this.semanticLabel,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final Color color;
   final String title;
   final String value;
@@ -219,7 +220,7 @@ class _Tile extends StatelessWidget {
                     color: color.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: Icon(icon, size: 19, color: color),
+                  child: AppIcon(icon, size: 19, color: color),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -252,7 +253,7 @@ class _Tile extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (wide) Icon(Icons.chevron_right_rounded, color: muted),
+                if (wide) AppIcon(AppIcons.chevronRight, color: muted),
               ],
             ),
           ),

@@ -8,6 +8,7 @@ import '../../../common/widgets/place_photo.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Sheet to add an idea to the wishlist: free text or a link, or one of the
 /// city's places (only those can go into the day plan).
@@ -97,7 +98,7 @@ class _IdeaSheetState extends ConsumerState<_IdeaSheet> {
             const SizedBox(height: 12),
             FloatingPrimaryButton(
               label: l10n.tripAddIdeaButton,
-              icon: Icons.add_rounded,
+              icon: AppIcons.add,
               onPressed: query.isEmpty ? null : () => _add(),
             ),
             if (suggestions.isNotEmpty) ...[
@@ -137,8 +138,7 @@ class _IdeaSheetState extends ConsumerState<_IdeaSheet> {
                                   overflow: TextOverflow.ellipsis,
                                   style: text.bodyLarge),
                             ),
-                            Icon(Icons.add_circle_outline_rounded,
-                                color: scheme.primary),
+                            AppIcon(AppIcons.addCircle, color: scheme.primary),
                           ],
                         ),
                       ),

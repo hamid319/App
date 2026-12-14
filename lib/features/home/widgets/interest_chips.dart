@@ -6,6 +6,7 @@ import '../../../core/constants/sizes.dart';
 import '../../../l10n/l10n.dart';
 import '../../swipe/logic/discover_preferences_controller.dart';
 import '../../swipe/widgets/discover_filters.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// One-tap categories under the Discover headline: they set the same
 /// interests as the filter sheet, so the rows and the deck follow.
@@ -26,7 +27,7 @@ class InterestChips extends ConsumerWidget {
 
     Widget chip({
       required String label,
-      IconData? icon,
+      AppIconData? icon,
       required bool on,
       required VoidCallback onTap,
     }) =>
@@ -35,7 +36,7 @@ class InterestChips extends ConsumerWidget {
           child: FilterChip(
             avatar: icon == null
                 ? null
-                : Icon(icon, size: 18, color: on ? scheme.primary : null),
+                : AppIcon(icon, size: 18, color: on ? scheme.primary : null),
             label: Text(label),
             labelStyle: on
                 ? TextStyle(color: scheme.primary, fontWeight: FontWeight.w700)

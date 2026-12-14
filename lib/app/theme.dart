@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../core/constants/colors.dart';
 import '../core/constants/sizes.dart';
 import '../core/constants/typography.dart';
+import '../common/widgets/app_icon.dart';
 
 /// Swipe and ticket colours that Material's ColorScheme has no slot for.
 /// Read with `Theme.of(context).extension<SwipeColors>()!` or the
@@ -170,8 +171,7 @@ bool get _apple =>
     defaultTargetPlatform == TargetPlatform.macOS;
 
 /// Back glyph per platform: the iOS chevron, the Material arrow on Android.
-IconData get appBackIcon =>
-    _apple ? Icons.arrow_back_ios_new_rounded : Icons.arrow_back_rounded;
+AppIconData get appBackIcon => _apple ? AppIcons.backIos : AppIcons.back;
 
 class AppTheme {
   static final ThemeData light = _build(AppPalette.light);
@@ -253,7 +253,7 @@ class AppTheme {
         actionsIconTheme: IconThemeData(color: p.primary),
       ),
       actionIconTheme: ActionIconThemeData(
-        backButtonIconBuilder: (_) => Icon(appBackIcon),
+        backButtonIconBuilder: (_) => AppIcon(appBackIcon),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(

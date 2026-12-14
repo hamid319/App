@@ -12,6 +12,7 @@ import '../../auth/logic/auth_controller.dart';
 import '../data/receipt_scan_repository.dart';
 import '../logic/trip_controller.dart';
 import '../widgets/trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// The payer checks a scanned receipt before saving it: names, amounts,
 /// which lines everyone shares, the tip, who paid and who was there. With
@@ -375,7 +376,7 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
                 ),
               ),
             ListTile(
-              leading: const Icon(Icons.add_rounded),
+              leading: const AppIcon(AppIcons.add),
               title: Text(l10n.receiptAddLine),
               onTap: () => _editLine(),
             ),
@@ -495,7 +496,7 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
         const SizedBox(height: 20),
         FloatingPrimaryButton(
           label: widget.expense == null ? l10n.tripAddExpense : l10n.save,
-          icon: Icons.check_rounded,
+          icon: AppIcons.check,
           onPressed: _save,
         ),
       ],

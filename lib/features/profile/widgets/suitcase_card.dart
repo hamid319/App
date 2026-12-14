@@ -7,6 +7,7 @@ import '../../../common/widgets/suitcase_view.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/passport_controller.dart';
+import '../../../common/widgets/app_icon.dart';
 
 String suitcaseLevelName(AppLocalizations l10n, int level) => switch (level) {
       0 => l10n.suitcaseLevel0,
@@ -146,12 +147,12 @@ class SuitcaseCard extends ConsumerWidget {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    Widget row(IconData icon, String label, String trailing,
+    Widget row(AppIconData icon, String label, String trailing,
             {bool muted = false}) =>
         ListTile(
           dense: true,
-          leading:
-              Icon(icon, color: muted ? scheme.outlineVariant : scheme.primary),
+          leading: AppIcon(icon,
+              color: muted ? scheme.outlineVariant : scheme.primary),
           title: Text(label, style: text.bodyLarge),
           trailing: Text(trailing,
               style: text.titleSmall?.copyWith(color: scheme.primary)),
@@ -178,24 +179,16 @@ class SuitcaseCard extends ConsumerWidget {
               const SizedBox(height: AppSizes.space8),
               group([
                 for (final (icon, label, miles) in [
-                  (Icons.luggage_rounded, l10n.suitcaseEarnTrip, milesPerTrip),
+                  (AppIcons.trips, l10n.suitcaseEarnTrip, milesPerTrip),
+                  (AppIcons.city, l10n.suitcaseEarnCity, milesPerCity),
                   (
-                    Icons.location_city_rounded,
-                    l10n.suitcaseEarnCity,
-                    milesPerCity
-                  ),
-                  (
-                    Icons.where_to_vote_rounded,
+                    AppIcons.placeChecked,
                     l10n.suitcaseEarnCheckIn,
                     milesPerCheckIn
                   ),
+                  (AppIcons.world, l10n.suitcaseEarnCountry, milesPerCountry),
                   (
-                    Icons.public_rounded,
-                    l10n.suitcaseEarnCountry,
-                    milesPerCountry
-                  ),
-                  (
-                    Icons.checklist_rounded,
+                    AppIcons.checklist,
                     l10n.suitcaseEarnPacked,
                     milesPerPackedTrip
                   ),
@@ -208,9 +201,7 @@ class SuitcaseCard extends ConsumerWidget {
               group([
                 for (final e in suitcaseExtraRules.entries)
                   row(
-                    p.extras.contains(e.key)
-                        ? Icons.check_circle_rounded
-                        : Icons.lock_outline_rounded,
+                    p.extras.contains(e.key) ? AppIcons.done : AppIcons.lock,
                     _extraName(l10n, e.key),
                     _goalCount(l10n, e.value.goal, e.value.need),
                     muted: !p.extras.contains(e.key),
@@ -245,7 +236,7 @@ class _LockedExtra extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(Icons.lock_outline_rounded, size: 18, color: scheme.primary),
+          AppIcon(AppIcons.lock, size: 18, color: scheme.primary),
           const SizedBox(height: 2),
           Text(name,
               textAlign: TextAlign.center,

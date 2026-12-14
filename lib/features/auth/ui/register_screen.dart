@@ -9,6 +9,7 @@ import '../../../common/widgets/ticket.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../l10n/l10n.dart';
 import '../../../common/widgets/wordmark.dart';
+import '../../../common/widgets/app_icon.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -74,100 +75,103 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                TextFormField(
-                  controller: nameController,
-                  textCapitalization: TextCapitalization.words,
-                  textInputAction: TextInputAction.next,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.nameLabel,
-                    prefixIcon: const Icon(Icons.person_outline),
-                    hintText: context.l10n.nameHint,
-                  ),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return context.l10n.nameRequired;
-                    }
-                    if (value.trim().length < 2) {
-                      return context.l10n.nameTooShort;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  autocorrect: false,
-                  enableSuggestions: false,
-                  textInputAction: TextInputAction.next,
-                  decoration: InputDecoration(
-                      labelText: context.l10n.emailLabel,
-                      prefixIcon: const Icon(Icons.mail_outline)),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return context.l10n.emailRequired;
-                    }
-                    if (!value.contains('@')) {
-                      return context.l10n.emailInvalid;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: passwordController,
-                  decoration: InputDecoration(
-                      labelText: context.l10n.passwordLabel,
-                      prefixIcon: const Icon(Icons.lock_outline)),
-                  obscureText: true,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return context.l10n.passwordRequired;
-                    }
-                    if (value.length < 6) {
-                      return context.l10n.passwordTooShort;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 20),
-                // Error message
-                authState.when(
-                  data: (_) => const SizedBox.shrink(),
-                  loading: () => const SizedBox.shrink(),
-                  error: (error, stack) => Container(
-                    margin: const EdgeInsets.only(bottom: 16.0),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.errorContainer,
-                      borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-                      border: Border.all(
-                        color: Theme.of(context).colorScheme.error,
-                        width: AppSizes.edge,
+                      TextFormField(
+                        controller: nameController,
+                        textCapitalization: TextCapitalization.words,
+                        textInputAction: TextInputAction.next,
+                        decoration: InputDecoration(
+                          labelText: context.l10n.nameLabel,
+                          prefixIcon: const AppIcon(AppIcons.profile),
+                          hintText: context.l10n.nameHint,
+                        ),
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return context.l10n.nameRequired;
+                          }
+                          if (value.trim().length < 2) {
+                            return context.l10n.nameTooShort;
+                          }
+                          return null;
+                        },
                       ),
-                    ),
-                    child: Text(
-                      userMessage(error,
-                          fallback: context.l10n.signupFailed,
-                          l10n: context.l10n),
-                      style:
-                          TextStyle(color: Theme.of(context).colorScheme.error),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: authState.isLoading ? null : _handleRegister,
-                    child: authState.isLoading
-                        ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator.adaptive(strokeWidth: 2),
-                          )
-                        : Text(context.l10n.registerButton),
-                  ),
-                ),
+                      const SizedBox(height: 16),
+                      TextFormField(
+                        controller: emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        textInputAction: TextInputAction.next,
+                        decoration: InputDecoration(
+                            labelText: context.l10n.emailLabel,
+                            prefixIcon: const AppIcon(AppIcons.mail)),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return context.l10n.emailRequired;
+                          }
+                          if (!value.contains('@')) {
+                            return context.l10n.emailInvalid;
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 16),
+                      TextFormField(
+                        controller: passwordController,
+                        decoration: InputDecoration(
+                            labelText: context.l10n.passwordLabel,
+                            prefixIcon: const AppIcon(AppIcons.lock)),
+                        obscureText: true,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return context.l10n.passwordRequired;
+                          }
+                          if (value.length < 6) {
+                            return context.l10n.passwordTooShort;
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 20),
+                      // Error message
+                      authState.when(
+                        data: (_) => const SizedBox.shrink(),
+                        loading: () => const SizedBox.shrink(),
+                        error: (error, stack) => Container(
+                          margin: const EdgeInsets.only(bottom: 16.0),
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.errorContainer,
+                            borderRadius:
+                                BorderRadius.circular(AppSizes.radiusSm),
+                            border: Border.all(
+                              color: Theme.of(context).colorScheme.error,
+                              width: AppSizes.edge,
+                            ),
+                          ),
+                          child: Text(
+                            userMessage(error,
+                                fallback: context.l10n.signupFailed,
+                                l10n: context.l10n),
+                            style: TextStyle(
+                                color: Theme.of(context).colorScheme.error),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed:
+                              authState.isLoading ? null : _handleRegister,
+                          child: authState.isLoading
+                              ? const SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator.adaptive(
+                                      strokeWidth: 2),
+                                )
+                              : Text(context.l10n.registerButton),
+                        ),
+                      ),
                     ],
                   ),
                 ),

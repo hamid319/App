@@ -11,6 +11,7 @@ import '../models/group_model.dart';
 import '../models/place_model.dart';
 import '../utils/trip_dates.dart';
 import '../utils/trip_days.dart';
+import 'app_icon.dart';
 
 /// "Add to trip" for a place, from the place detail and the place tiles of
 /// the home feed and favorites: lists the user's trips (upcoming first) and
@@ -221,7 +222,7 @@ class _TripRow extends ConsumerWidget {
                 color: scheme.surfaceContainerHigh,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(Icons.luggage_rounded,
+              child: AppIcon(AppIcons.trips,
                   size: 20, color: scheme.onSurfaceVariant),
             ),
             const SizedBox(width: 12),
@@ -246,10 +247,9 @@ class _TripRow extends ConsumerWidget {
             isAdded
                 ? Semantics(
                     label: l10n.addToTripAdded,
-                    child:
-                        Icon(Icons.check_circle_rounded, color: scheme.primary),
+                    child: AppIcon(AppIcons.done, color: scheme.primary),
                   )
-                : Icon(Icons.add_circle_outline_rounded, color: scheme.primary),
+                : AppIcon(AppIcons.addCircle, color: scheme.primary),
           ],
         ),
       ),
@@ -277,7 +277,7 @@ class _NoTrips extends StatelessWidget {
         const SizedBox(height: 16),
         ElevatedButton.icon(
           onPressed: onCreate,
-          icon: const Icon(Icons.add_rounded),
+          icon: const AppIcon(AppIcons.add),
           label: Text(l10n.addToTripCreate),
         ),
       ],

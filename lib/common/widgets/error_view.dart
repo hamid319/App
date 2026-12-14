@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import 'ticket.dart';
+import 'app_icon.dart';
 
 class ErrorView extends StatelessWidget {
   final String message;
   final String? title;
   final VoidCallback? onRetry;
-  final IconData icon;
+  final AppIconData icon;
 
   const ErrorView({
     super.key,
     required this.message,
     this.title,
     this.onRetry,
-    this.icon = Icons.error_outline_rounded,
+    this.icon = AppIcons.error,
   });
 
   @override
@@ -48,7 +49,7 @@ class ErrorView extends StatelessWidget {
               // Outlined, so a screen's own orange action stays the only one.
               OutlinedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh_rounded),
+                icon: const AppIcon(AppIcons.refresh),
                 label: Text(context.l10n.retry),
               ),
             ],

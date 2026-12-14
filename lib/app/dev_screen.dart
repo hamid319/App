@@ -25,6 +25,7 @@ import '../main_providers.dart';
 import 'app_version.dart';
 import 'theme.dart';
 import '../common/widgets/app_toast.dart';
+import '../common/widgets/app_icon.dart';
 
 /// Hidden developer page (long press on the version in settings): replays
 /// the onboarding and the app's celebrations, shows messages and haptics,
@@ -49,7 +50,7 @@ class DevScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(appBackIcon),
+          icon: AppIcon(appBackIcon),
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => context.pop(),
         ),
@@ -80,13 +81,13 @@ class DevScreen extends ConsumerWidget {
           ]),
           _Group(label: l10n.devOnboardingSection, tiles: [
             _ActionTile(
-              icon: Icons.play_circle_outline_rounded,
+              icon: AppIcons.play,
               title: l10n.devOnboardingPreview,
               subtitle: l10n.devOnboardingPreviewSubtitle,
               onTap: () => context.push('/onboarding?preview=1'),
             ),
             _ActionTile(
-              icon: Icons.restart_alt_rounded,
+              icon: AppIcons.restart,
               title: l10n.devOnboardingReset,
               onTap: () async {
                 await PreferencesService.resetOnboarding();
@@ -94,7 +95,7 @@ class DevScreen extends ConsumerWidget {
               },
             ),
             _ActionTile(
-              icon: Icons.lightbulb_outline_rounded,
+              icon: AppIcons.tip,
               title: l10n.devHintsReset,
               subtitle: l10n.devHintsResetSubtitle,
               onTap: () async {
@@ -105,25 +106,25 @@ class DevScreen extends ConsumerWidget {
           ]),
           _Group(label: l10n.devCelebrationsSection, tiles: [
             _ActionTile(
-              icon: Icons.luggage_rounded,
+              icon: AppIcons.trips,
               title: l10n.devTripCreated,
               onTap: () => showTripCreatedCelebration(context,
                   cityName: l10n.devSampleCity,
                   stickerSeed: math.Random().nextInt(1 << 16)),
             ),
             _ActionTile(
-              icon: Icons.group_add_rounded,
+              icon: AppIcons.groupAdd,
               title: l10n.devTripJoined,
               onTap: () => showTripJoinedCelebration(context),
             ),
             _ActionTile(
-              icon: Icons.checklist_rounded,
+              icon: AppIcons.checklist,
               title: l10n.devPackingDone,
               onTap: () => showPackingDoneCelebration(context,
                   cityName: l10n.devSampleCity),
             ),
             _ActionTile(
-              icon: Icons.favorite_rounded,
+              icon: AppIcons.heartFilled,
               title: l10n.devMatch,
               onTap: () => showMatchCelebration(
                 context,
@@ -175,17 +176,17 @@ class DevScreen extends ConsumerWidget {
           ]),
           _Group(label: l10n.devMessagesSection, tiles: [
             _ActionTile(
-              icon: Icons.chat_bubble_outline_rounded,
+              icon: AppIcons.chat,
               title: l10n.devSnackbar,
               onTap: () => snack(l10n.devSnackbarText),
             ),
             _ActionTile(
-              icon: Icons.error_outline_rounded,
+              icon: AppIcons.error,
               title: l10n.devErrorMessage,
               onTap: () => snack(l10n.errorGeneric),
             ),
             _ActionTile(
-              icon: Icons.help_outline_rounded,
+              icon: AppIcons.help,
               title: l10n.devDialog,
               onTap: () => confirmDialog(context,
                   title: l10n.devDialogTitle,
@@ -193,7 +194,7 @@ class DevScreen extends ConsumerWidget {
                   confirm: l10n.devConfirm),
             ),
             _ActionTile(
-              icon: Icons.delete_outline_rounded,
+              icon: AppIcons.delete,
               title: l10n.devDialogDestructive,
               onTap: () => confirmDialog(context,
                   title: l10n.devDialogTitle,
@@ -293,7 +294,7 @@ class _ActionTile extends StatelessWidget {
     this.subtitle,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String? subtitle;
   final VoidCallback onTap;
@@ -301,10 +302,10 @@ class _ActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon),
+      leading: AppIcon(icon),
       title: Text(title),
       subtitle: subtitle == null ? null : Text(subtitle!),
-      trailing: Icon(Icons.chevron_right_rounded,
+      trailing: AppIcon(AppIcons.chevronRight,
           color: Theme.of(context).colorScheme.onSurfaceVariant),
       onTap: onTap,
     );

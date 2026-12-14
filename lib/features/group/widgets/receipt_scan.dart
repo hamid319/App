@@ -9,6 +9,7 @@ import '../../../l10n/l10n.dart';
 import '../data/receipt_scan_repository.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Photo of a receipt (camera or library) → read on the device → the
 /// review screen, where the payer checks the lines before saving.
@@ -23,12 +24,12 @@ Future<void> startReceiptScan(
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: const Icon(Icons.photo_camera_outlined),
+            leading: const AppIcon(AppIcons.camera),
             title: Text(l10n.receiptTakePhoto),
             onTap: () => Navigator.pop(ctx, ImageSource.camera),
           ),
           ListTile(
-            leading: const Icon(Icons.photo_library_outlined),
+            leading: const AppIcon(AppIcons.album),
             title: Text(l10n.receiptFromLibrary),
             onTap: () => Navigator.pop(ctx, ImageSource.gallery),
           ),

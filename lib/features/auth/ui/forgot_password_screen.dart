@@ -10,6 +10,7 @@ import '../../../core/constants/sizes.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/password_reset_controller.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// "Forgot password": asks for the email and sends Firebase's reset link.
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
@@ -116,7 +117,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         children: [
           const Align(
             alignment: Alignment.centerLeft,
-            child: IconBadge(icon: Icons.lock_reset_rounded, size: 64),
+            child: IconBadge(icon: AppIcons.passwordReset, size: 64),
           ),
           const SizedBox(height: 20),
           Text(l10n.forgotPasswordTitle, style: text.headlineMedium),
@@ -142,7 +143,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   onFieldSubmitted: (_) => _send(),
                   decoration: InputDecoration(
                     labelText: l10n.emailLabel,
-                    prefixIcon: const Icon(Icons.mail_outline),
+                    prefixIcon: const AppIcon(AppIcons.mail),
                   ),
                   validator: (value) {
                     final email = value?.trim() ?? '';
@@ -203,7 +204,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         const Align(
           alignment: Alignment.centerLeft,
           child: IconBadge(
-            icon: Icons.mark_email_read_outlined,
+            icon: AppIcons.mailSent,
             tone: ChipTone.mint,
             size: 64,
           ),

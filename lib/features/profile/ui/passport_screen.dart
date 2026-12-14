@@ -25,6 +25,7 @@ import '../logic/profile_controller.dart';
 import '../widgets/passport_stamp_view.dart';
 import '../../../core/services/image_cache.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 const _stampsPerPage = 4;
 const _paper = Color(0xFFF7F3E8);
@@ -210,7 +211,7 @@ class _PassportScreenState extends ConsumerState<PassportScreen>
       appBar: WalletAppBar(
         color: BrandColors.forest,
         onColor: Colors.white,
-        icon: Icons.public_rounded,
+        icon: AppIcons.world,
         title: l10n.passportTitle,
         actions: [
           if (list != null)
@@ -224,7 +225,7 @@ class _PassportScreenState extends ConsumerState<PassportScreen>
                   ? const SizedBox.square(
                       dimension: 20,
                       child: CircularProgressIndicator.adaptive(strokeWidth: 2))
-                  : const Icon(Icons.ios_share_rounded),
+                  : const AppIcon(AppIcons.share),
             ),
         ],
       ),
