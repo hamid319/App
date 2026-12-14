@@ -226,6 +226,12 @@ Not started or open:
   `Runner.xcscheme` (local signing), `.claude/settings.local.json`,
   `.mcp.json`, `build`, files ending in ` 2` (iCloud duplicates),
   `docs/data-and-cost-strategy.md` (only if asked).
+- **Exception for `project.pbxproj`** (owner's OK, 2026-12-14): project
+  changes everyone needs (e.g. a new resource file) may be committed, but
+  only those lines, never the local signing ones. Build the staged version
+  from `HEAD` and stage it without touching the working copy:
+  `git show HEAD:<path> > tmp`, edit `tmp`, then
+  `git update-index --cacheinfo 100644,$(git hash-object -w tmp),<path>`.
 - **Never print secret values:** the Mapbox token (`ios/Flutter/Secrets.xcconfig`,
   `android/local.properties`), `tools/city-import/.env` (R2 keys), `.env`.
   Refer to them by name only.
