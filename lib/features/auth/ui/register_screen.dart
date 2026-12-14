@@ -78,6 +78,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     children: [
                       TextFormField(
                         controller: nameController,
+                        autofillHints: const [AutofillHints.username],
                         textCapitalization: TextCapitalization.words,
                         textInputAction: TextInputAction.next,
                         decoration: InputDecoration(
@@ -99,6 +100,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       TextFormField(
                         controller: emailController,
                         keyboardType: TextInputType.emailAddress,
+                        autofillHints: const [AutofillHints.email],
                         autocorrect: false,
                         enableSuggestions: false,
                         textInputAction: TextInputAction.next,
@@ -118,6 +120,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                       const SizedBox(height: AppSizes.space16),
                       TextFormField(
                         controller: passwordController,
+                        autofillHints: const [AutofillHints.newPassword],
+                        // Return on the keyboard submits, as the button does.
+                        textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _handleRegister(),
                         decoration: InputDecoration(
                             labelText: context.l10n.passwordLabel,
                             prefixIcon: const AppIcon(AppIcons.lock)),
@@ -202,6 +208,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   }
 
   Future<void> _handleRegister() async {
+    // Return on the keyboard can fire while a sign-up is still running.
+    if (ref.read(authControllerProvider).isLoading) return;
     if (!_formKey.currentState!.validate()) {
       return;
     }

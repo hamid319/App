@@ -24,6 +24,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
 
   Future<void> _handleLogin() async {
+    // Return on the keyboard can fire while a sign-in is still running.
+    if (ref.read(authControllerProvider).isLoading) return;
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -93,6 +95,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       TextFormField(
                         controller: emailController,
                         keyboardType: TextInputType.emailAddress,
+                        autofillHints: const [AutofillHints.email],
                         autocorrect: false,
                         enableSuggestions: false,
                         textInputAction: TextInputAction.next,
@@ -112,6 +115,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       const SizedBox(height: AppSizes.space16),
                       TextFormField(
                         controller: passwordController,
+                        autofillHints: const [AutofillHints.password],
+                        // Return on the keyboard submits, as the button does.
+                        textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _handleLogin(),
                         decoration: InputDecoration(
                             labelText: context.l10n.passwordLabel,
                             prefixIcon: const AppIcon(AppIcons.lock)),

@@ -15,8 +15,11 @@ import '../../../common/widgets/app_icon.dart';
 import '../../../core/constants/sizes.dart';
 
 /// What is worth doing before the next trip, under its card on the trips
-/// tab. Dates and invite tick themselves off from the trip document; swipe
-/// and packing stay plain links, since checking them would cost reads.
+/// tab. Everything ticks itself off from data the app already has, without
+/// extra reads: dates and invite from the trip document, swiping once the
+/// trip has a day plan (as in the trip overview, where a plan means all
+/// steps are done), packing from the packed-trips stream that the packing
+/// reminder keeps open anyway.
 class TripNextSteps extends ConsumerWidget {
   const TripNextSteps({super.key, required this.group});
 
@@ -27,6 +30,8 @@ class TripNextSteps extends ConsumerWidget {
     final l10n = context.l10n;
     final uid = ref.watch(currentAccountProvider).value?.uid;
     final id = group.groupId;
+    final hasDayPlan = !(group.tripPlan?.isEmpty ?? true);
+    final packed = ref.watch(packedTripIdsProvider).value ?? const {};
     final steps = [
       // Only the owner may change the dates.
       if (group.ownerUid == uid || group.tripStart != null)
@@ -42,6 +47,7 @@ class TripNextSteps extends ConsumerWidget {
         icon: AppIcons.swipe,
         title: l10n.tripStepSwipe,
         subtitle: l10n.tripStepSwipeBody,
+        done: hasDayPlan,
         onTap: () => context.push('/trip/$id/swipe'),
       ),
       _Step(
@@ -55,6 +61,7 @@ class TripNextSteps extends ConsumerWidget {
         icon: AppIcons.trips,
         title: l10n.tripStepPacking,
         subtitle: l10n.tripStepPackingBody,
+        done: packed.contains(id),
         onTap: () => context.push('/trip/$id/packing'),
       ),
     ];
