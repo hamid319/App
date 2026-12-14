@@ -85,6 +85,11 @@ class MapPerson {
 /// Above this many plain pins the names are left off.
 const _maxLabels = 6;
 
+/// Standard style colours by day (CSS strings, as Mapbox expects them):
+/// water a pale grey-blue, parks a soft sage, both close to the app's cream.
+const _mapWater = '#D8E2E4';
+const _mapGreen = '#E1E8D3';
+
 /// The day's route: a pale full line and a strong one that draws itself.
 const _routeSource = 'day-route';
 const _routeBase = 'day-route-base';
@@ -160,10 +165,14 @@ class _PlacesMapState extends State<PlacesMap> {
     } else {
       // Quiet colours by day, so the route and the pins carry the map.
       // Older Standard style versions have no theme; then it stays default.
-      try {
-        await map.setStyleImportConfigProperty('basemap', 'theme', 'faded');
-      } catch (_) {}
+      await _config(map, 'theme', 'faded');
+      // Water and parks in soft, warm tones instead of strong blue and
+      // green, so the canals of a city do not outshine the route.
+      await _config(map, 'colorWater', _mapWater);
+      await _config(map, 'colorGreenspace', _mapGreen);
     }
+    // Metro and bus stops crowd a walking map.
+    await _config(map, 'showTransitLabels', false);
     // Our pins are the content; Mapbox's own POI labels only compete.
     await map.setStyleImportConfigProperty(
         'basemap', 'showPointOfInterestLabels', false);
@@ -180,6 +189,14 @@ class _PlacesMapState extends State<PlacesMap> {
     });
     await _drawPlaces();
     await _drawPeople();
+  }
+
+  /// One setting of the Standard style; settings an older style version
+  /// does not know are left out.
+  Future<void> _config(MapboxMap map, String key, Object value) async {
+    try {
+      await map.setStyleImportConfigProperty('basemap', key, value);
+    } catch (_) {}
   }
 
   Future<void> _drawPeople() async {
