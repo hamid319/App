@@ -32,6 +32,10 @@ import '../../../common/widgets/app_toast.dart';
 import '../../../common/widgets/app_icon.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../common/widgets/empty_state.dart';
+import '../../../common/models/trip_plan_prefs.dart';
+import '../../../common/utils/plan_check.dart';
+import '../widgets/plan_assistant_sheet.dart';
+import '../widgets/plan_tip_card.dart';
 
 /// One day of the trip plan on a map: numbered stops joined in walking
 /// order, and a sheet with the day's stops, times and walks.
@@ -56,6 +60,9 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
   /// [GroupModel.tripPlan]'s updatedAt when [_local] was made; once the
   /// stream has a different one, the stream is current again.
   DateTime? _localBase;
+
+  /// Tips hidden in this visit (by [PlanTip.key]).
+  final Set<String> _dismissedTips = {};
 
   void _edit(GroupModel group, TripPlan next) {
     setState(() {
@@ -146,6 +153,57 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
     _edit(group, plan.moveToDay(placeId, day));
   }
 
+  /// The most important tip for [day] (or for the whole plan), unless it
+  /// was hidden; null when the plan looks good.
+  Widget? _tipCard(GroupModel group, TripPlan plan, int day,
+      Map<String, PlaceModel> byId, List<String> unplanned) {
+    final dates = tripDays(group.tripStart, group.tripEnd);
+    final tips = checkPlan(
+      plan: plan,
+      places: byId,
+      unplanned: unplanned,
+      dates: dates,
+    ).where((t) => !_dismissedTips.contains(t.key));
+    final tip = tips.where((t) => t.day == day).firstOrNull ??
+        tips.where((t) => t.day < 0).firstOrNull;
+    if (tip == null) return null;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final lang = Localizations.localeOf(context).languageCode;
+    String dayName(int d) => d < dates.length
+        ? DateFormat.EEEE(locale).format(dates[d])
+        : context.l10n.tripDayN(d + 1);
+    final (message, action) = planTipText(
+      context,
+      tip,
+      placeName: (id) => byId[id]?.nameFor(lang) ?? '',
+      dayName: dayName,
+      weekday: dayName,
+      distance: (km) => _distance(context, km),
+    );
+    return PlanTipCard(
+      key: ValueKey(tip.key),
+      message: message,
+      actionLabel: action,
+      onDismiss: () => setState(() => _dismissedTips.add(tip.key)),
+      onAction: () {
+        final fix = tip.fix;
+        if (fix == null) {
+          context.push('/trip/${group.groupId}/search');
+          return;
+        }
+        _edit(group, fix);
+        context.toast(
+          context.l10n.planTipApplied,
+          tone: ToastTone.success,
+          actionLabel: context.l10n.planTipUndo,
+          onAction: () {
+            if (mounted) _edit(group, plan);
+          },
+        );
+      },
+    );
+  }
+
   Future<void> _replan(GroupModel group) async {
     if (!await confirmReplan(context) || !mounted) return;
     await _build(group);
@@ -155,9 +213,17 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
     final l10n = context.l10n;
     final ideas =
         ref.read(tripWishlistProvider(widget.groupId)).value ?? const [];
+    final prefs = await showPlanAssistant(
+      context,
+      initial: group.tripPlan?.prefsOrDefault ?? const TripPlanPrefs(),
+      dayCount: tripDayCount(group.tripStart, group.tripEnd),
+    );
+    if (prefs == null || !mounted) return;
     setState(() => _building = true);
     try {
-      await ref.read(tripActionsProvider.notifier).buildPlan(group, ideas);
+      await ref
+          .read(tripActionsProvider.notifier)
+          .buildPlan(group, ideas, prefs: prefs);
     } catch (e) {
       if (mounted) {
         showTripSnack(context,
@@ -265,11 +331,23 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
             );
           }
           final day = _day.clamp(0, plan.days.length - 1);
-          final places =
-              ref.watch(tripPlacesProvider(placesKey(plan.allPlaceIds)));
+          // Wishlist places on no day yet, most liked first: the plan
+          // check suggests them for quiet days and free room.
+          final planned = plan.allPlaceIds.toSet();
+          final unplanned = [
+            for (final idea
+                in ref.watch(tripWishlistProvider(widget.groupId)).value ??
+                    const <TripIdea>[])
+              if (idea.placeId case final id? when !planned.contains(id)) id,
+          ].take(_maxUnplannedChecked).toList();
+          final places = ref.watch(tripPlacesProvider(
+              placesKey([...plan.allPlaceIds, ...unplanned])));
           final byId = {
             for (final p in places.value ?? const <PlaceModel>[]) p.id: p,
           };
+          final tipCard = places.isLoading
+              ? null
+              : _tipCard(group, plan, day, byId, unplanned);
           final stops = [
             for (final id in plan.days[day])
               if (byId[id] case final p?) p,
@@ -334,6 +412,8 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                 onAdd: () => _addStop(group, plan, day),
                 onSwap: () => _swapDay(group, plan, day),
                 onReplan: () => _replan(group),
+                tip: tipCard,
+                prefs: plan.prefsOrDefault,
               ),
             ],
           );
@@ -342,6 +422,10 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
     );
   }
 }
+
+/// Wishlist ideas the plan check looks at for quiet days; more would load
+/// many places for little gain.
+const int _maxUnplannedChecked = 20;
 
 /// Share of the screen the day sheet covers when it opens; the map keeps
 /// its pins, logo and attribution above it.
@@ -384,6 +468,8 @@ class _DaySheet extends StatelessWidget {
     required this.onAdd,
     required this.onSwap,
     required this.onReplan,
+    this.tip,
+    this.prefs = const TripPlanPrefs(),
   });
 
   final GroupModel group;
@@ -398,6 +484,12 @@ class _DaySheet extends StatelessWidget {
   final VoidCallback onAdd;
   final VoidCallback onSwap;
   final VoidCallback onReplan;
+
+  /// The plan check's tip for this day, shown above the stops.
+  final Widget? tip;
+
+  /// The group's answers: start of the day and time at each stop.
+  final TripPlanPrefs prefs;
 
   @override
   Widget build(BuildContext context) {
@@ -417,7 +509,11 @@ class _DaySheet extends StatelessWidget {
     final walks = [for (final km in legsKm) walkingMinutes(km)];
     final totalKm = legsKm.fold(0.0, (a, b) => a + b);
     final totalWalk = walks.fold(0, (a, b) => a + b);
-    final starts = stopStartMinutes(walks);
+    final starts = stopStartMinutes(
+      walks,
+      startMinute: prefs.start.minute,
+      stayMinutes: prefs.pace.stayMinutes,
+    );
 
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -437,11 +533,14 @@ class _DaySheet extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSizes.space2),
                   Text(
-                    l10n.tripDaySummary(
-                      stops.length,
-                      _distance(context, totalKm),
-                      totalWalk,
-                    ),
+                    // No walk to show with one stop or none.
+                    stops.length < 2
+                        ? l10n.tripDayStops(stops.length)
+                        : l10n.tripDaySummary(
+                            stops.length,
+                            _distance(context, totalKm),
+                            totalWalk,
+                          ),
                     style: text.bodyMedium
                         ?.copyWith(color: scheme.onSurfaceVariant),
                   ),
@@ -509,6 +608,18 @@ class _DaySheet extends StatelessWidget {
           ),
         ],
         const SizedBox(height: AppSizes.space16),
+        AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 250),
+          child: tip == null
+              ? const SizedBox.shrink()
+              : Padding(
+                  key: tip!.key,
+                  padding: const EdgeInsets.only(bottom: AppSizes.space12),
+                  child: tip,
+                ),
+        ),
         if (loading)
           const Padding(
             padding: EdgeInsets.all(AppSizes.space24),

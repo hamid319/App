@@ -31,6 +31,9 @@ import '../widgets/trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/app_icon.dart';
 import '../../../core/constants/sizes.dart';
+import '../../../common/models/trip_plan_prefs.dart';
+import '../widgets/plan_assistant_sheet.dart';
+import '../../../common/utils/trip_days.dart';
 
 /// The segments of a trip.
 /// A trip's plan: polls, the wishlist and the way into the day plan.
@@ -69,9 +72,17 @@ class _TripDetailScreenState extends ConsumerState<TripDetailScreen> {
       return;
     }
     if (!mounted) return;
+    final prefs = await showPlanAssistant(
+      context,
+      initial: group.tripPlan?.prefsOrDefault ?? const TripPlanPrefs(),
+      dayCount: tripDayCount(group.tripStart, group.tripEnd),
+    );
+    if (prefs == null || !mounted) return;
     setState(() => _building = true);
     try {
-      await ref.read(tripActionsProvider.notifier).buildPlan(group, ideas);
+      await ref
+          .read(tripActionsProvider.notifier)
+          .buildPlan(group, ideas, prefs: prefs);
       if (mounted) unawaited(context.push('/trip/${group.groupId}/day/0'));
     } catch (e) {
       if (mounted) {

@@ -137,6 +137,8 @@ Env.googlePlacesApiKey  // from .env via flutter_dotenv; .env is NOT bundled, so
                        push Cloud Functions in functions/push.js: match, member joined, expense, album note/photos)
 /inviteCodes/{code}    groupId, createdAt, title, cityName, ownerName (get only, no list; written by the owner)
 /groups/{groupId}      members: string[], invite.code: string, tripPlan
+                       (tripPlan: days [{placeIds}] ≤14, updatedAt, prefs? {pace relaxed|balanced|packed,
+                       start early|normal|late, halfEdgeDays, lunch}: the plan assistant's answers, shared by the group)
   /ideas/{id}          wishlist entries (placeId?, title, addedBy, likedBy, source)
   /swipes/{uid}        votes: map<placeId, 0 nope|1 like|2 super-like>, veto: placeId?
                        (the trip's swipe deck, always open; matches are derived in

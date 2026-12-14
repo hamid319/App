@@ -29,6 +29,8 @@ import '../data/journal_repository.dart';
 import '../data/receipt_scan_repository.dart';
 import '../data/trip_repository.dart';
 import 'group_controller.dart';
+import '../../../common/models/trip_plan_prefs.dart';
+import '../../../common/utils/plan_check.dart';
 
 /// One trip (group) of the signed-in user, live from [userGroupsProvider].
 /// Data is null when the user is not (or no longer) a member.
@@ -470,23 +472,48 @@ class TripActions extends Notifier<void> {
       _repo.saveTripPlan(groupId, plan);
 
   /// Builds the trip's day plan from the wishlist ideas that have a place,
-  /// most liked first, spread over the trip days as short walking routes.
-  Future<TripPlan> buildPlan(GroupModel group, List<TripIdea> ideas) async {
+  /// most liked first, spread over the trip days as short walking routes,
+  /// following the group's answers from the plan assistant ([prefs]): how
+  /// many stops a day, half days at arrival and departure, and with
+  /// [TripPlanPrefs.lunch] one restaurant or café at midday.
+  Future<TripPlan> buildPlan(
+    GroupModel group,
+    List<TripIdea> ideas, {
+    TripPlanPrefs prefs = const TripPlanPrefs(),
+  }) async {
     final ranked = sortIdeasByLikes(ideas.where((i) => i.placeId != null));
     final places = await ref
         .read(placesRepositoryProvider)
         .loadPlacesByIds([for (final i in ranked) i.placeId!]);
     final byId = {for (final p in places) p.id: p};
-    final stops = [
-      for (final idea in ranked)
-        if (byId[idea.placeId] case final p?)
-          RouteStop(id: p.id, lat: p.lat, lng: p.lng),
-    ];
-    if (stops.isEmpty) throw StateError('No ideas with a place');
-    final plan = TripPlan(
-      days: distributeStopsOverDays(
-          stops, tripDayCount(group.tripStart, group.tripEnd)),
+    final sights = <RouteStop>[], food = <RouteStop>[];
+    for (final idea in ranked) {
+      final p = byId[idea.placeId];
+      if (p == null) continue;
+      final stop = RouteStop(id: p.id, lat: p.lat, lng: p.lng);
+      (prefs.lunch && isFoodPlace(p) ? food : sights).add(stop);
+    }
+    // Only food on the wishlist: plan it as normal stops.
+    if (sights.isEmpty) {
+      sights.addAll(food);
+      food.clear();
+    }
+    if (sights.isEmpty) throw StateError('No ideas with a place');
+    var days = distributeStopsOverDays(
+      sights,
+      tripDayCount(group.tripStart, group.tripEnd),
+      perDay: prefs.pace.maxPerDay,
+      halfEdgeDays: prefs.halfEdgeDays,
     );
+    if (food.isNotEmpty) {
+      days = addLunchStops(
+          days,
+          {
+            for (final s in [...sights, ...food]) s.id: s
+          },
+          food);
+    }
+    final plan = TripPlan(days: days, prefs: prefs);
     await _repo.saveTripPlan(group.groupId, plan);
     return plan;
   }
