@@ -13,12 +13,14 @@ String themeModeName(AppLocalizations l10n, ThemeMode mode) => switch (mode) {
     };
 
 /// Bottom sheet with "System default", "Light" and "Dark".
-Future<void> showThemeModePicker(BuildContext context, WidgetRef ref) {
+Future<void> showThemeModePicker(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     // Above the shell's bottom navigation bar, which would cover the options.
     useRootNavigator: true,
-    builder: (sheetContext) {
+    // Its own Consumer: the page that opened the sheet is rebuilt (and its
+    // ref disposed) when the choice changes the theme or the language.
+    builder: (_) => Consumer(builder: (sheetContext, ref, _) {
       final selected = ref.read(themeModeControllerProvider);
       final l10n = sheetContext.l10n;
       Widget option(ThemeMode mode, AppIconData icon) => ListTile(
@@ -58,7 +60,7 @@ Future<void> showThemeModePicker(BuildContext context, WidgetRef ref) {
           ],
         ),
       );
-    },
+    }),
   );
 }
 

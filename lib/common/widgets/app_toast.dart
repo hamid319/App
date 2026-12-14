@@ -68,6 +68,12 @@ SnackBar buildToast(
   final hasAction = actionLabel != null && onAction != null;
   return SnackBar(
     behavior: SnackBarBehavior.floating,
+    // The pill is ink like the dark tab pages behind it in dark mode; the
+    // hairline keeps its edge visible there and disappears on cream.
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+      side: const BorderSide(color: BrandColors.toastEdge),
+    ),
     margin: EdgeInsets.fromLTRB(
       AppSizes.screenEdge,
       0,

@@ -15,12 +15,14 @@ String languageName(AppLocalizations l10n, String? code) => switch (code) {
     };
 
 /// Bottom sheet with "System default", "English" and "Deutsch".
-Future<void> showLanguagePicker(BuildContext context, WidgetRef ref) {
+Future<void> showLanguagePicker(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     // Above the shell's bottom navigation bar, which would cover the options.
     useRootNavigator: true,
-    builder: (sheetContext) {
+    // Its own Consumer: the page that opened the sheet is rebuilt (and its
+    // ref disposed) when the choice changes the theme or the language.
+    builder: (_) => Consumer(builder: (sheetContext, ref, _) {
       final selected = ref.read(localeControllerProvider)?.languageCode;
       final l10n = sheetContext.l10n;
       Widget option(String? code) => ListTile(
@@ -58,7 +60,7 @@ Future<void> showLanguagePicker(BuildContext context, WidgetRef ref) {
           ],
         ),
       );
-    },
+    }),
   );
 }
 

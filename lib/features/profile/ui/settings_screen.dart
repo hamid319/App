@@ -68,7 +68,7 @@ class SettingsScreen extends ConsumerWidget {
                 subtitle: Text(languageName(l10n, languageCode)),
                 trailing: AppIcon(AppIcons.chevronRight,
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
-                onTap: () => showLanguagePicker(context, ref),
+                onTap: () => showLanguagePicker(context),
               ),
               ListTile(
                 leading: const AppIcon(AppIcons.darkMode),
@@ -76,7 +76,7 @@ class SettingsScreen extends ConsumerWidget {
                 subtitle: Text(themeModeName(l10n, themeMode)),
                 trailing: AppIcon(AppIcons.chevronRight,
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
-                onTap: () => showThemeModePicker(context, ref),
+                onTap: () => showThemeModePicker(context),
               ),
               ListTile(
                 leading: const AppIcon(AppIcons.home),
