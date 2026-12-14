@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_toast.dart';
 import '../../app/theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -183,7 +184,6 @@ class _TripRow extends ConsumerWidget {
     void choose() {
       final messenger = ScaffoldMessenger.of(context);
       final router = GoRouter.of(context);
-      final errorColor = scheme.error;
       final title = place.nameFor(Localizations.localeOf(context).languageCode);
       if (!isAdded) {
         // Not awaited: Firestore shows the idea at once and sends it when
@@ -193,28 +193,19 @@ class _TripRow extends ConsumerWidget {
             .addPlaceIdea(trip.groupId,
                 placeId: place.id, title: title, uid: uid)
             .catchError((Object e) {
-          messenger.showSnackBar(SnackBar(
-            content:
-                Text(userMessage(e, fallback: l10n.errorGeneric, l10n: l10n)),
-            backgroundColor: errorColor,
-          ));
+          messenger.toast(
+              userMessage(e, fallback: l10n.errorGeneric, l10n: l10n),
+              tone: ToastTone.error);
           return (id: '', added: false);
         });
       }
       Navigator.pop(context);
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(
-          content: Text(isAdded
-              ? l10n.addToTripAlready(name)
-              : l10n.addToTripSaved(name)),
-          // With an action, Flutter keeps a SnackBar until dismissed.
-          persist: false,
-          action: SnackBarAction(
-            label: l10n.addToTripOpen,
-            onPressed: () => router.push('/trip/${trip.groupId}'),
-          ),
-        ));
+      messenger.toast(
+        isAdded ? l10n.addToTripAlready(name) : l10n.addToTripSaved(name),
+        tone: isAdded ? ToastTone.info : ToastTone.success,
+        actionLabel: l10n.addToTripOpen,
+        onAction: () => router.push('/trip/${trip.groupId}'),
+      );
     }
 
     return InkWell(

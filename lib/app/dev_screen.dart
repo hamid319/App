@@ -24,6 +24,7 @@ import '../l10n/l10n.dart';
 import '../main_providers.dart';
 import 'app_version.dart';
 import 'theme.dart';
+import '../common/widgets/app_toast.dart';
 
 /// Hidden developer page (long press on the version in settings): replays
 /// the onboarding and the app's celebrations, shows messages and haptics,
@@ -43,9 +44,7 @@ class DevScreen extends ConsumerWidget {
             ? 'profile'
             : 'debug';
 
-    void snack(String text) => ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(text)));
+    void snack(String text) => context.toast(text);
 
     return Scaffold(
       appBar: AppBar(

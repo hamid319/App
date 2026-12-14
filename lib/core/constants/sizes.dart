@@ -41,6 +41,10 @@ class AppSizes {
   static const Duration cardOut = Duration(milliseconds: 260);
   static const Duration nextCardUp = Duration(milliseconds: 220);
 
+  /// Height of the like/nope button row under the swipe deck; toasts on
+  /// swipe screens sit this far up so they never cover the buttons.
+  static const double swipeButtonsHeight = 80;
+
   /// Scale of the card waiting behind the current one.
   static const double backCardScale = 0.94;
 }

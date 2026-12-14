@@ -15,6 +15,7 @@ import '../../../main_providers.dart';
 import '../../swipe/logic/swipe_controller.dart';
 import '../widgets/place_ticket_tile.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// Two-column photo grid of saved places with category chips as filters.
 class FavoritesScreen extends ConsumerStatefulWidget {
@@ -132,9 +133,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
       if (!ok) return;
       await ref.read(swipeControllerProvider.notifier).resetAll();
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.clearedSnack)),
-        );
+        context.toast(l10n.clearedSnack, tone: ToastTone.success);
       }
     });
   }
@@ -251,12 +250,8 @@ class _Tile extends ConsumerWidget {
         tooltip: l10n.removeFromFavoritesTooltip,
         onPressed: () {
           ref.read(swipeControllerProvider.notifier).removeFavorite(place.id);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(l10n.placeRemovedFromFavorites(name)),
-              duration: const Duration(seconds: 2),
-            ),
-          );
+          context.toast(l10n.placeRemovedFromFavorites(name),
+              duration: const Duration(seconds: 2));
         },
       ),
     );

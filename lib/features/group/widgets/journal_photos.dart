@@ -6,6 +6,7 @@ import '../../../common/models/journal_entry.dart';
 import '../../../common/widgets/place_photo.dart';
 import '../../../core/services/image_cache.dart';
 import '../../../l10n/l10n.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// One journal photo, cropped to fill its box.
 class JournalImage extends StatelessWidget {
@@ -161,7 +162,7 @@ Future<void> shareJournalPhotos(
   final box = context.findRenderObject() as RenderBox?;
   final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
   if (photos.length > 1) {
-    messenger?.showSnackBar(SnackBar(content: Text(l10n.albumPreparing)));
+    messenger?.toast(l10n.albumPreparing);
   }
   try {
     // shortcut: downloads one after the other and holds all paths; fine
@@ -175,6 +176,6 @@ Future<void> shareJournalPhotos(
     await SharePlus.instance
         .share(ShareParams(files: files, sharePositionOrigin: origin));
   } catch (_) {
-    messenger?.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
+    messenger?.toast(l10n.errorGeneric, tone: ToastTone.error);
   }
 }

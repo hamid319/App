@@ -13,6 +13,7 @@ import '../../auth/logic/auth_controller.dart';
 import '../logic/review_controller.dart';
 import 'review_sheet.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// Reviews on the place detail page: the average (from
 /// [ReviewSummary.minCountForAverage] reviews on), a button to write or
@@ -153,12 +154,11 @@ class _ReviewTile extends ConsumerWidget {
     if (!confirmed) return;
     try {
       await ref.read(reviewControllerProvider.notifier).report(review);
-      messenger.showSnackBar(SnackBar(content: Text(l10n.reviewReported)));
+      messenger.toast(l10n.reviewReported, tone: ToastTone.success);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(
-        content:
-            Text(userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n)),
-      ));
+      messenger.toast(
+          userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 
@@ -173,12 +173,11 @@ class _ReviewTile extends ConsumerWidget {
     if (!confirmed) return;
     try {
       await ref.read(reviewControllerProvider.notifier).blockAuthor(review);
-      messenger.showSnackBar(SnackBar(content: Text(l10n.reviewBlocked)));
+      messenger.toast(l10n.reviewBlocked, tone: ToastTone.success);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(
-        content:
-            Text(userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n)),
-      ));
+      messenger.toast(
+          userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 

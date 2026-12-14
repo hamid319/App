@@ -11,6 +11,8 @@ import '../../swipe/logic/discover_preferences_controller.dart';
 import '../../../l10n/l10n.dart';
 import '../../../common/widgets/ticket.dart';
 import '../widgets/location_needed.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../core/constants/sizes.dart';
 
 /// The solo swipe deck, opened full screen from the home feed's
 /// "Start swiping" ticket. Place and filters sit in its app bar.
@@ -107,18 +109,15 @@ class _SwipeContent extends ConsumerWidget {
             // their likes with an account instead of a blocking prompt.
             // Everyone else sees the LIKE stamp and the favorites badge.
             if (await ctrl.takeGuestFavoriteHint()) {
-              messenger.showSnackBar(
-                SnackBar(
-                  content: Text(l10n.guestLikeHint),
-                  duration: const Duration(seconds: 6),
-                  // Snackbars with an action stay until dismissed by default;
-                  // this one would cover the swipe buttons.
-                  persist: false,
-                  action: SnackBarAction(
-                    label: l10n.signUp,
-                    onPressed: () => router.push('/register'),
-                  ),
-                ),
+              // Lifted above the swipe buttons so a tap on them never
+              // hits the toast's action by mistake.
+              messenger.toast(
+                l10n.guestLikeHint,
+                tone: ToastTone.success,
+                duration: const Duration(seconds: 6),
+                actionLabel: l10n.signUp,
+                onAction: () => router.push('/register'),
+                bottomGap: AppSizes.swipeButtonsHeight,
               );
             }
           },

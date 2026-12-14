@@ -12,6 +12,7 @@ import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../data/city_tip_repository.dart';
 import '../logic/city_tip_controller.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// "Know a real hidden gem in Berlin?" on the home screen. Asks for the
 /// home city first when it is not set. Hidden while paused (see
@@ -171,13 +172,12 @@ class _TipSheetState extends ConsumerState<_TipSheet> {
             language: lang,
           );
       navigator.pop();
-      messenger.showSnackBar(SnackBar(content: Text(l10n.cityTipThanks)));
+      messenger.toast(l10n.cityTipThanks, tone: ToastTone.success);
     } catch (e) {
       if (mounted) setState(() => _saving = false);
-      messenger.showSnackBar(SnackBar(
-        content:
-            Text(userMessage(e, fallback: l10n.cityTipSaveError, l10n: l10n)),
-      ));
+      messenger.toast(
+          userMessage(e, fallback: l10n.cityTipSaveError, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 

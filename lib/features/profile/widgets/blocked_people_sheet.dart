@@ -5,6 +5,7 @@ import '../../../core/constants/sizes.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// Settings → Blocked people: everyone whose reviews the user hid, each
 /// with a button to show their reviews again.
@@ -29,9 +30,8 @@ class _BlockedPeopleSheet extends ConsumerWidget {
     try {
       await ref.read(blockedUsersRepositoryProvider).unblock(uid, blockedUid);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(
-        content: Text(userMessage(e, fallback: l10n.errorGeneric, l10n: l10n)),
-      ));
+      messenger.toast(userMessage(e, fallback: l10n.errorGeneric, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 

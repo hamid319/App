@@ -6,6 +6,7 @@ import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/group_controller.dart';
 import '../widgets/trip_joined_celebration.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// Target of an invite link: joins the trip, then opens it.
 class GroupJoinScreen extends ConsumerStatefulWidget {
@@ -39,11 +40,9 @@ class _GroupJoinScreenState extends ConsumerState<GroupJoinScreen> {
     final state = ref.read(groupControllerProvider);
     final messenger = ScaffoldMessenger.of(context);
     if (state.hasError) {
-      messenger.showSnackBar(SnackBar(
-        content: Text(userMessage(state.error!,
-            fallback: l10n.errorJoinGroup, l10n: l10n)),
-        backgroundColor: Theme.of(context).colorScheme.error,
-      ));
+      messenger.toast(
+          userMessage(state.error!, fallback: l10n.errorJoinGroup, l10n: l10n),
+          tone: ToastTone.error);
       context.go('/trips');
       return;
     }

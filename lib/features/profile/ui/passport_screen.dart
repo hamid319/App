@@ -24,6 +24,7 @@ import '../logic/passport_controller.dart';
 import '../logic/profile_controller.dart';
 import '../widgets/passport_stamp_view.dart';
 import '../../../core/services/image_cache.dart';
+import '../../../common/widgets/app_toast.dart';
 
 const _stampsPerPage = 4;
 const _paper = Color(0xFFF7F3E8);
@@ -186,11 +187,9 @@ class _PassportScreenState extends ConsumerState<PassportScreen>
       ));
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(
-              userMessage(e, fallback: l10n.passportShareError, l10n: l10n)),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ));
+        context.toast(
+            userMessage(e, fallback: l10n.passportShareError, l10n: l10n),
+            tone: ToastTone.error);
       }
     } finally {
       if (mounted) setState(() => _sharing = false);

@@ -10,6 +10,7 @@ import '../../../core/services/link_launcher.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../logic/phrase_controller.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// Everyday phrases in one language, read aloud on tap, plus a shortcut to
 /// translate a photo (menu, label) with Google Translate.
@@ -66,8 +67,7 @@ Future<void> speakPhrase(BuildContext context, WidgetRef ref,
   final app = appLanguage(context);
   final ok = await ref.read(speechServiceProvider).speak(text, lang.ttsLocale);
   if (!ok && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.phrasesNoVoice(lang.nameIn(app)))));
+    context.toast(l10n.phrasesNoVoice(lang.nameIn(app)));
   }
 }
 
@@ -88,8 +88,7 @@ class _Phrasebook extends ConsumerWidget {
       await LinkLauncher.open(uri.toString());
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(l10n.photoTranslateError)));
+        context.toast(l10n.photoTranslateError, tone: ToastTone.error);
       }
     }
   }

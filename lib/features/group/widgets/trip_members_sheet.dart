@@ -12,6 +12,7 @@ import '../../../l10n/l10n.dart';
 import '../logic/group_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// Opens the share sheet with an invitation: the web link (friends join in
 /// the browser, no app needed) and the code for people with the app.
@@ -178,7 +179,7 @@ Future<void> leaveTrip(BuildContext context, WidgetRef ref, GroupModel group,
   await ref
       .read(groupControllerProvider.notifier)
       .leaveGroup(group.groupId, userId);
-  messenger.showSnackBar(SnackBar(content: Text(l10n.leftGroup)));
+  messenger.toast(l10n.leftGroup, tone: ToastTone.success);
   router.go('/trips');
 }
 
@@ -203,10 +204,8 @@ Future<void> deleteTrip(
   try {
     await repo.deleteGroup(group.groupId);
   } catch (e) {
-    messenger.showSnackBar(SnackBar(
-      content:
-          Text(userMessage(e, fallback: l10n.errorDeleteGroup, l10n: l10n)),
-    ));
+    messenger.toast(userMessage(e, fallback: l10n.errorDeleteGroup, l10n: l10n),
+        tone: ToastTone.error);
   }
 }
 

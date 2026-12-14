@@ -6,6 +6,7 @@ import '../../../core/constants/sizes.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../core/services/link_launcher.dart';
 import '../../../l10n/l10n.dart';
+import '../../../common/widgets/app_toast.dart';
 
 String _authorOf(AppLocalizations l10n, PhotoCredit credit) =>
     credit.author ?? l10n.photoCreditUnknownAuthor;
@@ -79,12 +80,8 @@ Future<void> showPhotoCredits(BuildContext context, List<PhotoCredit> credits) {
     try {
       await LinkLauncher.open(url);
     } catch (e) {
-      messenger.showSnackBar(
-        SnackBar(
-          content:
-              Text(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n)),
-        ),
-      );
+      messenger.toast(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 

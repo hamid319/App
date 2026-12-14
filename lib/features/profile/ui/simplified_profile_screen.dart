@@ -17,6 +17,7 @@ import '../../../core/constants/colors.dart';
 import '../../group/logic/group_controller.dart';
 import '../../swipe/logic/swipe_controller.dart';
 import '../../../core/services/image_cache.dart';
+import '../../../common/widgets/app_toast.dart';
 
 class SimplifiedProfileScreen extends ConsumerWidget {
   const SimplifiedProfileScreen({super.key});
@@ -379,19 +380,16 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                 );
                 if (dialogContext.mounted) {
                   Navigator.pop(dialogContext);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(context.l10n.profileUpdated)),
-                  );
+                  context.toast(context.l10n.profileUpdated,
+                      tone: ToastTone.success);
                 }
               } catch (e) {
                 if (dialogContext.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                        content: Text(userMessage(e,
-                            fallback: context.l10n.errorUpdateProfile,
-                            l10n: context.l10n)),
-                        backgroundColor: Theme.of(context).colorScheme.error),
-                  );
+                  context.toast(
+                      userMessage(e,
+                          fallback: context.l10n.errorUpdateProfile,
+                          l10n: context.l10n),
+                      tone: ToastTone.error);
                 }
               }
             },

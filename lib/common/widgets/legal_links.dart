@@ -4,6 +4,7 @@ import '../../core/config/app_config.dart';
 import '../../core/errors/user_message.dart';
 import '../../core/services/link_launcher.dart';
 import '../../l10n/l10n.dart';
+import 'app_toast.dart';
 
 enum LegalPage { terms, privacy }
 
@@ -21,9 +22,8 @@ Future<void> openLegalPage(BuildContext context, LegalPage page) async {
   try {
     await LinkLauncher.open(url);
   } catch (e) {
-    messenger?.showSnackBar(SnackBar(
-      content: Text(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n)),
-    ));
+    messenger?.toast(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n),
+        tone: ToastTone.error);
   }
 }
 

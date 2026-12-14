@@ -216,6 +216,8 @@ Not started or open:
 - Release: trademark check (bundle id `com.hozanstudio.outwego`, Apple Developer account and Play Console account "Hozan Studio" exist)
 
 ## House rules (read before changing anything)
+- **Design:** follow `docs/design-system.md` (spacing, radii, colours, toasts,
+  icons). Messages go through `context.toast(...)`, never a hand-made `SnackBar`.
 - **Line endings:** many Dart files use CRLF. Keep them (check with
   `file <path>`); never commit line-ending-only changes.
 - **`dart format` only the files you changed.** Running it on a folder

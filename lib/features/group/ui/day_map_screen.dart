@@ -28,6 +28,7 @@ import '../widgets/sync_badge.dart';
 import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_ui.dart';
 import '../../../app/theme.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// One day of the trip plan on a map: numbered stops joined in walking
 /// order, and a sheet with the day's stops, times and walks.
@@ -608,9 +609,8 @@ class _DaySheet extends StatelessWidget {
       await MapsLauncher.openRoute(
           [for (final p in stops) (lat: p.lat, lng: p.lng)]);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(
-        content: Text(userMessage(e, fallback: l10n.errorOpenMaps, l10n: l10n)),
-      ));
+      messenger.toast(userMessage(e, fallback: l10n.errorOpenMaps, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 }

@@ -23,6 +23,7 @@ import '../widgets/maps_app_sheet.dart';
 import '../widgets/photo_credits.dart';
 import '../widgets/place_reviews_section.dart';
 import '../widgets/prompt_tile.dart';
+import '../../../common/widgets/app_toast.dart';
 
 final placeDetailProvider =
     FutureProvider.family<PlaceModel?, String>((ref, placeId) async {
@@ -162,14 +163,11 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
       final messenger = ScaffoldMessenger.of(context);
       if (isFav) {
         await swipeCtrl.removeFavorite(place.id);
-        messenger.showSnackBar(
-          SnackBar(content: Text(l10n.placeRemovedFromFavorites(name))),
-        );
+        messenger.toast(l10n.placeRemovedFromFavorites(name));
       } else {
         await swipeCtrl.addFavorite(place.id);
-        messenger.showSnackBar(
-          SnackBar(content: Text(l10n.placeAddedToFavorites(name))),
-        );
+        messenger.toast(l10n.placeAddedToFavorites(name),
+            tone: ToastTone.success);
       }
     }
 
@@ -330,13 +328,9 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
             await MapsLauncher.open(app, place.lat, place.lng, name);
           } catch (e) {
             if (!context.mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  userMessage(e, fallback: l10n.errorOpenMaps, l10n: l10n),
-                ),
-              ),
-            );
+            context.toast(
+                userMessage(e, fallback: l10n.errorOpenMaps, l10n: l10n),
+                tone: ToastTone.error);
           }
         },
       ),
@@ -458,11 +452,8 @@ Future<void> _openLink(BuildContext context, String url) async {
     await LinkLauncher.open(url);
   } catch (e) {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n)),
-      ),
-    );
+    context.toast(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n),
+        tone: ToastTone.error);
   }
 }
 

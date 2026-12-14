@@ -10,6 +10,7 @@ import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../logic/place_search_controller.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// Search for a place by name in the city chosen on Discover (or the city
 /// near the user). Searches the city's index on the device as you type.
@@ -150,7 +151,6 @@ class _ResultTile extends ConsumerWidget {
   void _add(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
-    final errorColor = Theme.of(context).colorScheme.error;
     final uid = ref.read(currentAccountProvider).value?.uid;
     if (uid == null) return;
     final title = entry.nameFor(Localizations.localeOf(context).languageCode);
@@ -159,15 +159,11 @@ class _ResultTile extends ConsumerWidget {
         .read(tripRepositoryProvider)
         .addPlaceIdea(groupId!, placeId: entry.id, title: title, uid: uid)
         .catchError((Object e) {
-      messenger.showSnackBar(SnackBar(
-        content: Text(userMessage(e, fallback: l10n.errorGeneric, l10n: l10n)),
-        backgroundColor: errorColor,
-      ));
+      messenger.toast(userMessage(e, fallback: l10n.errorGeneric, l10n: l10n),
+          tone: ToastTone.error);
       return (id: '', added: false);
     });
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(l10n.placeSearchAdded(title))));
+    messenger.toast(l10n.placeSearchAdded(title), tone: ToastTone.success);
   }
 
   @override

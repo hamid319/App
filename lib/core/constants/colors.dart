@@ -174,6 +174,9 @@ class BrandColors {
   /// Lime: icon and splash ground, the tint in dark mode.
   static const lime = Color(0xFFE3EE6B);
 
+  /// Soft red for error icons on the dark toast pill.
+  static const errorOnDark = Color(0xFFFF8A80);
+
   /// Amber: ratings.
   static const amber = Color(0xFFFFC857);
 }

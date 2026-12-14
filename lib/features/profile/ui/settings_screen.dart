@@ -28,6 +28,7 @@ import '../../swipe/logic/swipe_controller.dart';
 import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/legal_links.dart';
 import '../widgets/blocked_people_sheet.dart';
+import '../../../common/widgets/app_toast.dart';
 
 /// Open to everyone. The "General" and "Legal" sections work for guests
 /// too; the "Account" section depends on having a real account.
@@ -368,9 +369,8 @@ class SettingsScreen extends ConsumerWidget {
           german ? AppConfig.privacyPolicyUrlDe : AppConfig.privacyPolicyUrlEn);
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n)),
-      ));
+      context.toast(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 
@@ -476,14 +476,13 @@ class _DeleteAccountTile extends ConsumerWidget {
         outcome = await controller.deleteAccount(
             password: password, reauthenticate: reauthenticate);
       } catch (e) {
-        messenger.showSnackBar(SnackBar(
-          content: Text(
-              userMessage(e, fallback: l10n.deleteAccountFailed, l10n: l10n)),
-        ));
+        messenger.toast(
+            userMessage(e, fallback: l10n.deleteAccountFailed, l10n: l10n),
+            tone: ToastTone.error);
         return;
       }
       if (outcome == AccountDeletionOutcome.deleted) {
-        messenger.showSnackBar(SnackBar(content: Text(l10n.deleteAccountDone)));
+        messenger.toast(l10n.deleteAccountDone, tone: ToastTone.success);
         router.go('/onboarding');
         return;
       }
