@@ -87,7 +87,7 @@ Plus `999` only for pills and round buttons. `radiusTicket` (18) and
 | Confirm a risky action | `confirmDialog` |
 | Loading | `Skeleton` |
 | Error with retry | `ErrorView` |
-| Empty state | duck illustration + one line + one action (to be unified) |
+| Empty state | `EmptyState` / `EmptyPage` (`common/widgets/empty_state.dart`): duck, title, one line, one action. Mood: `idle` = nothing yet, `sleep` = nothing found, `wave` = all done. `compact` in sheets. Errors and missing permissions are not empty states: keep `ErrorView` / an icon. |
 
 ## 7. Before you call a screen done
 

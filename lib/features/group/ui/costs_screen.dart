@@ -21,6 +21,7 @@ import '../widgets/sync_badge.dart';
 import '../widgets/trip_ui.dart';
 import '../../../common/widgets/app_icon.dart';
 import '../../../core/constants/sizes.dart';
+import '../../../common/widgets/empty_state.dart';
 
 /// Shared costs of a trip: what I get or owe, who pays whom, and the list
 /// of expenses.
@@ -281,17 +282,10 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
           Padding(
             padding: const EdgeInsets.fromLTRB(
                 AppSizes.space16, AppSizes.space8, AppSizes.space16, 0),
-            child: Column(
-              children: [
-                const DuckMoment(mood: DuckMood.sleep, size: 110),
-                const SizedBox(height: AppSizes.space8),
-                Text(
-                  solo ? l10n.tripExpensesEmptySolo : l10n.tripExpensesEmpty,
-                  textAlign: TextAlign.center,
-                  style:
-                      text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-              ],
+            child: EmptyState(
+              compact: true,
+              mood: DuckMood.sleep,
+              body: solo ? l10n.tripExpensesEmptySolo : l10n.tripExpensesEmpty,
             ),
           )
         else

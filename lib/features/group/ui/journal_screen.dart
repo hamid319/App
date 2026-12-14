@@ -12,7 +12,6 @@ import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/error_view.dart';
 import '../../../common/widgets/member_avatar.dart';
 import '../../../core/errors/user_message.dart';
-import '../../../common/widgets/duck_moment.dart';
 import '../../../l10n/l10n.dart';
 import '../../auth/logic/auth_controller.dart';
 import '../logic/trip_controller.dart';
@@ -23,6 +22,7 @@ import '../widgets/trip_ui.dart';
 import '../../../app/theme.dart';
 import '../../../common/widgets/app_icon.dart';
 import '../../../core/constants/sizes.dart';
+import '../../../common/widgets/empty_state.dart';
 
 /// The trip album: everyone's photos as one grid per trip day, notes
 /// below them. Anyone on the trip can save any photo to their phone.
@@ -244,22 +244,11 @@ class _JournalBody extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(
                 AppSizes.space16, AppSizes.space32, AppSizes.space16, 0),
-            child: Column(
-              children: [
-                const DuckMoment(mood: DuckMood.idle, size: 130),
-                const SizedBox(height: AppSizes.space12),
-                Text(l10n.journalEmptyTitle,
-                    textAlign: TextAlign.center, style: text.titleLarge),
-                const SizedBox(height: AppSizes.space8),
-                Text(
-                  group.isSolo
-                      ? l10n.journalEmptyBodySolo
-                      : l10n.journalEmptyBody,
-                  textAlign: TextAlign.center,
-                  style:
-                      text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-              ],
+            child: EmptyState(
+              title: l10n.journalEmptyTitle,
+              body: group.isSolo
+                  ? l10n.journalEmptyBodySolo
+                  : l10n.journalEmptyBody,
             ),
           )
         else ...[

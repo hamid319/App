@@ -14,6 +14,7 @@ import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../../swipe/logic/swipe_controller.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../common/widgets/empty_state.dart';
 
 final _mapsConfiguredProvider =
     FutureProvider<bool>((ref) => MapsAvailability().isConfigured());
@@ -71,7 +72,7 @@ class FavoritesMapScreen extends ConsumerWidget {
                 AppIcons.offline,
               ),
             AsyncData(value: final list) when list.isEmpty =>
-              message(l10n.favoritesMapEmpty, AppIcons.place),
+              EmptyPage(child: EmptyState(body: l10n.favoritesMapEmpty)),
             _ => Stack(fit: StackFit.expand, children: [
                 _FavoritesMap(places: places.value ?? const []),
                 if (places.isLoading)

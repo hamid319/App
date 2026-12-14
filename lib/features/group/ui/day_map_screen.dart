@@ -31,6 +31,7 @@ import '../../../app/theme.dart';
 import '../../../common/widgets/app_toast.dart';
 import '../../../common/widgets/app_icon.dart';
 import '../../../core/constants/sizes.dart';
+import '../../../common/widgets/empty_state.dart';
 
 /// One day of the trip plan on a map: numbered stops joined in walking
 /// order, and a sheet with the day's stops, times and walks.
@@ -230,8 +231,6 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
             final ideas =
                 ref.watch(tripWishlistProvider(widget.groupId)).value ??
                     const [];
-            final text = Theme.of(context).textTheme;
-            final scheme = Theme.of(context).colorScheme;
             final uid = ref.watch(authControllerProvider).value?.uid ?? '';
             // Not an error: says what will appear here and how to get there.
             return Stack(
@@ -244,18 +243,12 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                       locationBar,
                       const SizedBox(height: AppSizes.space24)
                     ],
-                    AppIcon(AppIcons.map, size: 48, color: scheme.primary),
-                    const SizedBox(height: AppSizes.space12),
-                    Text(l10n.tripNoPlanTitle,
-                        textAlign: TextAlign.center, style: text.headlineSmall),
-                    const SizedBox(height: AppSizes.space8),
-                    Text(
-                        group.isSolo
-                            ? l10n.tripMapNoPlanBodySolo
-                            : l10n.tripMapNoPlanBody,
-                        textAlign: TextAlign.center,
-                        style: text.bodyMedium
-                            ?.copyWith(color: scheme.onSurfaceVariant)),
+                    EmptyState(
+                      title: l10n.tripNoPlanTitle,
+                      body: group.isSolo
+                          ? l10n.tripMapNoPlanBodySolo
+                          : l10n.tripMapNoPlanBody,
+                    ),
                     const SizedBox(height: AppSizes.space24),
                     TripStepsCard(
                       group: group,

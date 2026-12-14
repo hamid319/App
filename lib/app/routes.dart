@@ -110,7 +110,6 @@ GoRouter createRouter(Ref ref) {
           enableDrag: false,
           child: const AccountGate(
             reason: GateReason.favorites,
-            icon: AppIcons.map,
             child: FavoritesMapScreen(),
           ),
         ),
@@ -122,7 +121,6 @@ GoRouter createRouter(Ref ref) {
           key: state.pageKey,
           child: const AccountGate(
             reason: GateReason.favorites,
-            icon: AppIcons.heartFilled,
             child: FavoritesScreen(),
           ),
         ),
@@ -148,7 +146,6 @@ GoRouter createRouter(Ref ref) {
         path: '/trip/:groupId',
         builder: (ctx, state) => AccountGate(
           reason: GateReason.groups,
-          icon: AppIcons.trips,
           child: TripDetailScreen(groupId: state.pathParameters['groupId']!),
         ),
         routes: [
@@ -156,7 +153,6 @@ GoRouter createRouter(Ref ref) {
             path: 'day/:index',
             builder: (ctx, state) => AccountGate(
               reason: GateReason.groups,
-              icon: AppIcons.map,
               child: DayMapScreen(
                 groupId: state.pathParameters['groupId']!,
                 day: int.tryParse(state.pathParameters['index'] ?? '') ?? 0,
@@ -173,7 +169,6 @@ GoRouter createRouter(Ref ref) {
             path: 'swipe',
             builder: (ctx, state) => AccountGate(
               reason: GateReason.groupSwipe,
-              icon: AppIcons.swipe,
               child: TripSwipeScreen(groupId: state.pathParameters['groupId']!),
             ),
           ),
@@ -181,7 +176,6 @@ GoRouter createRouter(Ref ref) {
             path: 'costs',
             builder: (ctx, state) => AccountGate(
               reason: GateReason.groups,
-              icon: AppIcons.receipt,
               child: CostsScreen(groupId: state.pathParameters['groupId']!),
             ),
             routes: [
@@ -200,7 +194,6 @@ GoRouter createRouter(Ref ref) {
                 path: 'receipt/:expenseId',
                 builder: (ctx, state) => AccountGate(
                   reason: GateReason.groups,
-                  icon: AppIcons.receipt,
                   child: ReceiptScreen(
                     groupId: state.pathParameters['groupId']!,
                     expenseId: state.pathParameters['expenseId']!,
@@ -211,7 +204,6 @@ GoRouter createRouter(Ref ref) {
                 path: 'receipt/:expenseId/edit',
                 builder: (ctx, state) => AccountGate(
                   reason: GateReason.groups,
-                  icon: AppIcons.receipt,
                   child: ReceiptReviewScreen(
                     groupId: state.pathParameters['groupId']!,
                     expenseId: state.pathParameters['expenseId']!,
@@ -224,7 +216,6 @@ GoRouter createRouter(Ref ref) {
             path: 'journal',
             builder: (ctx, state) => AccountGate(
               reason: GateReason.groups,
-              icon: AppIcons.album,
               child: JournalScreen(groupId: state.pathParameters['groupId']!),
             ),
           ),
@@ -232,7 +223,6 @@ GoRouter createRouter(Ref ref) {
             path: 'packing',
             builder: (ctx, state) => AccountGate(
               reason: GateReason.groups,
-              icon: AppIcons.trips,
               child: PackingScreen(groupId: state.pathParameters['groupId']!),
             ),
           ),
@@ -240,7 +230,6 @@ GoRouter createRouter(Ref ref) {
             path: 'recap',
             builder: (ctx, state) => AccountGate(
               reason: GateReason.groups,
-              icon: AppIcons.stories,
               child: RecapScreen(groupId: state.pathParameters['groupId']!),
             ),
           ),
@@ -269,7 +258,6 @@ GoRouter createRouter(Ref ref) {
           key: state.pageKey,
           child: const AccountGate(
             reason: GateReason.profile,
-            icon: AppIcons.phrasebook,
             child: PassportScreen(),
           ),
         ),
@@ -282,7 +270,6 @@ GoRouter createRouter(Ref ref) {
           enableDrag: false,
           child: const AccountGate(
             reason: GateReason.profile,
-            icon: AppIcons.map,
             child: TravelMapScreen(),
           ),
         ),
@@ -315,7 +302,6 @@ GoRouter createRouter(Ref ref) {
             path: '/trips',
             builder: (ctx, state) => AccountGate(
               reason: GateReason.groups,
-              icon: AppIcons.trips,
               child: DarkTabPage(
                 child: TripsScreen(
                   openCreate: state.uri.queryParameters['create'] == '1',
@@ -335,7 +321,6 @@ GoRouter createRouter(Ref ref) {
               final code = state.uri.queryParameters['code'] ?? '';
               return AccountGate(
                 reason: GateReason.joinGroup,
-                icon: AppIcons.groupAdd,
                 child: GroupJoinScreen(groupId: groupId, code: code),
               );
             },
@@ -355,7 +340,6 @@ GoRouter createRouter(Ref ref) {
             path: '/profile',
             builder: (ctx, state) => AccountGate(
               reason: GateReason.profile,
-              icon: AppIcons.profile,
               // Guests still need a way into the app settings (language).
               guestActions: [
                 IconButton(

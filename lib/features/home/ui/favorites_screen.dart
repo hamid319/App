@@ -17,6 +17,7 @@ import '../widgets/place_ticket_tile.dart';
 import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/app_toast.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../common/widgets/empty_state.dart';
 
 /// Two-column photo grid of saved places with category chips as filters.
 class FavoritesScreen extends ConsumerStatefulWidget {
@@ -338,36 +339,15 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final l10n = context.l10n;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSizes.space32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const IconBadge(icon: AppIcons.heartFilled),
-            const SizedBox(height: AppSizes.space24),
-            Text(
-              l10n.noFavoritesTitle,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: AppSizes.space8),
-            Text(
-              l10n.noFavoritesBody,
-              textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: scheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: AppSizes.space24),
-            ElevatedButton.icon(
-              onPressed: () => context.go('/home'),
-              icon: const AppIcon(AppIcons.discover),
-              label: Text(l10n.navDiscover),
-            ),
-          ],
+    return EmptyPage(
+      child: EmptyState(
+        title: l10n.noFavoritesTitle,
+        body: l10n.noFavoritesBody,
+        action: ElevatedButton.icon(
+          onPressed: () => context.go('/home'),
+          icon: const AppIcon(AppIcons.discover),
+          label: Text(l10n.navDiscover),
         ),
       ),
     );

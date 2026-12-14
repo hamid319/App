@@ -137,7 +137,9 @@ void main() {
         ),
       )));
       await tester.tap(find.text('open'));
-      await tester.pumpAndSettle();
+      // Not pumpAndSettle: the empty state's duck keeps breathing.
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
       return picked;
     }
 

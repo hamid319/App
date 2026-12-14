@@ -23,6 +23,11 @@ class AppSizes {
   /// Line width of the app's icons (Hugeicons are drawn at 1.5 by default).
   static const double iconStroke = 1.6;
 
+  // Empty states
+  /// Size of the duck in an empty state on a full page / in a sheet.
+  static const double emptyDuck = 120;
+  static const double emptyDuckCompact = 88;
+
   // Radii
   static const double radiusXs = 8;
   static const double radiusSm = 12;

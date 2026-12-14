@@ -32,7 +32,9 @@ Future<void> _pump(
       ),
     ),
   ));
-  await tester.pumpAndSettle();
+  // Not pumpAndSettle: the guest page's duck keeps breathing.
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
 }
 
 void main() {

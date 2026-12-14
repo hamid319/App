@@ -9,6 +9,8 @@ import '../../../core/errors/user_message.dart';
 import '../../../core/services/calendar_service.dart';
 import '../../../l10n/l10n.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../common/widgets/empty_state.dart';
+import '../../../common/widgets/duck_moment.dart';
 
 /// Lists upcoming calendar events; returns the one the user picks, or null.
 Future<CalendarTrip?> showCalendarTripSheet(
@@ -122,7 +124,14 @@ class _CalendarTripSheetState extends State<_CalendarTripSheet> {
                 }
                 final trips = snapshot.data ?? const <CalendarTrip>[];
                 if (trips.isEmpty) {
-                  return message(AppIcons.dateBusy, l10n.calendarNoEvents);
+                  return SingleChildScrollView(
+                    padding: const EdgeInsets.all(AppSizes.space24),
+                    child: EmptyState(
+                      compact: true,
+                      mood: DuckMood.sleep,
+                      body: l10n.calendarNoEvents,
+                    ),
+                  );
                 }
                 final locale = Localizations.localeOf(context).toLanguageTag();
                 return ListView.separated(

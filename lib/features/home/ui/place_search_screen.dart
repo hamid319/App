@@ -12,6 +12,8 @@ import '../../../main_providers.dart';
 import '../logic/place_search_controller.dart';
 import '../../../common/widgets/app_toast.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../common/widgets/empty_state.dart';
+import '../../../common/widgets/duck_moment.dart';
 
 /// Search for a place by name in the city chosen on Discover (or the city
 /// near the user). Searches the city's index on the device as you type.
@@ -65,7 +67,9 @@ class _PlaceSearchScreenState extends ConsumerState<PlaceSearchScreen> {
           text: userMessage(e, fallback: l10n.errorLoadPlaces, l10n: l10n),
         ),
         data: (city) => city == null
-            ? _Message(icon: AppIcons.city, text: l10n.placeSearchNoCity)
+            ? EmptyPage(
+                child: EmptyState(
+                    mood: DuckMood.sleep, body: l10n.placeSearchNoCity))
             : _Results(city: city, query: _query, groupId: groupId),
       ),
     );
@@ -103,9 +107,9 @@ class _Results extends ConsumerWidget {
           // The index is sorted best-known first: suggest the top sights.
           final top = entries.where((e) => !e.isVenue).take(5).toList();
           if (top.isEmpty) {
-            return _Message(
-              icon: AppIcons.search,
-              text: l10n.placeSearchPrompt(city.nameFor(lang)),
+            return EmptyPage(
+              child:
+                  EmptyState(body: l10n.placeSearchPrompt(city.nameFor(lang))),
             );
           }
           return ListView(
@@ -125,9 +129,11 @@ class _Results extends ConsumerWidget {
         }
         final hits = searchPlaces(entries, query);
         if (hits.isEmpty) {
-          return _Message(
-            icon: AppIcons.searchOff,
-            text: l10n.placeSearchEmpty(query.trim()),
+          return EmptyPage(
+            child: EmptyState(
+              mood: DuckMood.sleep,
+              body: l10n.placeSearchEmpty(query.trim()),
+            ),
           );
         }
         return ListView.builder(

@@ -9,11 +9,12 @@ import '../../../common/widgets/swipe_deck.dart';
 import '../../swipe/widgets/discover_filters.dart';
 import '../../swipe/logic/discover_preferences_controller.dart';
 import '../../../l10n/l10n.dart';
-import '../../../common/widgets/ticket.dart';
 import '../widgets/location_needed.dart';
 import '../../../common/widgets/app_toast.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../common/widgets/empty_state.dart';
+import '../../../common/widgets/duck_moment.dart';
 
 /// The solo swipe deck, opened full screen from the home feed's
 /// "Start swiping" ticket. Place and filters sit in its app bar.
@@ -137,21 +138,13 @@ class _EmptyDeck extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     final prefs = ref.watch(discoverPreferencesProvider).value ??
         const DiscoverPreferences();
 
-    final (
-      AppIconData icon,
-      ChipTone tone,
-      String title,
-      String body,
-      Widget action
-    ) = switch (reason) {
+    final (DuckMood mood, String title, String body, Widget action) =
+        switch (reason) {
       DeckEmptyReason.noPlacesInArea => (
-          AppIcons.travelExplore,
-          ChipTone.sky,
+          DuckMood.sleep,
           l10n.emptyNoPlacesTitle,
           l10n.emptyNoPlacesBody(placeLabel(context, prefs)),
           FilledButton.icon(
@@ -161,8 +154,7 @@ class _EmptyDeck extends ConsumerWidget {
           ),
         ),
       DeckEmptyReason.filteredOut => (
-          AppIcons.filtersOff,
-          ChipTone.peach,
+          DuckMood.sleep,
           l10n.emptyFilteredTitle,
           l10n.emptyFilteredBody,
           FilledButton.icon(
@@ -173,8 +165,7 @@ class _EmptyDeck extends ConsumerWidget {
           ),
         ),
       _ => (
-          AppIcons.done,
-          ChipTone.mint,
+          DuckMood.wave,
           l10n.noMorePlacesTitle,
           l10n.seenAllPlaces,
           OutlinedButton.icon(
@@ -185,25 +176,12 @@ class _EmptyDeck extends ConsumerWidget {
         ),
     };
 
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSizes.space32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IconBadge(icon: icon, tone: tone),
-            const SizedBox(height: AppSizes.space24),
-            Text(title, style: text.headlineSmall, textAlign: TextAlign.center),
-            const SizedBox(height: AppSizes.space8),
-            Text(
-              body,
-              textAlign: TextAlign.center,
-              style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: AppSizes.space24),
-            SizedBox(height: 48, child: action),
-          ],
-        ),
+    return EmptyPage(
+      child: EmptyState(
+        mood: mood,
+        title: title,
+        body: body,
+        action: SizedBox(height: 48, child: action),
       ),
     );
   }
