@@ -853,6 +853,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.2"
+  hugeicons:
+    dependency: "direct main"
+    description:
+      name: hugeicons
+      sha256: cbbc4c6ab916736a73e06d9372d43fda1e0fa37a80193bf30a7e1321a4ea6d81
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.5.0"
   image:
     dependency: transitive
     description:

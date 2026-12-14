@@ -22,6 +22,11 @@ class AppConfig {
   static const String photoTranslateUrl =
       'https://translate.google.com/?sl=auto&op=images';
 
+  /// Mapbox Directions for the walking route between a day's stops
+  /// (`<lng,lat;lng,lat…>?access_token=…`). Up to 25 stops per request.
+  static const String mapboxWalkingDirectionsUrl =
+      'https://api.mapbox.com/directions/v5/mapbox/walking';
+
   /// Credit link for places from Overture Maps (place detail sources).
   static const String overtureAttributionUrl =
       'https://docs.overturemaps.org/attribution/';

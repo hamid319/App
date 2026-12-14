@@ -15,6 +15,9 @@ import '../../../main_providers.dart';
 import '../../swipe/logic/swipe_controller.dart';
 import '../widgets/place_ticket_tile.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../common/widgets/empty_state.dart';
 
 /// Two-column photo grid of saved places with category chips as filters.
 class FavoritesScreen extends ConsumerStatefulWidget {
@@ -50,13 +53,13 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
       appBar: WalletAppBar(
         color: BrandColors.amber,
         onColor: BrandColors.forest,
-        icon: Icons.favorite_rounded,
+        icon: AppIcons.heartFilled,
         title: l10n.navFavorites,
         actions: [
           if (ids.isNotEmpty)
             IconButton(
               tooltip: l10n.favoritesShowMap,
-              icon: const Icon(Icons.map_outlined),
+              icon: const AppIcon(AppIcons.map),
               onPressed: () => context.push('/favorites-map'),
             ),
           // Destructive reset lives behind a menu here rather than as a
@@ -90,7 +93,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const IconBadge(icon: Icons.cloud_off_rounded),
+                          const IconBadge(icon: AppIcons.offline),
                           const SizedBox(height: AppSizes.space24),
                           Text(
                             userMessage(
@@ -132,9 +135,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
       if (!ok) return;
       await ref.read(swipeControllerProvider.notifier).resetAll();
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.clearedSnack)),
-        );
+        context.toast(l10n.clearedSnack, tone: ToastTone.success);
       }
     });
   }
@@ -245,18 +246,14 @@ class _Tile extends ConsumerWidget {
       subtitle: subtitle,
       tone: tone,
       overlay: InkActionButton(
-        icon: Icons.favorite_rounded,
+        icon: AppIcons.heartFilled,
         size: 36,
         iconColor: context.swipeColors.like,
         tooltip: l10n.removeFromFavoritesTooltip,
         onPressed: () {
           ref.read(swipeControllerProvider.notifier).removeFavorite(place.id);
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(l10n.placeRemovedFromFavorites(name)),
-              duration: const Duration(seconds: 2),
-            ),
-          );
+          context.toast(l10n.placeRemovedFromFavorites(name),
+              duration: const Duration(seconds: 2));
         },
       ),
     );
@@ -278,7 +275,7 @@ class _FilterChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.only(right: 6),
+      padding: const EdgeInsets.only(right: AppSizes.space8),
       child: Center(
         child: ChoiceChip(
           label: Text(label),
@@ -342,36 +339,15 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final l10n = context.l10n;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSizes.space32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const IconBadge(icon: Icons.favorite_rounded),
-            const SizedBox(height: AppSizes.space24),
-            Text(
-              l10n.noFavoritesTitle,
-              style: Theme.of(context).textTheme.headlineSmall,
-            ),
-            const SizedBox(height: AppSizes.space8),
-            Text(
-              l10n.noFavoritesBody,
-              textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(color: scheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: AppSizes.space24),
-            ElevatedButton.icon(
-              onPressed: () => context.go('/home'),
-              icon: const Icon(Icons.explore_rounded),
-              label: Text(l10n.navDiscover),
-            ),
-          ],
+    return EmptyPage(
+      child: EmptyState(
+        title: l10n.noFavoritesTitle,
+        body: l10n.noFavoritesBody,
+        action: ElevatedButton.icon(
+          onPressed: () => context.go('/home'),
+          icon: const AppIcon(AppIcons.discover),
+          label: Text(l10n.navDiscover),
         ),
       ),
     );

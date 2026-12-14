@@ -4,6 +4,7 @@ import '../../core/constants/popular_cities.dart';
 import '../../core/constants/sizes.dart';
 import '../../l10n/l10n.dart';
 import 'ticket.dart';
+import 'app_icon.dart';
 
 /// "Where to?" sheet: optional "Current location", a search field and the
 /// popular destinations. Returns the chosen city, or null for the current
@@ -77,7 +78,7 @@ class _CityPickerState extends State<_CityPicker> {
       ..sort((a, b) => a.nameFor(lang).compareTo(b.nameFor(lang)));
 
     Widget check(bool on) => on
-        ? Icon(Icons.check_rounded, color: scheme.onSurface)
+        ? AppIcon(AppIcons.check, color: scheme.onSurface)
         : const SizedBox.shrink();
     final edge = BorderSide(color: scheme.outline, width: AppSizes.edge);
 
@@ -108,7 +109,7 @@ class _CityPickerState extends State<_CityPicker> {
                   onChanged: (v) => setState(() => _query = v),
                   decoration: InputDecoration(
                     hintText: l10n.searchCity,
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    prefixIcon: const AppIcon(AppIcons.search),
                   ),
                 ),
               ],
@@ -130,7 +131,7 @@ class _CityPickerState extends State<_CityPicker> {
                     ),
                     child: Ticket(
                       child: ListTile(
-                        leading: Icon(Icons.close_rounded, color: scheme.error),
+                        leading: AppIcon(AppIcons.close, color: scheme.error),
                         title: Text(widget.clearLabel!,
                             style: TextStyle(color: scheme.error)),
                         onTap: () {
@@ -154,7 +155,7 @@ class _CityPickerState extends State<_CityPicker> {
                             color: scheme.primaryContainer,
                             shape: CircleBorder(side: edge),
                           ),
-                          child: Icon(Icons.near_me_rounded,
+                          child: AppIcon(AppIcons.nearMe,
                               size: 20, color: scheme.onSurface),
                         ),
                         title: Text(l10n.currentLocation),

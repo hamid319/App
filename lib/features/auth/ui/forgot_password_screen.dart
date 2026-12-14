@@ -10,6 +10,7 @@ import '../../../core/constants/sizes.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/password_reset_controller.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// "Forgot password": asks for the email and sends Firebase's reset link.
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
@@ -116,19 +117,19 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         children: [
           const Align(
             alignment: Alignment.centerLeft,
-            child: IconBadge(icon: Icons.lock_reset_rounded, size: 64),
+            child: IconBadge(icon: AppIcons.passwordReset, size: 64),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSizes.space24),
           Text(l10n.forgotPasswordTitle, style: text.headlineMedium),
           const SizedBox(height: AppSizes.space8),
           Text(
             l10n.forgotPasswordBody,
             style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
           ),
-          const SizedBox(height: 28),
+          const SizedBox(height: AppSizes.space32),
           Ticket(
             raised: true,
-            padding: const EdgeInsets.all(AppSizes.space16 + 4),
+            padding: const EdgeInsets.all(AppSizes.space16 + AppSizes.space4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -142,7 +143,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   onFieldSubmitted: (_) => _send(),
                   decoration: InputDecoration(
                     labelText: l10n.emailLabel,
-                    prefixIcon: const Icon(Icons.mail_outline),
+                    prefixIcon: const AppIcon(AppIcons.mail),
                   ),
                   validator: (value) {
                     final email = value?.trim() ?? '';
@@ -151,7 +152,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSizes.space24),
                 if (error != null)
                   Container(
                     margin: const EdgeInsets.only(bottom: AppSizes.space16),
@@ -203,19 +204,19 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         const Align(
           alignment: Alignment.centerLeft,
           child: IconBadge(
-            icon: Icons.mark_email_read_outlined,
+            icon: AppIcons.mailSent,
             tone: ChipTone.mint,
             size: 64,
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: AppSizes.space24),
         Text(l10n.resetLinkSentTitle, style: text.headlineMedium),
         const SizedBox(height: AppSizes.space8),
         Text(
           l10n.resetLinkSentBody(email),
           style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: AppSizes.space32),
         PrimaryButton(
           label: widget.fromSettings ? l10n.back : l10n.backToLogin,
           onPressed: _backToLogin,

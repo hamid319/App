@@ -17,6 +17,8 @@ import '../../../core/constants/colors.dart';
 import '../../group/logic/group_controller.dart';
 import '../../swipe/logic/swipe_controller.dart';
 import '../../../core/services/image_cache.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 class SimplifiedProfileScreen extends ConsumerWidget {
   const SimplifiedProfileScreen({super.key});
@@ -31,7 +33,7 @@ class SimplifiedProfileScreen extends ConsumerWidget {
         actions: [
           IconButton(
             tooltip: context.l10n.settingsTitle,
-            icon: const Icon(Icons.settings_outlined),
+            icon: const AppIcon(AppIcons.settings),
             onPressed: () => context.push('/settings'),
           ),
         ],
@@ -48,7 +50,7 @@ class SimplifiedProfileScreen extends ConsumerWidget {
             return ErrorView(
               message: context.l10n.loginToViewProfile,
               title: context.l10n.notLoggedIn,
-              icon: Icons.login,
+              icon: AppIcons.login,
               onRetry: () => context.go('/login'),
             );
           }
@@ -145,11 +147,12 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                 Positioned(
                   right: -56,
                   bottom: -64,
-                  child: Icon(Icons.public_rounded,
+                  child: AppIcon(AppIcons.world,
                       size: 240, color: Colors.white.withValues(alpha: 0.06)),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 8, 16),
+                  padding: const EdgeInsets.fromLTRB(AppSizes.space16,
+                      AppSizes.space12, AppSizes.space8, AppSizes.space16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -160,12 +163,13 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                             height: 26,
                             decoration: BoxDecoration(
                               color: BrandColors.amber,
-                              borderRadius: BorderRadius.circular(7),
+                              borderRadius:
+                                  BorderRadius.circular(AppSizes.radiusXs),
                             ),
-                            child: const Icon(Icons.flight_rounded,
+                            child: const AppIcon(AppIcons.flight,
                                 size: 16, color: BrandColors.forest),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: AppSizes.space8),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -189,14 +193,14 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                           ),
                           IconButton(
                             tooltip: l10n.editProfile,
-                            icon: const Icon(Icons.edit_outlined,
+                            icon: const AppIcon(AppIcons.edit,
                                 color: Colors.white),
                             onPressed: () =>
                                 _showEditProfileDialog(context, ref, user),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AppSizes.space4),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -257,12 +261,14 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                       // Machine-readable zone, as at the foot of a
                       // passport.
                       Container(
-                        margin: const EdgeInsets.only(right: 8),
+                        margin: const EdgeInsets.only(right: AppSizes.space8),
                         padding: const EdgeInsets.symmetric(
-                            vertical: 8, horizontal: 6),
+                            vertical: AppSizes.space8,
+                            horizontal: AppSizes.space8),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius:
+                              BorderRadius.circular(AppSizes.radiusXs),
                         ),
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
@@ -302,7 +308,7 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                 _WalletCard(
                   color: BrandColors.amber,
                   onColor: BrandColors.forest,
-                  icon: Icons.public_rounded,
+                  icon: AppIcons.world,
                   title: l10n.passportTitle,
                   value: l10n.passportStampCount(stamps),
                   onTap: () => context.push('/passport'),
@@ -310,7 +316,7 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                 _WalletCard(
                   color: BrandColors.coral,
                   onColor: Colors.white,
-                  icon: Icons.favorite_rounded,
+                  icon: AppIcons.heartFilled,
                   title: l10n.navFavorites,
                   value: '$favorites',
                   onTap: () => context.push('/favorites'),
@@ -318,7 +324,7 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                 _WalletCard(
                   color: BrandColors.lime,
                   onColor: BrandColors.forest,
-                  icon: Icons.map_rounded,
+                  icon: AppIcons.map,
                   title: l10n.profileMapTab,
                   onTap: () => context.push('/travel-map'),
                 ),
@@ -379,19 +385,16 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                 );
                 if (dialogContext.mounted) {
                   Navigator.pop(dialogContext);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(context.l10n.profileUpdated)),
-                  );
+                  context.toast(context.l10n.profileUpdated,
+                      tone: ToastTone.success);
                 }
               } catch (e) {
                 if (dialogContext.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                        content: Text(userMessage(e,
-                            fallback: context.l10n.errorUpdateProfile,
-                            l10n: context.l10n)),
-                        backgroundColor: Theme.of(context).colorScheme.error),
-                  );
+                  context.toast(
+                      userMessage(e,
+                          fallback: context.l10n.errorUpdateProfile,
+                          l10n: context.l10n),
+                      tone: ToastTone.error);
                 }
               }
             },
@@ -430,7 +433,7 @@ class _WalletCard extends StatelessWidget {
 
   final Color color;
   final Color onColor;
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String? value;
   final VoidCallback onTap;
@@ -457,7 +460,7 @@ class _WalletCard extends StatelessWidget {
               Positioned(
                 right: 44,
                 top: -8,
-                child: Icon(icon,
+                child: AppIcon(icon,
                     size: 76, color: onColor.withValues(alpha: 0.07)),
               ),
               Positioned(
@@ -466,11 +469,12 @@ class _WalletCard extends StatelessWidget {
                 top: 0,
                 height: _walletPeek,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppSizes.space16),
                   child: Row(
                     children: [
-                      Icon(icon, color: onColor, size: 22),
-                      const SizedBox(width: 12),
+                      AppIcon(icon, color: onColor, size: 22),
+                      const SizedBox(width: AppSizes.space12),
                       Expanded(
                         child: Text(title,
                             style: text.titleMedium?.copyWith(
@@ -479,7 +483,7 @@ class _WalletCard extends StatelessWidget {
                       if (value != null)
                         Text(value!,
                             style: text.labelLarge?.copyWith(color: onColor)),
-                      Icon(Icons.chevron_right_rounded,
+                      AppIcon(AppIcons.chevronRight,
                           color: onColor.withValues(alpha: 0.7)),
                     ],
                   ),
@@ -507,7 +511,7 @@ class _IdField extends StatelessWidget {
     return Expanded(
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppSizes.radiusXs),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

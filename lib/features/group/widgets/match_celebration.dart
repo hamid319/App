@@ -14,6 +14,7 @@ import '../../../core/constants/sizes.dart';
 import '../../../core/constants/typography.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/group_controller.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Full-screen "It's a match!" moment for the group's top place after a
 /// session ends. [onOpenPlace] runs after the overlay has closed.
@@ -109,7 +110,7 @@ class _MatchCelebration extends StatelessWidget {
                   TagChip(
                     label: l10n.matchVotes(likes, participants.length),
                     tone: ChipTone.peach,
-                    icon: Icons.favorite_rounded,
+                    icon: AppIcons.heartFilled,
                   ),
                   const Spacer(),
                   SizedBox(

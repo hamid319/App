@@ -44,6 +44,7 @@ dependencies:
   sign_in_with_apple: ^8.2.0
   crypto: ^3.0.8
   flutter_svg: ^2.5.1
+  hugeicons: ^4.5.0
 
 dev_dependencies:
   flutter_test:

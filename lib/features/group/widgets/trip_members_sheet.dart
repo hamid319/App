@@ -12,6 +12,9 @@ import '../../../l10n/l10n.dart';
 import '../logic/group_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Opens the share sheet with an invitation: the web link (friends join in
 /// the browser, no app needed) and the code for people with the app.
@@ -43,7 +46,8 @@ Future<void> showTripMembersSheet(
     useSafeArea: true,
     backgroundColor: context.swipeColors.sheet,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
     ),
     builder: (_) => _MembersSheet(group: group, userId: userId),
   );
@@ -68,11 +72,12 @@ class _MembersSheet extends ConsumerWidget {
       maxChildSize: 0.92,
       builder: (context, controller) => ListView(
         controller: controller,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        padding: const EdgeInsets.fromLTRB(
+            AppSizes.space16, 0, AppSizes.space16, AppSizes.space24),
         children: [
           Text(l10n.membersHeader(group.members.length),
               style: text.headlineSmall),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           if (showInvite)
             TripCard(
               child: Row(
@@ -92,7 +97,7 @@ class _MembersSheet extends ConsumerWidget {
                   ),
                   OutlinedButton.icon(
                     onPressed: () => copyTripInvite(context, group),
-                    icon: const Icon(Icons.ios_share_rounded, size: 18),
+                    icon: const AppIcon(AppIcons.share, size: 18),
                     label: Text(l10n.tripInvite),
                   ),
                 ],
@@ -102,7 +107,7 @@ class _MembersSheet extends ConsumerWidget {
             Text(l10n.joiningDisabled,
                 style:
                     text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           InsetGroup(
             separatorIndent: 14 + 40 + 12,
             children: [
@@ -133,20 +138,22 @@ Future<void> showTripActions(BuildContext context, WidgetRef ref,
     useSafeArea: true,
     backgroundColor: context.swipeColors.sheet,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
     ),
     builder: (sheetContext) => Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      padding: const EdgeInsets.fromLTRB(
+          AppSizes.space16, 0, AppSizes.space16, AppSizes.space24),
       child: InsetGroup(
         children: [
           ListTile(
-            leading: Icon(Icons.logout_rounded, color: scheme.error),
+            leading: AppIcon(AppIcons.logout, color: scheme.error),
             title: Text(l10n.tripLeave, style: TextStyle(color: scheme.error)),
             onTap: () => Navigator.pop(sheetContext, _TripAction.leave),
           ),
           if (group.ownerUid == userId)
             ListTile(
-              leading: Icon(Icons.delete_outline_rounded, color: scheme.error),
+              leading: AppIcon(AppIcons.delete, color: scheme.error),
               title:
                   Text(l10n.tripDelete, style: TextStyle(color: scheme.error)),
               onTap: () => Navigator.pop(sheetContext, _TripAction.delete),
@@ -178,7 +185,7 @@ Future<void> leaveTrip(BuildContext context, WidgetRef ref, GroupModel group,
   await ref
       .read(groupControllerProvider.notifier)
       .leaveGroup(group.groupId, userId);
-  messenger.showSnackBar(SnackBar(content: Text(l10n.leftGroup)));
+  messenger.toast(l10n.leftGroup, tone: ToastTone.success);
   router.go('/trips');
 }
 
@@ -203,10 +210,8 @@ Future<void> deleteTrip(
   try {
     await repo.deleteGroup(group.groupId);
   } catch (e) {
-    messenger.showSnackBar(SnackBar(
-      content:
-          Text(userMessage(e, fallback: l10n.errorDeleteGroup, l10n: l10n)),
-    ));
+    messenger.toast(userMessage(e, fallback: l10n.errorDeleteGroup, l10n: l10n),
+        tone: ToastTone.error);
   }
 }
 
@@ -237,11 +242,12 @@ class _MemberRow extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final name = memberName(ref, memberId, fallbackName);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.space16, vertical: AppSizes.space8),
       child: Row(
         children: [
           MemberAvatar(id: memberId, name: name, size: 40),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSizes.space12),
           Expanded(
             child: Text(
               isMe ? l10n.memberYou(name) : name,

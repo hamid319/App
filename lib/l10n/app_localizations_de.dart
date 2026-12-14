@@ -3735,4 +3735,201 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tripStepsDoneSub => 'Alle Schritte erledigt';
+
+  @override
+  String planAssistantStep(int current, int total) {
+    return 'Frage $current von $total';
+  }
+
+  @override
+  String get planAssistantNext => 'Weiter';
+
+  @override
+  String get planAssistantBack => 'Zurück';
+
+  @override
+  String get planAssistantBuild => 'Plan erstellen';
+
+  @override
+  String get planAssistantSkip => 'Mit Vorschlag planen';
+
+  @override
+  String get planQPace => 'Wie viel soll pro Tag drin sein?';
+
+  @override
+  String get planPaceRelaxed => 'Entspannt';
+
+  @override
+  String get planPaceRelaxedBody => '2–3 Orte, viel Zeit pro Ort';
+
+  @override
+  String get planPaceBalanced => 'Ausgewogen';
+
+  @override
+  String get planPaceBalancedBody => '3–4 Orte am Tag';
+
+  @override
+  String get planPacePacked => 'Viel sehen';
+
+  @override
+  String get planPacePackedBody => '5–6 Orte, kürzer pro Ort';
+
+  @override
+  String get planQStart => 'Wann geht es morgens los?';
+
+  @override
+  String get planStartEarly => 'Früh';
+
+  @override
+  String get planStartEarlyBody => 'Ab 9:00';
+
+  @override
+  String get planStartNormal => 'Normal';
+
+  @override
+  String get planStartNormalBody => 'Ab 10:00';
+
+  @override
+  String get planStartLate => 'Ausschlafen';
+
+  @override
+  String get planStartLateBody => 'Ab 11:30';
+
+  @override
+  String get planQEdgeDays => 'Anreise- und Abreisetag?';
+
+  @override
+  String get planEdgeFull => 'Ganze Tage';
+
+  @override
+  String get planEdgeFullBody =>
+      'Volles Programm vom ersten bis zum letzten Tag';
+
+  @override
+  String get planEdgeHalf => 'Halbe Tage';
+
+  @override
+  String get planEdgeHalfBody => 'Weniger Orte am ersten und letzten Tag';
+
+  @override
+  String get planQLunch => 'Mittagessen einplanen?';
+
+  @override
+  String get planLunchYes => 'Ja';
+
+  @override
+  String get planLunchYesBody =>
+      'Ein Restaurant oder Café von der Wunschliste mittags auf dem Weg';
+
+  @override
+  String get planLunchNo => 'Nein';
+
+  @override
+  String get planLunchNoBody => 'Essen bleibt spontan';
+
+  @override
+  String get planTipTitle => 'Tipp';
+
+  @override
+  String get planTipDismiss => 'Tipp ausblenden';
+
+  @override
+  String get planTipApplied => 'Plan angepasst';
+
+  @override
+  String get planTipUndo => 'Rückgängig';
+
+  @override
+  String planTipClosed(String place, String weekday) {
+    return '$place hat am $weekday geschlossen.';
+  }
+
+  @override
+  String planTipMoveTo(String day) {
+    return 'Auf $day verschieben';
+  }
+
+  @override
+  String planTipFull(int count, String distance) {
+    return 'Ganz schön voll: $count Orte, $distance zu Fuß.';
+  }
+
+  @override
+  String planTipMoveOne(String place, String day) {
+    return '$place auf $day legen';
+  }
+
+  @override
+  String planTipUnbalanced(int count, String day, int otherCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Hier sind nur $count Orte',
+      one: 'Hier ist nur 1 Ort',
+      zero: 'Hier ist nichts geplant',
+    );
+    return '$_temp0, $day hat $otherCount.';
+  }
+
+  @override
+  String planTipBalance(String place) {
+    return '$place übernehmen';
+  }
+
+  @override
+  String planTipLongWalk(String from, String to, int minutes) {
+    return 'Von $from nach $to sind es $minutes Min. zu Fuß.';
+  }
+
+  @override
+  String get planTipReorder => 'Kürzere Reihenfolge';
+
+  @override
+  String planTipQuiet(String place, int minutes) {
+    return 'Ein ruhiger Tag. $place ist $minutes Min. entfernt und noch nicht eingeplant.';
+  }
+
+  @override
+  String planTipQuietEmpty(String place) {
+    return 'Noch nichts geplant. $place von der Wunschliste würde passen.';
+  }
+
+  @override
+  String get planTipAdd => 'Hinzufügen';
+
+  @override
+  String get planTipQuietSearch =>
+      'Ein ruhiger Tag mit einem Ort. Da ist noch Platz für mehr in der Nähe.';
+
+  @override
+  String get planTipSearch => 'Orte suchen';
+
+  @override
+  String planTipUnplanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Ideen von der Wunschliste sind',
+      one: '1 Idee von der Wunschliste ist',
+    );
+    return '$_temp0 noch nicht im Plan.';
+  }
+
+  @override
+  String get planTipPlanIn => 'Einplanen';
+
+  @override
+  String get planAssistantEdit => 'Plan-Einstellungen';
+
+  @override
+  String tripDayStops(int stops) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stops,
+      locale: localeName,
+      other: '$stops Stopps',
+      one: '1 Stopp',
+      zero: 'Keine Stopps',
+    );
+    return '$_temp0';
+  }
 }

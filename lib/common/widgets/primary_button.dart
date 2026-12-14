@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'app_icon.dart';
+import '../../core/constants/sizes.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final bool isLoading;
-  final IconData? icon;
+  final AppIconData? icon;
   final Color? backgroundColor;
   final Color? textColor;
   final double? width;
@@ -28,7 +30,8 @@ class PrimaryButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: backgroundColor,
         foregroundColor: textColor,
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+        padding: const EdgeInsets.symmetric(
+            vertical: AppSizes.space16, horizontal: AppSizes.space24),
       ),
       child: isLoading
           ? SizedBox(
@@ -44,8 +47,8 @@ class PrimaryButton extends StatelessWidget {
               ? Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(icon, size: 20),
-                    const SizedBox(width: 8),
+                    AppIcon(icon!, size: 20),
+                    const SizedBox(width: AppSizes.space8),
                     Text(label),
                   ],
                 )

@@ -6361,6 +6361,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All steps done'**
   String get tripStepsDoneSub;
+
+  /// No description provided for @planAssistantStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String planAssistantStep(int current, int total);
+
+  /// No description provided for @planAssistantNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get planAssistantNext;
+
+  /// No description provided for @planAssistantBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get planAssistantBack;
+
+  /// No description provided for @planAssistantBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Create plan'**
+  String get planAssistantBuild;
+
+  /// No description provided for @planAssistantSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Use defaults'**
+  String get planAssistantSkip;
+
+  /// No description provided for @planQPace.
+  ///
+  /// In en, this message translates to:
+  /// **'How much per day?'**
+  String get planQPace;
+
+  /// No description provided for @planPaceRelaxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed'**
+  String get planPaceRelaxed;
+
+  /// No description provided for @planPaceRelaxedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'2–3 places, lots of time at each'**
+  String get planPaceRelaxedBody;
+
+  /// No description provided for @planPaceBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get planPaceBalanced;
+
+  /// No description provided for @planPaceBalancedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'3–4 places a day'**
+  String get planPaceBalancedBody;
+
+  /// No description provided for @planPacePacked.
+  ///
+  /// In en, this message translates to:
+  /// **'See a lot'**
+  String get planPacePacked;
+
+  /// No description provided for @planPacePackedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'5–6 places, shorter at each'**
+  String get planPacePackedBody;
+
+  /// No description provided for @planQStart.
+  ///
+  /// In en, this message translates to:
+  /// **'When does the day start?'**
+  String get planQStart;
+
+  /// No description provided for @planStartEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Early'**
+  String get planStartEarly;
+
+  /// No description provided for @planStartEarlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'From 9:00'**
+  String get planStartEarlyBody;
+
+  /// No description provided for @planStartNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get planStartNormal;
+
+  /// No description provided for @planStartNormalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'From 10:00'**
+  String get planStartNormalBody;
+
+  /// No description provided for @planStartLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep in'**
+  String get planStartLate;
+
+  /// No description provided for @planStartLateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'From 11:30'**
+  String get planStartLateBody;
+
+  /// No description provided for @planQEdgeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrival and departure day?'**
+  String get planQEdgeDays;
+
+  /// No description provided for @planEdgeFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full days'**
+  String get planEdgeFull;
+
+  /// No description provided for @planEdgeFullBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Full programme from the first to the last day'**
+  String get planEdgeFullBody;
+
+  /// No description provided for @planEdgeHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Half days'**
+  String get planEdgeHalf;
+
+  /// No description provided for @planEdgeHalfBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer places on the first and the last day'**
+  String get planEdgeHalfBody;
+
+  /// No description provided for @planQLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan lunch?'**
+  String get planQLunch;
+
+  /// No description provided for @planLunchYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get planLunchYes;
+
+  /// No description provided for @planLunchYesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A restaurant or café from the wishlist at midday, on the way'**
+  String get planLunchYesBody;
+
+  /// No description provided for @planLunchNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get planLunchNo;
+
+  /// No description provided for @planLunchNoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Food stays spontaneous'**
+  String get planLunchNoBody;
+
+  /// No description provided for @planTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip'**
+  String get planTipTitle;
+
+  /// No description provided for @planTipDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide tip'**
+  String get planTipDismiss;
+
+  /// No description provided for @planTipApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan updated'**
+  String get planTipApplied;
+
+  /// No description provided for @planTipUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get planTipUndo;
+
+  /// No description provided for @planTipClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is closed on {weekday}.'**
+  String planTipClosed(String place, String weekday);
+
+  /// No description provided for @planTipMoveTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to {day}'**
+  String planTipMoveTo(String day);
+
+  /// No description provided for @planTipFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Quite a lot: {count} places, {distance} on foot.'**
+  String planTipFull(int count, String distance);
+
+  /// No description provided for @planTipMoveOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {place} to {day}'**
+  String planTipMoveOne(String place, String day);
+
+  /// No description provided for @planTipUnbalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing planned here} =1{Only 1 place here} other{Only {count} places here}}, {day} has {otherCount}.'**
+  String planTipUnbalanced(int count, String day, int otherCount);
+
+  /// No description provided for @planTipBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {place} over'**
+  String planTipBalance(String place);
+
+  /// No description provided for @planTipLongWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to} is {minutes} min on foot.'**
+  String planTipLongWalk(String from, String to, int minutes);
+
+  /// No description provided for @planTipReorder.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorter order'**
+  String get planTipReorder;
+
+  /// No description provided for @planTipQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet day. {place} is {minutes} min away and not planned yet.'**
+  String planTipQuiet(String place, int minutes);
+
+  /// No description provided for @planTipQuietEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing planned yet. {place} from the wishlist would fit.'**
+  String planTipQuietEmpty(String place);
+
+  /// No description provided for @planTipAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get planTipAdd;
+
+  /// No description provided for @planTipQuietSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet day with one place. There is room for more nearby.'**
+  String get planTipQuietSearch;
+
+  /// No description provided for @planTipSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Find places'**
+  String get planTipSearch;
+
+  /// No description provided for @planTipUnplanned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 idea from the wishlist is} other{{count} ideas from the wishlist are}} not in the plan yet.'**
+  String planTipUnplanned(int count);
+
+  /// No description provided for @planTipPlanIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to plan'**
+  String get planTipPlanIn;
+
+  /// No description provided for @planAssistantEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan settings'**
+  String get planAssistantEdit;
+
+  /// No description provided for @tripDayStops.
+  ///
+  /// In en, this message translates to:
+  /// **'{stops, plural, =0{No stops} =1{1 stop} other{{stops} stops}}'**
+  String tripDayStops(int stops);
 }
 
 class _AppLocalizationsDelegate

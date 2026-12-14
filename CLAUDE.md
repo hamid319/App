@@ -137,6 +137,8 @@ Env.googlePlacesApiKey  // from .env via flutter_dotenv; .env is NOT bundled, so
                        push Cloud Functions in functions/push.js: match, member joined, expense, album note/photos)
 /inviteCodes/{code}    groupId, createdAt, title, cityName, ownerName (get only, no list; written by the owner)
 /groups/{groupId}      members: string[], invite.code: string, tripPlan
+                       (tripPlan: days [{placeIds}] ≤14, updatedAt, prefs? {pace relaxed|balanced|packed,
+                       start early|normal|late, halfEdgeDays, lunch}: the plan assistant's answers, shared by the group)
   /ideas/{id}          wishlist entries (placeId?, title, addedBy, likedBy, source)
   /swipes/{uid}        votes: map<placeId, 0 nope|1 like|2 super-like>, veto: placeId?
                        (the trip's swipe deck, always open; matches are derived in
@@ -216,6 +218,8 @@ Not started or open:
 - Release: trademark check (bundle id `com.hozanstudio.outwego`, Apple Developer account and Play Console account "Hozan Studio" exist)
 
 ## House rules (read before changing anything)
+- **Design:** follow `docs/design-system.md` (spacing, radii, colours, toasts,
+  icons). Messages go through `context.toast(...)`, never a hand-made `SnackBar`.
 - **Line endings:** many Dart files use CRLF. Keep them (check with
   `file <path>`); never commit line-ending-only changes.
 - **`dart format` only the files you changed.** Running it on a folder
@@ -224,6 +228,12 @@ Not started or open:
   `Runner.xcscheme` (local signing), `.claude/settings.local.json`,
   `.mcp.json`, `build`, files ending in ` 2` (iCloud duplicates),
   `docs/data-and-cost-strategy.md` (only if asked).
+- **Exception for `project.pbxproj`** (owner's OK, 2026-12-14): project
+  changes everyone needs (e.g. a new resource file) may be committed, but
+  only those lines, never the local signing ones. Build the staged version
+  from `HEAD` and stage it without touching the working copy:
+  `git show HEAD:<path> > tmp`, edit `tmp`, then
+  `git update-index --cacheinfo 100644,$(git hash-object -w tmp),<path>`.
 - **Never print secret values:** the Mapbox token (`ios/Flutter/Secrets.xcconfig`,
   `android/local.properties`), `tools/city-import/.env` (R2 keys), `.env`.
   Refer to them by name only.

@@ -12,6 +12,8 @@ import '../../auth/logic/auth_controller.dart';
 import '../data/receipt_scan_repository.dart';
 import '../logic/trip_controller.dart';
 import '../widgets/trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// The payer checks a scanned receipt before saving it: names, amounts,
 /// which lines everyone shares, the tip, who paid and who was there. With
@@ -316,7 +318,7 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
         InsetGroup(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16),
               child: TextField(
                 controller: _title,
                 maxLength: 80,
@@ -333,11 +335,11 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSizes.space12),
         // "For all" only matters when others take their own lines.
         if (!widget.group.isSolo) ...[
           Text(l10n.receiptForAllHint, style: muted),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.space8),
         ],
         InsetGroup(
           children: [
@@ -345,7 +347,8 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
               InkWell(
                 onTap: () => _editLine(line),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+                  padding: const EdgeInsets.fromLTRB(AppSizes.space16,
+                      AppSizes.space8, AppSizes.space8, AppSizes.space8),
                   child: Row(
                     children: [
                       Expanded(
@@ -360,10 +363,10 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
                           ],
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: AppSizes.space8),
                       Text(_money(line.amount), style: text.bodyLarge),
                       if (!widget.group.isSolo) ...[
-                        const SizedBox(width: 8),
+                        const SizedBox(width: AppSizes.space8),
                         FilterChip(
                           label: Text(l10n.receiptForAll),
                           selected: line.forAll,
@@ -375,17 +378,17 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
                 ),
               ),
             ListTile(
-              leading: const Icon(Icons.add_rounded),
+              leading: const AppIcon(AppIcons.add),
               title: Text(l10n.receiptAddLine),
               onTap: () => _editLine(),
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSizes.space12),
         InsetGroup(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16),
               child: Row(
                 children: [
                   Expanded(child: Text(l10n.receiptTip, style: text.bodyLarge)),
@@ -411,7 +414,8 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+              padding: const EdgeInsets.fromLTRB(AppSizes.space16,
+                  AppSizes.space12, AppSizes.space16, AppSizes.space12),
               child: Row(
                 children: [
                   Expanded(
@@ -424,20 +428,21 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
           ],
         ),
         if (mismatch) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.space8),
           Text(
             l10n.receiptMismatch(_money(sum), _money(printed)),
             style: text.bodyMedium?.copyWith(color: scheme.error),
           ),
         ],
         if (_foreign) ...[
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           Text(l10n.receiptForeignTitle(_currency, _money(sum)), style: muted),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.space8),
           InsetGroup(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: AppSizes.space16),
                 child: TextField(
                   controller: _euros,
                   keyboardType:
@@ -456,12 +461,12 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
           ),
         ],
         if (!widget.group.isSolo) ...[
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           Text(l10n.tripExpensePaidBy, style: muted),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.space8),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AppSizes.space8,
+            runSpacing: AppSizes.space8,
             children: [
               for (final (i, m) in members.indexed)
                 ChoiceChip(
@@ -471,12 +476,12 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
                 ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           Text(l10n.tripExpenseSplitWith, style: muted),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.space8),
           Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AppSizes.space8,
+            runSpacing: AppSizes.space8,
             children: [
               for (final (i, m) in members.indexed)
                 FilterChip(
@@ -489,13 +494,13 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
           ),
         ],
         if (_error != null) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.space12),
           Text(_error!, style: text.bodyMedium?.copyWith(color: scheme.error)),
         ],
-        const SizedBox(height: 20),
+        const SizedBox(height: AppSizes.space24),
         FloatingPrimaryButton(
           label: widget.expense == null ? l10n.tripAddExpense : l10n.save,
-          icon: Icons.check_rounded,
+          icon: AppIcons.check,
           onPressed: _save,
         ),
       ],

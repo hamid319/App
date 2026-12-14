@@ -12,7 +12,6 @@ import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/error_view.dart';
 import '../../../common/widgets/member_avatar.dart';
 import '../../../core/errors/user_message.dart';
-import '../../../common/widgets/duck_moment.dart';
 import '../../../l10n/l10n.dart';
 import '../../auth/logic/auth_controller.dart';
 import '../logic/trip_controller.dart';
@@ -21,6 +20,9 @@ import '../widgets/journal_photos.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_ui.dart';
 import '../../../app/theme.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
+import '../../../common/widgets/empty_state.dart';
 
 /// The trip album: everyone's photos as one grid per trip day, notes
 /// below them. Anyone on the trip can save any photo to their phone.
@@ -81,7 +83,7 @@ class JournalScreen extends ConsumerWidget {
                                 Theme.of(context).colorScheme.surface,
                             shape: const StadiumBorder(),
                           ),
-                          icon: const Icon(Icons.edit_note_rounded),
+                          icon: const AppIcon(AppIcons.editNote),
                           onPressed: () =>
                               showJournalEntrySheet(context, group),
                           label: Text(l10n.albumAddNote,
@@ -89,11 +91,11 @@ class JournalScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: AppSizes.space12),
                     Expanded(
                       child: FloatingPrimaryButton(
                         label: l10n.journalAddShort,
-                        icon: Icons.add_photo_alternate_outlined,
+                        icon: AppIcons.addPhoto,
                         onPressed: () => _addPhotos(context, ref, group),
                       ),
                     ),
@@ -139,7 +141,8 @@ Future<void> _addPhotos(
         shrinkWrap: true,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+            padding: const EdgeInsets.fromLTRB(AppSizes.space16,
+                AppSizes.space16, AppSizes.space16, AppSizes.space8),
             child: Text(l10n.albumWhichDay,
                 style: Theme.of(context).textTheme.titleMedium),
           ),
@@ -149,7 +152,7 @@ Future<void> _addPhotos(
                   i + 1, DateFormat.MMMMEEEEd(locale).format(d))),
               onTap: () => Navigator.pop(context, d),
             ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.space12),
         ],
       ),
     );
@@ -207,21 +210,21 @@ class _JournalBody extends ConsumerWidget {
             if (canRecap)
               IconButton(
                 tooltip: l10n.journalOpenRecap,
-                icon: const Icon(Icons.auto_awesome_outlined),
+                icon: const AppIcon(AppIcons.sparkle),
                 onPressed: () => context.push('/trip/${group.groupId}/recap'),
               ),
             if (photos > 0)
               Builder(
                 builder: (context) => IconButton(
                   tooltip: l10n.albumSaveAll,
-                  icon: Icon(Icons.adaptive.share),
+                  icon: AppIcon(AppIcons.share),
                   onPressed: () => shareJournalPhotos(
                       context, [for (final e in entries) ...e.photos]),
                 ),
               ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         // Which part of the trip this is; the trip page leads here.
         Text(
           l10n.tripTabJournal,
@@ -230,32 +233,22 @@ class _JournalBody extends ConsumerWidget {
           style: text.headlineMedium,
         ),
         if (ref.watch(albumUploadProvider)[group.groupId] case final up?) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.space12),
           Text(l10n.journalUploading(up.done + 1, up.total),
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSizes.space8),
           LinearProgressIndicator(value: up.done / up.total),
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         if (entries.isEmpty)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 32, 16, 0),
-            child: Column(
-              children: [
-                const DuckMoment(mood: DuckMood.idle, size: 130),
-                const SizedBox(height: 12),
-                Text(l10n.journalEmptyTitle,
-                    textAlign: TextAlign.center, style: text.titleLarge),
-                const SizedBox(height: 6),
-                Text(
-                  group.isSolo
-                      ? l10n.journalEmptyBodySolo
-                      : l10n.journalEmptyBody,
-                  textAlign: TextAlign.center,
-                  style:
-                      text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-              ],
+            padding: const EdgeInsets.fromLTRB(
+                AppSizes.space16, AppSizes.space32, AppSizes.space16, 0),
+            child: EmptyState(
+              title: l10n.journalEmptyTitle,
+              body: group.isSolo
+                  ? l10n.journalEmptyBodySolo
+                  : l10n.journalEmptyBody,
             ),
           )
         else ...[
@@ -270,9 +263,10 @@ class _JournalBody extends ConsumerWidget {
             ),
           ),
           for (final day in days) ...[
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSizes.space24),
             Padding(
-              padding: const EdgeInsets.only(left: 4, bottom: 8),
+              padding: const EdgeInsets.only(
+                  left: AppSizes.space4, bottom: AppSizes.space8),
               child: Text(
                 _dayLabel(l10n, day, locale).toUpperCase(),
                 style: text.labelSmall?.copyWith(
@@ -285,7 +279,7 @@ class _JournalBody extends ConsumerWidget {
             _DayPhotos(group: group, uid: uid, entries: day.entries),
             for (final entry in day.entries)
               if (entry.text.isNotEmpty) ...[
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSizes.space12),
                 _EntryCard(group: group, uid: uid, entry: entry),
               ],
           ],
@@ -361,7 +355,7 @@ class _DayPhotos extends ConsumerWidget {
               builder: (button) => IconButton(
                 tooltip: l10n.albumSave,
                 color: Colors.white,
-                icon: Icon(Icons.adaptive.share),
+                icon: AppIcon(AppIcons.share),
                 onPressed: () => shareJournalPhotos(button, [photos[i]]),
               ),
             ),
@@ -369,20 +363,22 @@ class _DayPhotos extends ConsumerWidget {
               IconButton(
                 tooltip: l10n.delete,
                 color: Colors.white,
-                icon: const Icon(Icons.delete_outline_rounded),
+                icon: const AppIcon(AppIcons.delete),
                 onPressed: () => delete(viewer, items[i].entry),
               ),
           ],
         );
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppSizes.radiusMd),
       child: GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         padding: EdgeInsets.zero,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3, mainAxisSpacing: 2, crossAxisSpacing: 2),
+            crossAxisCount: 3,
+            mainAxisSpacing: AppSizes.space2,
+            crossAxisSpacing: AppSizes.space2),
         itemCount: items.length,
         itemBuilder: (context, i) => Semantics(
           button: true,
@@ -466,14 +462,15 @@ class _EntryCard extends ConsumerWidget {
     }
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AppSizes.radiusMd),
       child: ColoredBox(
         color: scheme.surface,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(16, 12, mine ? 4 : 16, 10),
+              padding: EdgeInsets.fromLTRB(AppSizes.space16, AppSizes.space12,
+                  mine ? AppSizes.space4 : AppSizes.space16, AppSizes.space12),
               child: Row(
                 children: [
                   MemberAvatar(
@@ -481,7 +478,7 @@ class _EntryCard extends ConsumerWidget {
                     name: memberName(ref, entry.authorUid, name),
                     size: 36,
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AppSizes.space12),
                   Expanded(
                     child: Text(meta,
                         maxLines: 1,
@@ -492,7 +489,7 @@ class _EntryCard extends ConsumerWidget {
                   if (mine)
                     PopupMenuButton<_EntryAction>(
                       tooltip: l10n.journalEntryOptions,
-                      icon: const Icon(Icons.more_horiz_rounded),
+                      icon: const AppIcon(AppIcons.more),
                       onSelected: onAction,
                       itemBuilder: (_) => [
                         PopupMenuItem(
@@ -511,11 +508,12 @@ class _EntryCard extends ConsumerWidget {
             ),
             if (entry.text.isNotEmpty)
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                padding: const EdgeInsets.fromLTRB(AppSizes.space16,
+                    AppSizes.space12, AppSizes.space16, AppSizes.space16),
                 child: Text(entry.text, style: text.bodyLarge),
               )
             else
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSizes.space4),
           ],
         ),
       ),

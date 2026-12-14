@@ -7,6 +7,7 @@ import '../../../common/widgets/ticket.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/discover_preferences_controller.dart';
+import '../../../common/widgets/app_icon.dart';
 
 String interestLabel(AppLocalizations l10n, Interest interest) =>
     switch (interest) {
@@ -21,16 +22,16 @@ String interestLabel(AppLocalizations l10n, Interest interest) =>
       Interest.shopping => l10n.interestShopping,
     };
 
-IconData interestIcon(Interest interest) => switch (interest) {
-      Interest.culture => Icons.museum_outlined,
-      Interest.nature => Icons.park_outlined,
-      Interest.history => Icons.account_balance_outlined,
-      Interest.beach => Icons.beach_access_outlined,
-      Interest.views => Icons.landscape_outlined,
-      Interest.family => Icons.family_restroom_outlined,
-      Interest.nightlife => Icons.nightlife_outlined,
-      Interest.food => Icons.restaurant_outlined,
-      Interest.shopping => Icons.shopping_bag_outlined,
+AppIconData interestIcon(Interest interest) => switch (interest) {
+      Interest.culture => AppIcons.museum,
+      Interest.nature => AppIcons.park,
+      Interest.history => AppIcons.bank,
+      Interest.beach => AppIcons.beach,
+      Interest.views => AppIcons.nature,
+      Interest.family => AppIcons.family,
+      Interest.nightlife => AppIcons.nightlife,
+      Interest.food => AppIcons.food,
+      Interest.shopping => AppIcons.shopping,
     };
 
 /// "Nearby" or the chosen city's name in the current language.
@@ -59,19 +60,18 @@ class DiscoverLocationChip extends ConsumerWidget {
           customBorder: const StadiumBorder(),
           onTap: () => showLocationPicker(context, ref),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 6, 8, 6),
+            padding: const EdgeInsets.fromLTRB(AppSizes.space12,
+                AppSizes.space8, AppSizes.space8, AppSizes.space8),
             child: ExcludeSemantics(
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    prefs.city == null
-                        ? Icons.near_me_outlined
-                        : Icons.place_outlined,
+                  AppIcon(
+                    prefs.city == null ? AppIcons.nearMe : AppIcons.place,
                     size: 16,
                     color: scheme.primary,
                   ),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: AppSizes.space4),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 120),
                     child: Text(
@@ -84,7 +84,7 @@ class DiscoverLocationChip extends ConsumerWidget {
                           ?.copyWith(fontWeight: FontWeight.w600),
                     ),
                   ),
-                  Icon(Icons.expand_more,
+                  AppIcon(AppIcons.expand,
                       size: 18, color: scheme.onSurfaceVariant),
                 ],
               ),
@@ -116,8 +116,8 @@ class DiscoverFilterButton extends ConsumerWidget {
       icon: Badge(
         isLabelVisible: active > 0,
         label: Text('$active'),
-        child: Icon(
-          Icons.tune,
+        child: AppIcon(
+          AppIcons.filters,
           size: 20,
           color: active > 0 ? scheme.onPrimary : scheme.primary,
         ),
@@ -192,19 +192,20 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
             ),
             const SizedBox(height: AppSizes.space12),
             Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: AppSizes.space8,
+              runSpacing: AppSizes.space8,
               children: [
                 // The deck shows sights only, so a food filter could never
                 // match there.
-                for (final i in Interest.values.where((i) => i != Interest.food))
+                for (final i
+                    in Interest.values.where((i) => i != Interest.food))
                   Builder(builder: (context) {
                     final on = _interests.contains(i);
                     // The theme tints a selected chip (primarySoft), so
                     // its text is the brand green, not white.
                     final fg = on ? scheme.primary : scheme.onSurface;
                     return FilterChip(
-                      avatar: Icon(interestIcon(i), size: 18, color: fg),
+                      avatar: AppIcon(interestIcon(i), size: 18, color: fg),
                       label: Text(interestLabel(l10n, i)),
                       labelStyle: text.labelLarge?.copyWith(
                         color: fg,

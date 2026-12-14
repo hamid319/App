@@ -10,6 +10,7 @@ import '../features/group/logic/trip_controller.dart';
 import '../l10n/l10n.dart';
 import '../main_providers.dart';
 import 'routes.dart';
+import '../common/widgets/app_toast.dart';
 
 /// Passport check-ins without a tap: while a trip is on, the app checks in
 /// whenever it is opened near the city (if the location is allowed), and
@@ -65,9 +66,10 @@ class _CheckInWatcherState extends ConsumerState<CheckInWatcher> {
             await ref.read(tripActionsProvider.notifier).autoCheckIn(due);
         if (done.isNotEmpty && mounted) {
           unawaited(HapticFeedback.mediumImpact());
-          ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-              content: Text(context.l10n.checkInDone(
-                  done.first.location!.cityNameFor(context.l10n.localeName)))));
+          context.toast(
+              context.l10n.checkInDone(
+                  done.first.location!.cityNameFor(context.l10n.localeName)),
+              tone: ToastTone.success);
         }
       }
       if (!mounted) return;

@@ -28,6 +28,14 @@ import '../widgets/sync_badge.dart';
 import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_ui.dart';
 import '../../../app/theme.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
+import '../../../common/widgets/empty_state.dart';
+import '../../../common/models/trip_plan_prefs.dart';
+import '../../../common/utils/plan_check.dart';
+import '../widgets/plan_assistant_sheet.dart';
+import '../widgets/plan_tip_card.dart';
 
 /// One day of the trip plan on a map: numbered stops joined in walking
 /// order, and a sheet with the day's stops, times and walks.
@@ -52,6 +60,9 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
   /// [GroupModel.tripPlan]'s updatedAt when [_local] was made; once the
   /// stream has a different one, the stream is current again.
   DateTime? _localBase;
+
+  /// Tips hidden in this visit (by [PlanTip.key]).
+  final Set<String> _dismissedTips = {};
 
   void _edit(GroupModel group, TripPlan next) {
     setState(() {
@@ -87,14 +98,15 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
           shrinkWrap: true,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+              padding: const EdgeInsets.fromLTRB(
+                  AppSizes.space24, 0, AppSizes.space24, AppSizes.space8),
               child: Text(title,
                   style: Theme.of(sheetContext).textTheme.titleMedium),
             ),
             for (var d = 0; d < dayCount; d++)
               if (d != except)
                 ListTile(
-                  leading: const Icon(Icons.calendar_today_outlined),
+                  leading: const AppIcon(AppIcons.date),
                   title: Text(_dayLabel(context, group, d)),
                   onTap: () => Navigator.pop(sheetContext, d),
                 ),
@@ -141,6 +153,57 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
     _edit(group, plan.moveToDay(placeId, day));
   }
 
+  /// The most important tip for [day] (or for the whole plan), unless it
+  /// was hidden; null when the plan looks good.
+  Widget? _tipCard(GroupModel group, TripPlan plan, int day,
+      Map<String, PlaceModel> byId, List<String> unplanned) {
+    final dates = tripDays(group.tripStart, group.tripEnd);
+    final tips = checkPlan(
+      plan: plan,
+      places: byId,
+      unplanned: unplanned,
+      dates: dates,
+    ).where((t) => !_dismissedTips.contains(t.key));
+    final tip = tips.where((t) => t.day == day).firstOrNull ??
+        tips.where((t) => t.day < 0).firstOrNull;
+    if (tip == null) return null;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final lang = Localizations.localeOf(context).languageCode;
+    String dayName(int d) => d < dates.length
+        ? DateFormat.EEEE(locale).format(dates[d])
+        : context.l10n.tripDayN(d + 1);
+    final (message, action) = planTipText(
+      context,
+      tip,
+      placeName: (id) => byId[id]?.nameFor(lang) ?? '',
+      dayName: dayName,
+      weekday: dayName,
+      distance: (km) => _distance(context, km),
+    );
+    return PlanTipCard(
+      key: ValueKey(tip.key),
+      message: message,
+      actionLabel: action,
+      onDismiss: () => setState(() => _dismissedTips.add(tip.key)),
+      onAction: () {
+        final fix = tip.fix;
+        if (fix == null) {
+          context.push('/trip/${group.groupId}/search');
+          return;
+        }
+        _edit(group, fix);
+        context.toast(
+          context.l10n.planTipApplied,
+          tone: ToastTone.success,
+          actionLabel: context.l10n.planTipUndo,
+          onAction: () {
+            if (mounted) _edit(group, plan);
+          },
+        );
+      },
+    );
+  }
+
   Future<void> _replan(GroupModel group) async {
     if (!await confirmReplan(context) || !mounted) return;
     await _build(group);
@@ -150,9 +213,17 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
     final l10n = context.l10n;
     final ideas =
         ref.read(tripWishlistProvider(widget.groupId)).value ?? const [];
+    final prefs = await showPlanAssistant(
+      context,
+      initial: group.tripPlan?.prefsOrDefault ?? const TripPlanPrefs(),
+      dayCount: tripDayCount(group.tripStart, group.tripEnd),
+    );
+    if (prefs == null || !mounted) return;
     setState(() => _building = true);
     try {
-      await ref.read(tripActionsProvider.notifier).buildPlan(group, ideas);
+      await ref
+          .read(tripActionsProvider.notifier)
+          .buildPlan(group, ideas, prefs: prefs);
     } catch (e) {
       if (mounted) {
         showTripSnack(context,
@@ -226,8 +297,6 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
             final ideas =
                 ref.watch(tripWishlistProvider(widget.groupId)).value ??
                     const [];
-            final text = Theme.of(context).textTheme;
-            final scheme = Theme.of(context).colorScheme;
             final uid = ref.watch(authControllerProvider).value?.uid ?? '';
             // Not an error: says what will appear here and how to get there.
             return Stack(
@@ -236,20 +305,17 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                   padding: EdgeInsets.fromLTRB(
                       16, MediaQuery.paddingOf(context).top + 72, 16, 40),
                   children: [
-                    if (live) ...[locationBar, const SizedBox(height: 24)],
-                    Icon(Icons.map_outlined, size: 48, color: scheme.primary),
-                    const SizedBox(height: 12),
-                    Text(l10n.tripNoPlanTitle,
-                        textAlign: TextAlign.center, style: text.headlineSmall),
-                    const SizedBox(height: 8),
-                    Text(
-                        group.isSolo
-                            ? l10n.tripMapNoPlanBodySolo
-                            : l10n.tripMapNoPlanBody,
-                        textAlign: TextAlign.center,
-                        style: text.bodyMedium
-                            ?.copyWith(color: scheme.onSurfaceVariant)),
-                    const SizedBox(height: 24),
+                    if (live) ...[
+                      locationBar,
+                      const SizedBox(height: AppSizes.space24)
+                    ],
+                    EmptyState(
+                      title: l10n.tripNoPlanTitle,
+                      body: group.isSolo
+                          ? l10n.tripMapNoPlanBodySolo
+                          : l10n.tripMapNoPlanBody,
+                    ),
+                    const SizedBox(height: AppSizes.space24),
                     TripStepsCard(
                       group: group,
                       uid: uid,
@@ -265,11 +331,23 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
             );
           }
           final day = _day.clamp(0, plan.days.length - 1);
-          final places =
-              ref.watch(tripPlacesProvider(placesKey(plan.allPlaceIds)));
+          // Wishlist places on no day yet, most liked first: the plan
+          // check suggests them for quiet days and free room.
+          final planned = plan.allPlaceIds.toSet();
+          final unplanned = [
+            for (final idea
+                in ref.watch(tripWishlistProvider(widget.groupId)).value ??
+                    const <TripIdea>[])
+              if (idea.placeId case final id? when !planned.contains(id)) id,
+          ].take(_maxUnplannedChecked).toList();
+          final places = ref.watch(tripPlacesProvider(
+              placesKey([...plan.allPlaceIds, ...unplanned])));
           final byId = {
             for (final p in places.value ?? const <PlaceModel>[]) p.id: p,
           };
+          final tipCard = places.isLoading
+              ? null
+              : _tipCard(group, plan, day, byId, unplanned);
           final stops = [
             for (final id in plan.days[day])
               if (byId[id] case final p?) p,
@@ -298,7 +376,8 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                             ? Align(
                                 alignment: const Alignment(0, -0.6),
                                 child: Padding(
-                                  padding: const EdgeInsets.all(32),
+                                  padding:
+                                      const EdgeInsets.all(AppSizes.space32),
                                   child: Text(l10n.mapsNotConfigured,
                                       textAlign: TextAlign.center),
                                 ),
@@ -333,6 +412,8 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
                 onAdd: () => _addStop(group, plan, day),
                 onSwap: () => _swapDay(group, plan, day),
                 onReplan: () => _replan(group),
+                tip: tipCard,
+                prefs: plan.prefsOrDefault,
               ),
             ],
           );
@@ -341,6 +422,10 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
     );
   }
 }
+
+/// Wishlist ideas the plan check looks at for quiet days; more would load
+/// many places for little gain.
+const int _maxUnplannedChecked = 20;
 
 /// Share of the screen the day sheet covers when it opens; the map keeps
 /// its pins, logo and attribution above it.
@@ -362,6 +447,8 @@ class _DayMap extends StatelessWidget {
       people: people,
       numbered: true,
       bottomInset: MediaQuery.sizeOf(context).height * _sheetStart,
+      // Status bar and the floating back button (8 + 44 below the bar).
+      topInset: MediaQuery.paddingOf(context).top + 52,
       onTapPlace: (place) => context.push('/place/${place.id}', extra: place),
     );
   }
@@ -381,6 +468,8 @@ class _DaySheet extends StatelessWidget {
     required this.onAdd,
     required this.onSwap,
     required this.onReplan,
+    this.tip,
+    this.prefs = const TripPlanPrefs(),
   });
 
   final GroupModel group;
@@ -395,6 +484,12 @@ class _DaySheet extends StatelessWidget {
   final VoidCallback onAdd;
   final VoidCallback onSwap;
   final VoidCallback onReplan;
+
+  /// The plan check's tip for this day, shown above the stops.
+  final Widget? tip;
+
+  /// The group's answers: start of the day and time at each stop.
+  final TripPlanPrefs prefs;
 
   @override
   Widget build(BuildContext context) {
@@ -414,7 +509,11 @@ class _DaySheet extends StatelessWidget {
     final walks = [for (final km in legsKm) walkingMinutes(km)];
     final totalKm = legsKm.fold(0.0, (a, b) => a + b);
     final totalWalk = walks.fold(0, (a, b) => a + b);
-    final starts = stopStartMinutes(walks);
+    final starts = stopStartMinutes(
+      walks,
+      startMinute: prefs.start.minute,
+      stayMinutes: prefs.pace.stayMinutes,
+    );
 
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -432,13 +531,16 @@ class _DaySheet extends StatelessWidget {
                         : l10n.tripDayN(day + 1),
                     style: text.headlineSmall,
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSizes.space2),
                   Text(
-                    l10n.tripDaySummary(
-                      stops.length,
-                      _distance(context, totalKm),
-                      totalWalk,
-                    ),
+                    // No walk to show with one stop or none.
+                    stops.length < 2
+                        ? l10n.tripDayStops(stops.length)
+                        : l10n.tripDaySummary(
+                            stops.length,
+                            _distance(context, totalKm),
+                            totalWalk,
+                          ),
                     style: text.bodyMedium
                         ?.copyWith(color: scheme.onSurfaceVariant),
                   ),
@@ -456,29 +558,28 @@ class _DaySheet extends StatelessWidget {
                       stops.isEmpty ? null : () => _openRoute(context, stops),
                   child: SizedBox.square(
                     dimension: 44,
-                    child: Icon(Icons.directions_walk_rounded,
-                        color: scheme.primary),
+                    child: AppIcon(AppIcons.walk, color: scheme.primary),
                   ),
                 ),
               ),
             ),
             PopupMenuButton<VoidCallback>(
               tooltip: l10n.moreOptions,
-              icon: const Icon(Icons.more_horiz_rounded),
+              icon: const AppIcon(AppIcons.more),
               onSelected: (action) => action(),
               itemBuilder: (_) => [
                 if (dayCount > 1)
                   PopupMenuItem(
                     value: onSwap,
                     child: ListTile(
-                      leading: const Icon(Icons.swap_vert_rounded),
+                      leading: const AppIcon(AppIcons.reorder),
                       title: Text(l10n.dayPlanSwapDay),
                     ),
                   ),
                 PopupMenuItem(
                   value: onReplan,
                   child: ListTile(
-                    leading: const Icon(Icons.auto_awesome_rounded),
+                    leading: const AppIcon(AppIcons.sparkle),
                     title: Text(l10n.dayPlanReplan),
                   ),
                 ),
@@ -487,13 +588,13 @@ class _DaySheet extends StatelessWidget {
           ],
         ),
         if (dayCount > 1) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: AppSizes.space16),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
                 for (var d = 0; d < dayCount; d++) ...[
-                  if (d > 0) const SizedBox(width: 8),
+                  if (d > 0) const SizedBox(width: AppSizes.space8),
                   _DayChip(
                     label: d < dates.length
                         ? DateFormat.E(locale).format(dates[d])
@@ -506,15 +607,27 @@ class _DaySheet extends StatelessWidget {
             ),
           ),
         ],
-        const SizedBox(height: 14),
+        const SizedBox(height: AppSizes.space16),
+        AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 250),
+          child: tip == null
+              ? const SizedBox.shrink()
+              : Padding(
+                  key: tip!.key,
+                  padding: const EdgeInsets.only(bottom: AppSizes.space12),
+                  child: tip,
+                ),
+        ),
         if (loading)
           const Padding(
-            padding: EdgeInsets.all(24),
+            padding: EdgeInsets.all(AppSizes.space24),
             child: Center(child: CircularProgressIndicator.adaptive()),
           )
         else if (stops.isEmpty)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
+            padding: const EdgeInsets.symmetric(vertical: AppSizes.space16),
             child: Text(
               l10n.tripDayEmpty,
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
@@ -526,15 +639,15 @@ class _DaySheet extends StatelessWidget {
     final footer = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         TextButton.icon(
           onPressed: loading ? null : onAdd,
-          icon: const Icon(Icons.add_rounded, size: 20),
+          icon: const AppIcon(AppIcons.add, size: 20),
           label: Text(l10n.dayPlanAddStop),
         ),
         if (stops.length > MapsLauncher.maxRouteStops)
           Padding(
-            padding: const EdgeInsets.only(top: 12),
+            padding: const EdgeInsets.only(top: AppSizes.space12),
             child: Text(l10n.dayPlanRouteCapped,
                 style:
                     text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
@@ -564,10 +677,11 @@ class _DaySheet extends StatelessWidget {
               ),
               child: ReorderableListView(
                 scrollController: controller,
-                padding: const EdgeInsets.fromLTRB(16, 0, 8, 24),
+                padding: const EdgeInsets.fromLTRB(
+                    AppSizes.space16, 0, AppSizes.space8, AppSizes.space24),
                 buildDefaultDragHandles: false,
                 header: Padding(
-                  padding: const EdgeInsets.only(right: 8),
+                  padding: const EdgeInsets.only(right: AppSizes.space8),
                   child: header,
                 ),
                 footer: footer,
@@ -608,9 +722,8 @@ class _DaySheet extends StatelessWidget {
       await MapsLauncher.openRoute(
           [for (final p in stops) (lat: p.lat, lng: p.lng)]);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(
-        content: Text(userMessage(e, fallback: l10n.errorOpenMaps, l10n: l10n)),
-      ));
+      messenger.toast(userMessage(e, fallback: l10n.errorOpenMaps, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 }
@@ -642,12 +755,13 @@ class _DayChip extends StatelessWidget {
       button: true,
       child: Material(
         color: selected ? scheme.onSurface : scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppSizes.radiusMd),
         child: InkWell(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppSizes.radiusMd),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSizes.space16, vertical: AppSizes.space8),
             child: Text(
               label,
               style: text.bodyMedium?.copyWith(
@@ -696,7 +810,7 @@ class _StopRow extends StatelessWidget {
     return InkWell(
       onTap: () => context.push('/place/${place.id}', extra: place),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: AppSizes.space4),
         child: Row(
           children: [
             Container(
@@ -713,7 +827,7 @@ class _StopRow extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSizes.space12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -724,7 +838,7 @@ class _StopRow extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: text.titleMedium?.copyWith(fontSize: 16),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSizes.space2),
                   Text(
                     detail,
                     maxLines: 1,
@@ -737,22 +851,22 @@ class _StopRow extends StatelessWidget {
             ),
             PopupMenuButton<VoidCallback>(
               tooltip: l10n.moreOptions,
-              icon:
-                  Icon(Icons.more_vert_rounded, color: scheme.onSurfaceVariant),
+              icon: AppIcon(AppIcons.moreVertical,
+                  color: scheme.onSurfaceVariant),
               onSelected: (action) => action(),
               itemBuilder: (_) => [
                 if (canMove)
                   PopupMenuItem(
                     value: onMove,
                     child: ListTile(
-                      leading: const Icon(Icons.event_repeat_rounded),
+                      leading: const AppIcon(AppIcons.dateRepeat),
                       title: Text(l10n.dayPlanMoveTo),
                     ),
                   ),
                 PopupMenuItem(
                   value: onRemove,
                   child: ListTile(
-                    leading: const Icon(Icons.remove_circle_outline_rounded),
+                    leading: const AppIcon(AppIcons.removeCircle),
                     title: Text(l10n.dayPlanRemove),
                   ),
                 ),
@@ -763,9 +877,8 @@ class _StopRow extends StatelessWidget {
               child: Tooltip(
                 message: l10n.dayPlanDrag,
                 child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Icon(Icons.drag_indicator_rounded,
-                      color: scheme.onSurfaceVariant),
+                  padding: const EdgeInsets.all(AppSizes.space8),
+                  child: AppIcon(AppIcons.drag, color: scheme.onSurfaceVariant),
                 ),
               ),
             ),
@@ -801,18 +914,20 @@ class _AddStopSheet extends ConsumerWidget {
           shrinkWrap: true,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+              padding: const EdgeInsets.fromLTRB(
+                  AppSizes.space24, 0, AppSizes.space24, AppSizes.space8),
               child: Text(l10n.dayPlanAddStop,
                   style: Theme.of(context).textTheme.titleMedium),
             ),
             if (ideas.isEmpty)
               Padding(
-                padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                padding: const EdgeInsets.fromLTRB(AppSizes.space24,
+                    AppSizes.space8, AppSizes.space24, AppSizes.space24),
                 child: Text(l10n.dayPlanAddNone),
               ),
             for (final idea in ideas)
               ListTile(
-                leading: const Icon(Icons.place_outlined),
+                leading: const AppIcon(AppIcons.place),
                 title: Text(byId[idea.placeId]?.nameFor(lang) ??
                     (idea.title.isNotEmpty ? idea.title : '…')),
                 onTap: () => Navigator.pop(context, idea.placeId),

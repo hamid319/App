@@ -13,6 +13,8 @@ import '../../auth/logic/auth_controller.dart';
 import '../logic/review_controller.dart';
 import 'review_sheet.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Reviews on the place detail page: the average (from
 /// [ReviewSummary.minCountForAverage] reviews on), a button to write or
@@ -51,11 +53,9 @@ class PlaceReviewsSection extends ConsumerWidget {
                     _SummaryLine(summary: summary),
                     const SizedBox(height: AppSizes.space12),
                     OutlinedButton.icon(
-                      icon: Icon(signedIn
-                          ? (mine == null
-                              ? Icons.rate_review_outlined
-                              : Icons.edit_outlined)
-                          : Icons.login_rounded),
+                      icon: AppIcon(signedIn
+                          ? (mine == null ? AppIcons.review : AppIcons.edit)
+                          : AppIcons.login),
                       label: Text(!signedIn
                           ? l10n.reviewSignInToWrite
                           : mine == null
@@ -153,12 +153,11 @@ class _ReviewTile extends ConsumerWidget {
     if (!confirmed) return;
     try {
       await ref.read(reviewControllerProvider.notifier).report(review);
-      messenger.showSnackBar(SnackBar(content: Text(l10n.reviewReported)));
+      messenger.toast(l10n.reviewReported, tone: ToastTone.success);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(
-        content:
-            Text(userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n)),
-      ));
+      messenger.toast(
+          userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 
@@ -173,12 +172,11 @@ class _ReviewTile extends ConsumerWidget {
     if (!confirmed) return;
     try {
       await ref.read(reviewControllerProvider.notifier).blockAuthor(review);
-      messenger.showSnackBar(SnackBar(content: Text(l10n.reviewBlocked)));
+      messenger.toast(l10n.reviewBlocked, tone: ToastTone.success);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(
-        content:
-            Text(userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n)),
-      ));
+      messenger.toast(
+          userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 
@@ -252,10 +250,8 @@ class _Stars extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             for (var star = 1; star <= 5; star++)
-              Icon(
-                star <= rating
-                    ? Icons.star_rounded
-                    : Icons.star_outline_rounded,
+              AppIcon(
+                star <= rating ? AppIcons.starFilled : AppIcons.star,
                 size: size,
                 color: star <= rating
                     ? context.swipeColors.gold

@@ -8,6 +8,8 @@ import '../../../common/widgets/member_avatar.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// The flag emoji of a two-letter country code ("GR" → 🇬🇷).
 String countryFlag(String countryCode) {
@@ -40,18 +42,18 @@ class TravelFriendsSection extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 24),
+        const SizedBox(height: AppSizes.space24),
         if (ask) ...[
           _ShareCard(
             city: mine.location.cityNameFor(l10n.localeName),
             onAnswer: (yes) =>
                 ref.read(travelStatusProvider.notifier).setSharing(yes),
           ),
-          if (friends.isNotEmpty) const SizedBox(height: 20),
+          if (friends.isNotEmpty) const SizedBox(height: AppSizes.space24),
         ],
         if (friends.isNotEmpty) ...[
           TripSectionHeader(l10n.travelFriendsTitle),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.space8),
           InsetGroup(
             separatorIndent: 14 + 40 + 12,
             children: [for (final f in friends) _FriendRow(presence: f)],
@@ -76,11 +78,12 @@ class _FriendRow extends ConsumerWidget {
     final city = presence.location.cityNameFor(l10n.localeName);
     final until = DateFormat.MMMd(l10n.localeName).format(presence.until);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.space16, vertical: AppSizes.space12),
       child: Row(
         children: [
           MemberAvatar(id: presence.uid, name: name, size: 40),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSizes.space12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,19 +123,19 @@ class _ShareCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.people_alt_outlined, color: scheme.primary),
-              const SizedBox(width: 10),
+              AppIcon(AppIcons.members, color: scheme.primary),
+              const SizedBox(width: AppSizes.space12),
               Expanded(
                 child: Text(l10n.travelShareTitle, style: text.titleMedium),
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSizes.space8),
           Text(
             l10n.travelShareBody(city),
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.space12),
           Row(
             children: [
               Expanded(
@@ -141,7 +144,7 @@ class _ShareCard extends StatelessWidget {
                   child: Text(l10n.travelShareNo),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSizes.space8),
               Expanded(
                 child: FilledButton(
                   onPressed: () => onAnswer(true),

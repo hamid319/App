@@ -6,6 +6,8 @@ import '../../../core/constants/sizes.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../core/services/link_launcher.dart';
 import '../../../l10n/l10n.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 String _authorOf(AppLocalizations l10n, PhotoCredit credit) =>
     credit.author ?? l10n.photoCreditUnknownAuthor;
@@ -40,13 +42,14 @@ class PhotoCreditChip extends StatelessWidget {
         child: InkWell(
           onTap: () => showPhotoCredits(context, credits),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSizes.space12, vertical: AppSizes.space4),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.copyright_rounded,
+                const AppIcon(AppIcons.copyright,
                     size: 13, color: Colors.white),
-                const SizedBox(width: 5),
+                const SizedBox(width: AppSizes.space4),
                 Flexible(
                   child: ExcludeSemantics(
                     child: Text(
@@ -79,12 +82,8 @@ Future<void> showPhotoCredits(BuildContext context, List<PhotoCredit> credits) {
     try {
       await LinkLauncher.open(url);
     } catch (e) {
-      messenger.showSnackBar(
-        SnackBar(
-          content:
-              Text(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n)),
-        ),
-      );
+      messenger.toast(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 
@@ -183,7 +182,7 @@ class _CreditLink extends StatelessWidget {
       onTap: () => onOpen(link),
       borderRadius: BorderRadius.circular(AppSizes.radiusXs),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
+        padding: const EdgeInsets.symmetric(vertical: AppSizes.space2),
         child: Text(
           label,
           style: base?.copyWith(

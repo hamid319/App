@@ -244,6 +244,20 @@ describe('groups', () => {
       }));
     }
   });
+  test('day plans may carry the plan assistant answers, nothing else', async () => {
+    const ref = doc(db('bob'), 'groups/g1');
+    const plan = (prefs) => ({
+      tripPlan: { days: [{ placeIds: ['p1'] }], updatedAt: serverTimestamp(), prefs },
+    });
+    await assertSucceeds(updateDoc(ref, plan({
+      pace: 'relaxed', start: 'late', halfEdgeDays: true, lunch: false,
+    })));
+    await assertSucceeds(updateDoc(ref, plan({ pace: 'packed' })));
+    await assertFails(updateDoc(ref, plan({ pace: 'marathon' })));
+    await assertFails(updateDoc(ref, plan({ start: 'noon' })));
+    await assertFails(updateDoc(ref, plan({ lunch: 'yes' })));
+    await assertFails(updateDoc(ref, plan({ pace: 'balanced', note: 'x' })));
+  });
   test('invite codes cannot be listed', () =>
     assertFails(getDocs(collection(db('carol'), 'inviteCodes'))));
 });

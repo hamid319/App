@@ -12,6 +12,8 @@ import '../../auth/logic/auth_controller.dart';
 import '../logic/trip_controller.dart';
 import '../widgets/expense_sheet.dart';
 import '../widgets/trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// A scanned receipt: every member ticks what they had; lines for all,
 /// lines nobody took and the tip are shared by all participants.
@@ -48,13 +50,13 @@ class ReceiptScreen extends ConsumerWidget {
           if (mine) ...[
             IconButton(
               tooltip: l10n.tripEditExpense,
-              icon: const Icon(Icons.edit_outlined),
+              icon: const AppIcon(AppIcons.edit),
               onPressed: () =>
                   context.push('/trip/$groupId/costs/receipt/$expenseId/edit'),
             ),
             IconButton(
               tooltip: l10n.delete,
-              icon: const Icon(Icons.delete_outline_rounded),
+              icon: const AppIcon(AppIcons.delete),
               onPressed: () async {
                 if (!await confirmDeleteExpense(context, expense) ||
                     !context.mounted) {
@@ -117,20 +119,20 @@ class _ReceiptBody extends ConsumerWidget {
       children: [
         TripCard(
           radius: 20,
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(AppSizes.space16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
                   canClaim && !solo ? l10n.receiptYourShare : l10n.receiptTotal,
                   style: muted),
-              const SizedBox(height: 2),
+              const SizedBox(height: AppSizes.space2),
               Text(
                 money(
                     canClaim && !solo ? shares[uid] ?? 0 : expense.amountCents),
                 style: text.displaySmall?.copyWith(fontSize: 40),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: AppSizes.space8),
               Text(
                 [
                   '${l10n.receiptTotal} ${money(expense.amountCents)}',
@@ -139,16 +141,16 @@ class _ReceiptBody extends ConsumerWidget {
                 style: muted,
               ),
               if (!canClaim) ...[
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSizes.space8),
                 Text(l10n.receiptNotParticipant, style: muted),
               ],
             ],
           ),
         ),
         if (solo) ...[
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSizes.space24),
           Text(l10n.receiptItemsSolo, style: text.titleLarge),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.space8),
           InsetGroup(
             children: [
               for (final item in expense.items)
@@ -163,7 +165,7 @@ class _ReceiptBody extends ConsumerWidget {
           ),
         ],
         if (!solo && toClaim.isNotEmpty) ...[
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSizes.space24),
           Row(
             children: [
               Expanded(
@@ -171,7 +173,7 @@ class _ReceiptBody extends ConsumerWidget {
               Text(l10n.receiptOpenLines(open), style: muted),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.space8),
           InsetGroup(
             separatorIndent: 56,
             children: [
@@ -199,9 +201,9 @@ class _ReceiptBody extends ConsumerWidget {
           ),
         ],
         if (!solo && (forAll.isNotEmpty || expense.tipCents > 0)) ...[
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSizes.space24),
           Text(l10n.receiptSharedByAll, style: text.titleLarge),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.space8),
           InsetGroup(
             children: [
               for (final item in forAll)
@@ -216,13 +218,12 @@ class _ReceiptBody extends ConsumerWidget {
           ),
         ],
         if (!solo) ...[
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.info_outline_rounded,
-                  size: 18, color: scheme.onSurfaceVariant),
-              const SizedBox(width: 8),
+              AppIcon(AppIcons.info, size: 18, color: scheme.onSurfaceVariant),
+              const SizedBox(width: AppSizes.space8),
               Expanded(child: Text(l10n.receiptUnclaimedNote, style: muted)),
             ],
           ),
@@ -261,14 +262,15 @@ class _ClaimRow extends StatelessWidget {
     return InkWell(
       onTap: enabled ? () => onChanged(!mine) : null,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(4, 6, 14, 6),
+        padding: const EdgeInsets.fromLTRB(AppSizes.space4, AppSizes.space8,
+            AppSizes.space16, AppSizes.space8),
         child: Row(
           children: [
             Checkbox(
               value: mine,
               onChanged: enabled ? (v) => onChanged(v ?? false) : null,
             ),
-            const SizedBox(width: 4),
+            const SizedBox(width: AppSizes.space4),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -283,7 +285,7 @@ class _ClaimRow extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSizes.space8),
             Text(money(item.amountCents), style: text.bodyLarge),
           ],
         ),
@@ -304,7 +306,8 @@ class _PlainRow extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.space16, vertical: AppSizes.space12),
       child: Row(
         children: [
           Expanded(

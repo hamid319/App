@@ -16,6 +16,9 @@ import '../logic/group_controller.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// iOS-style building blocks of the trip screens: inset groups, section
 /// headers, the floating primary pill, glass buttons over photos.
@@ -74,7 +77,8 @@ class TripCard extends StatelessWidget {
   const TripCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.fromLTRB(16, 14, 16, 14),
+    this.padding = const EdgeInsets.fromLTRB(
+        AppSizes.space16, AppSizes.space16, AppSizes.space16, AppSizes.space16),
     this.radius = 16,
   });
 
@@ -107,10 +111,11 @@ class TripTag extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = context.isDarkTabPage;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.space12, vertical: AppSizes.space4),
       decoration: BoxDecoration(
         color: dark ? tone.darkFill : tone.fill,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppSizes.radiusXs),
       ),
       child: Text(
         label.toUpperCase(),
@@ -136,28 +141,27 @@ class TripSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    // Sits on the page, not on a card.
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Row(
-        children: [
-          Expanded(
-              child: Text(title,
-                  style: text.titleLarge?.copyWith(color: context.onBg))),
-          if (action != null)
-            InkWell(
-              borderRadius: BorderRadius.circular(8),
-              onTap: onAction,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-                child: Text(
-                  action!,
-                  style: text.labelLarge?.copyWith(color: context.pageTint),
-                ),
+    // Sits on the page, not on a card; starts on the same edge as the
+    // content below it.
+    return Row(
+      children: [
+        Expanded(
+            child: Text(title,
+                style: text.titleLarge?.copyWith(color: context.onBg))),
+        if (action != null)
+          InkWell(
+            borderRadius: BorderRadius.circular(AppSizes.radiusXs),
+            onTap: onAction,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSizes.space4, vertical: AppSizes.space8),
+              child: Text(
+                action!,
+                style: text.labelLarge?.copyWith(color: context.pageTint),
               ),
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }
@@ -175,7 +179,7 @@ class FloatingPrimaryButton extends StatelessWidget {
 
   final String label;
   final VoidCallback? onPressed;
-  final IconData? icon;
+  final AppIconData? icon;
   final bool loading;
 
   @override
@@ -212,7 +216,7 @@ class FloatingPrimaryButton extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (icon != null) ...[
-                      Icon(icon, size: 20),
+                      AppIcon(icon!, size: 20),
                       const SizedBox(width: 8),
                     ],
                     Flexible(
@@ -264,7 +268,8 @@ class BottomFloat extends StatelessWidget {
           ),
           SafeArea(
             top: false,
-            minimum: const EdgeInsets.fromLTRB(16, 28, 16, 16),
+            minimum: const EdgeInsets.fromLTRB(AppSizes.space16,
+                AppSizes.space24, AppSizes.space16, AppSizes.space16),
             child: button,
           ),
         ],
@@ -284,7 +289,7 @@ class GlassButton extends StatelessWidget {
     this.opacity = 0.75,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String tooltip;
   final VoidCallback onTap;
   final String? label;
@@ -298,7 +303,7 @@ class GlassButton extends StatelessWidget {
       button: true,
       label: tooltip,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(AppSizes.radiusLg),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Material(
@@ -315,7 +320,7 @@ class GlassButton extends StatelessWidget {
                     children: [
                       SizedBox(
                         width: label == null ? 44 : null,
-                        child: Icon(icon, size: 20, color: scheme.onSurface),
+                        child: AppIcon(icon, size: 20, color: scheme.onSurface),
                       ),
                       if (label != null) ...[
                         const SizedBox(width: 6),
@@ -364,12 +369,12 @@ class TripSegmentedControl extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     return Container(
-      padding: const EdgeInsets.all(2),
+      padding: const EdgeInsets.all(AppSizes.space2),
       decoration: BoxDecoration(
         // A tint, not a fixed colour: the track shows on the sheet and on
         // the page background alike.
         color: scheme.onSurface.withValues(alpha: 0.07),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppSizes.radiusSm),
       ),
       child: Row(
         children: [
@@ -384,11 +389,13 @@ class TripSegmentedControl extends StatelessWidget {
                   onTap: () => onSelected(i),
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 180),
-                    padding: const EdgeInsets.symmetric(vertical: 7),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: AppSizes.space8),
                     decoration: i == selected
                         ? BoxDecoration(
                             color: scheme.surface,
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius:
+                                BorderRadius.circular(AppSizes.radiusXs),
                             boxShadow: const [
                               BoxShadow(
                                 color: Color(0x1A000000),
@@ -419,7 +426,7 @@ class TripSegmentedControl extends StatelessWidget {
                           ),
                         ),
                         if (segment.badge != null) ...[
-                          const SizedBox(width: 3),
+                          const SizedBox(width: AppSizes.space4),
                           Text(
                             segment.badge!,
                             style: text.labelSmall?.copyWith(
@@ -472,7 +479,7 @@ class TripCover extends ConsumerWidget {
         ),
       ),
       child: Center(
-        child: Icon(Icons.luggage_rounded,
+        child: AppIcon(AppIcons.trips,
             size: 48, color: scheme.onPrimary.withValues(alpha: 0.9)),
       ),
     );
@@ -534,7 +541,8 @@ class SheetGrabber extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Container(
-        margin: const EdgeInsets.only(top: 8, bottom: 8),
+        margin: const EdgeInsets.only(
+            top: AppSizes.space8, bottom: AppSizes.space8),
         width: 36,
         height: 5,
         decoration: BoxDecoration(
@@ -546,13 +554,9 @@ class SheetGrabber extends StatelessWidget {
   }
 }
 
-/// Shows a snackbar with [message].
+/// Shows a toast with [message].
 void showTripSnack(BuildContext context, String message, {bool error = false}) {
-  final scheme = Theme.of(context).colorScheme;
-  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-    content: Text(message),
-    backgroundColor: error ? scheme.error : null,
-  ));
+  context.toast(message, tone: error ? ToastTone.error : ToastTone.info);
 }
 
 /// Starts a trip write without waiting for the server. Firestore applies
@@ -566,13 +570,10 @@ void runTripWrite(
 }) {
   final messenger = ScaffoldMessenger.maybeOf(context);
   final l10n = context.l10n;
-  final errorColor = Theme.of(context).colorScheme.error;
   Future.sync(write).then<void>((_) {}, onError: (Object e) {
     onError?.call();
-    messenger?.showSnackBar(SnackBar(
-      content: Text(userMessage(e, fallback: l10n.errorGeneric, l10n: l10n)),
-      backgroundColor: errorColor,
-    ));
+    messenger?.toast(userMessage(e, fallback: l10n.errorGeneric, l10n: l10n),
+        tone: ToastTone.error);
   });
 }
 

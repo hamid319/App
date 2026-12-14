@@ -10,6 +10,7 @@ import 'ticket.dart';
 import '../../core/constants/sizes.dart';
 import '../../core/constants/typography.dart';
 import '../../l10n/l10n.dart';
+import 'app_icon.dart';
 
 /// The swipe stack used by Discover (solo) and the trip's group deck: the
 /// current card on top, the next place's photo waiting behind it, LIKE /
@@ -262,7 +263,7 @@ class _SwipeDeckState extends State<SwipeDeck>
               if (widget.onUndo != null) ...[
                 InkActionButton(
                   size: 46,
-                  icon: Icons.undo_rounded,
+                  icon: AppIcons.undo,
                   fill: colors.gold,
                   iconColor: _onGold,
                   tooltip: l10n.undo,
@@ -273,7 +274,7 @@ class _SwipeDeckState extends State<SwipeDeck>
               ],
               InkActionButton(
                 size: 64,
-                icon: Icons.close_rounded,
+                icon: AppIcons.close,
                 iconColor: colors.nope,
                 tooltip: l10n.skip,
                 onPressed: () => _buttonSwipe(toRight: false),
@@ -282,7 +283,7 @@ class _SwipeDeckState extends State<SwipeDeck>
               if (widget.onSuperLike != null) ...[
                 InkActionButton(
                   size: 52,
-                  icon: Icons.star_rounded,
+                  icon: AppIcons.starFilled,
                   fill: colors.gold,
                   iconColor: _onGold,
                   tooltip: l10n.superLike,
@@ -292,7 +293,7 @@ class _SwipeDeckState extends State<SwipeDeck>
               ],
               InkActionButton(
                 size: 64,
-                icon: Icons.favorite_rounded,
+                icon: AppIcons.heartFilled,
                 fill: colors.like,
                 iconColor: Theme.of(context).colorScheme.onPrimary,
                 tooltip: l10n.like,
@@ -301,7 +302,7 @@ class _SwipeDeckState extends State<SwipeDeck>
               const SizedBox(width: AppSizes.space16),
               InkActionButton(
                 size: 46,
-                icon: Icons.info_outline_rounded,
+                icon: AppIcons.info,
                 tooltip: l10n.details,
                 onPressed: widget.onDetail,
               ),

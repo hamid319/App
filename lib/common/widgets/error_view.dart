@@ -1,31 +1,33 @@
 import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import 'ticket.dart';
+import 'app_icon.dart';
+import '../../core/constants/sizes.dart';
 
 class ErrorView extends StatelessWidget {
   final String message;
   final String? title;
   final VoidCallback? onRetry;
-  final IconData icon;
+  final AppIconData icon;
 
   const ErrorView({
     super.key,
     required this.message,
     this.title,
     this.onRetry,
-    this.icon = Icons.error_outline_rounded,
+    this.icon = AppIcons.error,
   });
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24.0),
+        padding: const EdgeInsets.all(AppSizes.space24),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconBadge(icon: icon),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSizes.space24),
             if (title != null) ...[
               Text(
                 title!,
@@ -34,7 +36,7 @@ class ErrorView extends StatelessWidget {
                     ),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.space8),
             ],
             Text(
               message,
@@ -44,11 +46,11 @@ class ErrorView extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             if (onRetry != null) ...[
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSizes.space24),
               // Outlined, so a screen's own orange action stays the only one.
               OutlinedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh_rounded),
+                icon: const AppIcon(AppIcons.refresh),
                 label: Text(context.l10n.retry),
               ),
             ],

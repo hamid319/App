@@ -21,6 +21,7 @@ import '../widgets/interest_chips.dart';
 import '../../../core/services/location_service.dart';
 import '../widgets/location_needed.dart';
 import '../widgets/place_ticket_tile.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Width and height of a slider ticket.
 const double _tileWidth = 160;
@@ -51,7 +52,7 @@ class HomeScreen extends ConsumerWidget {
         actions: [
           IconButton(
             tooltip: context.l10n.placeSearchTooltip,
-            icon: const Icon(Icons.search),
+            icon: const AppIcon(AppIcons.search),
             onPressed: () => context.push('/search'),
           ),
           const DiscoverLocationChip(),
@@ -216,7 +217,7 @@ class _StartSwipingTicket extends ConsumerWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.swipe_rounded, color: onAccent, size: 20),
+                    AppIcon(AppIcons.swipe, color: onAccent, size: 20),
                     const SizedBox(width: AppSizes.space8),
                     Expanded(
                       child: Text(
@@ -229,7 +230,7 @@ class _StartSwipingTicket extends ConsumerWidget {
                             ?.copyWith(color: onAccent),
                       ),
                     ),
-                    Icon(Icons.arrow_forward_rounded, color: onAccent),
+                    AppIcon(AppIcons.arrowForward, color: onAccent),
                   ],
                 ),
               ),
@@ -381,7 +382,7 @@ class _VenuesComingSoon extends StatelessWidget {
         child: Row(
           children: [
             const IconBadge(
-              icon: Icons.local_bar_rounded,
+              icon: AppIcons.bar,
               tone: ChipTone.gold,
               size: 56,
             ),
@@ -427,7 +428,7 @@ class _NoPlaces extends ConsumerWidget {
       ),
       child: Column(
         children: [
-          const IconBadge(icon: Icons.travel_explore, tone: ChipTone.sky),
+          const IconBadge(icon: AppIcons.travelExplore, tone: ChipTone.sky),
           const SizedBox(height: AppSizes.space16),
           Text(
             l10n.emptyNoPlacesTitle,
@@ -445,7 +446,7 @@ class _NoPlaces extends ConsumerWidget {
           const SizedBox(height: AppSizes.space16),
           OutlinedButton.icon(
             onPressed: () => showLocationPicker(context, ref),
-            icon: const Icon(Icons.place_outlined),
+            icon: const AppIcon(AppIcons.place),
             label: Text(l10n.changePlace),
           ),
         ],
@@ -475,7 +476,7 @@ class _FeedError extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const IconBadge(icon: Icons.cloud_off_rounded),
+            const IconBadge(icon: AppIcons.offline),
             const SizedBox(height: AppSizes.space24),
             Text(
               l10n.errorLoadingPlacesTitle,
@@ -493,7 +494,7 @@ class _FeedError extends ConsumerWidget {
             const SizedBox(height: AppSizes.space24),
             FilledButton.icon(
               onPressed: () => refreshHomeFeed(ref),
-              icon: const Icon(Icons.refresh),
+              icon: const AppIcon(AppIcons.refresh),
               label: Text(l10n.retry),
             ),
           ],

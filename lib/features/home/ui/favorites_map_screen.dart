@@ -13,6 +13,8 @@ import '../../../core/services/maps_availability.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../../swipe/logic/swipe_controller.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../common/widgets/empty_state.dart';
 
 final _mapsConfiguredProvider =
     FutureProvider<bool>((ref) => MapsAvailability().isConfigured());
@@ -37,7 +39,7 @@ class FavoritesMapScreen extends ConsumerWidget {
     final configured = ref.watch(_mapsConfiguredProvider);
     final places = ref.watch(_favoritePlacesProvider(key));
 
-    Widget message(String text, IconData icon) => Center(
+    Widget message(String text, AppIconData icon) => Center(
           child: Padding(
             padding: const EdgeInsets.all(AppSizes.space24),
             child: Column(
@@ -55,22 +57,22 @@ class FavoritesMapScreen extends ConsumerWidget {
       appBar: WalletAppBar(
         color: BrandColors.coral,
         onColor: Colors.white,
-        icon: Icons.map_rounded,
+        icon: AppIcons.map,
         title: l10n.favoritesMapTitle,
       ),
       body: switch (configured) {
         AsyncData(value: false) =>
-          message(l10n.mapsNotConfigured, Icons.map_outlined),
+          message(l10n.mapsNotConfigured, AppIcons.map),
         // The map starts right away; the pins follow once the places are
         // read, with a thin bar on top meanwhile.
         AsyncData() => switch (places) {
             AsyncError(:final error) => message(
                 userMessage(error,
                     fallback: l10n.errorLoadFavorites, l10n: l10n),
-                Icons.cloud_off_rounded,
+                AppIcons.offline,
               ),
             AsyncData(value: final list) when list.isEmpty =>
-              message(l10n.favoritesMapEmpty, Icons.place_outlined),
+              EmptyPage(child: EmptyState(body: l10n.favoritesMapEmpty)),
             _ => Stack(fit: StackFit.expand, children: [
                 _FavoritesMap(places: places.value ?? const []),
                 if (places.isLoading)

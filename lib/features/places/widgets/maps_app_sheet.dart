@@ -4,6 +4,7 @@ import '../../../common/widgets/ticket.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../core/services/maps_launcher.dart';
 import '../../../l10n/l10n.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Lets the user pick Apple Maps or Google Maps for the route (iOS only;
 /// Android always uses Google Maps). Returns null when dismissed.
@@ -29,13 +30,13 @@ Future<MapsApp?> showMapsAppSheet(BuildContext context) {
               Text(l10n.mapsChooseTitle, style: text.titleLarge),
               const SizedBox(height: AppSizes.space12),
               _MapsOption(
-                icon: Icons.map_outlined,
+                icon: AppIcons.map,
                 label: l10n.appleMaps,
                 onTap: () => Navigator.of(sheetContext).pop(MapsApp.apple),
               ),
               const SizedBox(height: AppSizes.space8),
               _MapsOption(
-                icon: Icons.directions_outlined,
+                icon: AppIcons.directions,
                 label: l10n.googleMaps,
                 onTap: () => Navigator.of(sheetContext).pop(MapsApp.google),
               ),
@@ -54,7 +55,7 @@ class _MapsOption extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String label;
   final VoidCallback onTap;
 
@@ -66,7 +67,7 @@ class _MapsOption extends StatelessWidget {
       padding: const EdgeInsets.all(AppSizes.space16),
       child: Row(
         children: [
-          Icon(icon, color: scheme.onSurface),
+          AppIcon(icon, color: scheme.onSurface),
           const SizedBox(width: AppSizes.space12),
           Expanded(
             child: Text(
@@ -77,7 +78,7 @@ class _MapsOption extends StatelessWidget {
                   ?.copyWith(fontWeight: FontWeight.w600),
             ),
           ),
-          Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+          AppIcon(AppIcons.chevronRight, color: scheme.onSurfaceVariant),
         ],
       ),
     );

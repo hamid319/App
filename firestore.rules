@@ -142,8 +142,19 @@ service cloud.firestore {
       );
     }
 
+    // The group's answers from the plan assistant (TripPlanPrefs).
+    function validPlanPrefs(prefs) {
+      return prefs is map
+        && prefs.keys().hasOnly(['pace', 'start', 'halfEdgeDays', 'lunch'])
+        && (!('pace' in prefs) || prefs.pace in ['relaxed', 'balanced', 'packed'])
+        && (!('start' in prefs) || prefs.start in ['early', 'normal', 'late'])
+        && (!('halfEdgeDays' in prefs) || prefs.halfEdgeDays is bool)
+        && (!('lunch' in prefs) || prefs.lunch is bool);
+    }
+
     function validTripPlan(plan) {
-      return plan is map && plan.keys().hasOnly(['days', 'updatedAt'])
+      return plan is map && plan.keys().hasOnly(['days', 'updatedAt', 'prefs'])
+        && (!('prefs' in plan) || validPlanPrefs(plan.prefs))
         && plan.updatedAt is timestamp && plan.days is list && plan.days.size() <= 14
         && validPlanDay(plan.days, 0) && validPlanDay(plan.days, 1)
         && validPlanDay(plan.days, 2) && validPlanDay(plan.days, 3)

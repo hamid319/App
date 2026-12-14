@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../app/theme.dart';
 import '../../core/constants/sizes.dart';
 import '../../core/constants/typography.dart';
+import 'app_icon.dart';
 
 /// Outline of a paper ticket: a rounded rectangle with an ink rim and,
 /// optionally, a perforation (two half-circle notches joined by a dashed
@@ -239,7 +240,7 @@ class InkActionButton extends StatelessWidget {
     this.size = 56,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
   final Color? fill;
@@ -275,7 +276,7 @@ class InkActionButton extends StatelessWidget {
           child: InkWell(
             customBorder: const CircleBorder(),
             onTap: onPressed,
-            child: Icon(
+            child: AppIcon(
               icon,
               size: size * 0.46,
               color: enabled ? iconColor ?? scheme.onSurface : scheme.outline,
@@ -302,7 +303,7 @@ class TagChip extends StatelessWidget {
 
   final String label;
   final ChipTone tone;
-  final IconData? icon;
+  final AppIconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -316,7 +317,8 @@ class TagChip extends StatelessWidget {
       ChipTone.gold => c.gold.withValues(alpha: 0.35),
     };
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.space12, vertical: AppSizes.space4),
       decoration: BoxDecoration(
         color: fill,
         borderRadius: BorderRadius.circular(999),
@@ -325,8 +327,8 @@ class TagChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[
-            Icon(icon, size: 14, color: scheme.onSurface),
-            const SizedBox(width: 4),
+            AppIcon(icon!, size: 14, color: scheme.onSurface),
+            const SizedBox(width: AppSizes.space4),
           ],
           // Narrow tiles (sliders) shorten long types instead of overflowing.
           Flexible(
@@ -388,7 +390,7 @@ class IconBadge extends StatelessWidget {
     this.size = 88,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final ChipTone tone;
   final double size;
 
@@ -409,7 +411,7 @@ class IconBadge extends StatelessWidget {
         color: fill,
         shape: BoxShape.circle,
       ),
-      child: Icon(
+      child: AppIcon(
         icon,
         size: size * 0.45,
         color: tone == ChipTone.gold

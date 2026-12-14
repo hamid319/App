@@ -178,7 +178,7 @@ class _TripCreatedState extends State<_TripCreated>
                       onPressed: () => widget.onDone(true),
                       child: Text(l10n.tripCreatedSwipe),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSizes.space8),
                     TextButton(
                       onPressed: () => widget.onDone(false),
                       child: Text(l10n.tripCreatedOpen),

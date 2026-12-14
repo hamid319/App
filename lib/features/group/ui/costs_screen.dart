@@ -19,6 +19,9 @@ import '../widgets/expense_sheet.dart';
 import '../widgets/receipt_scan.dart';
 import '../widgets/sync_badge.dart';
 import '../widgets/trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
+import '../../../common/widgets/empty_state.dart';
 
 /// Shared costs of a trip: what I get or owe, who pays whom, and the list
 /// of expenses.
@@ -76,7 +79,7 @@ class CostsScreen extends ConsumerWidget {
               BottomFloat(
                 button: FloatingPrimaryButton(
                   label: l10n.tripAddExpense,
-                  icon: Icons.add_rounded,
+                  icon: AppIcons.add,
                   onPressed: () => showExpenseSheet(context, group, uid),
                 ),
               ),
@@ -171,7 +174,7 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
             TripSyncBadge(groupId: group.groupId),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         // Which part of the trip this is; the trip page leads here.
         Text(
           l10n.tripTabCosts,
@@ -179,10 +182,10 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
           overflow: TextOverflow.ellipsis,
           style: text.headlineMedium,
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         TripCard(
           radius: 20,
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(AppSizes.space16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -197,7 +200,7 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
                 style:
                     text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: AppSizes.space2),
               Text(
                 money(solo ? total : mine.abs()),
                 style: text.displaySmall?.copyWith(
@@ -208,10 +211,10 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
                 ),
               ),
               if (!solo && transfers.isNotEmpty) ...[
-                const SizedBox(height: 14),
+                const SizedBox(height: AppSizes.space16),
                 for (final t in [...myTransfers, ...otherTransfers])
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
+                    padding: const EdgeInsets.only(bottom: AppSizes.space8),
                     child: Row(
                       children: [
                         Expanded(
@@ -232,7 +235,7 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
                   ),
               ],
               if (!solo && myTransfers.isNotEmpty) ...[
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSizes.space8),
                 _PaypalButton(
                   group: group,
                   uid: uid,
@@ -243,25 +246,24 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: AppSizes.space12),
         InsetGroup(
           children: [
             ListTile(
-              leading:
-                  Icon(Icons.document_scanner_outlined, color: scheme.primary),
+              leading: AppIcon(AppIcons.scan, color: scheme.primary),
               title: Text(l10n.receiptScan),
               subtitle: Text(solo
                   ? l10n.receiptScanSubtitleSolo
                   : l10n.receiptScanSubtitle),
-              trailing: Icon(Icons.chevron_right_rounded,
+              trailing: AppIcon(AppIcons.chevronRight,
                   color: Theme.of(context).colorScheme.onSurfaceVariant),
               onTap: () => startReceiptScan(context, ref, group.groupId),
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
+          padding: const EdgeInsets.symmetric(horizontal: AppSizes.space4),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
@@ -275,21 +277,15 @@ class _CostsBodyState extends ConsumerState<_CostsBody> {
             ],
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         if (expenses.isEmpty)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: Column(
-              children: [
-                const DuckMoment(mood: DuckMood.sleep, size: 110),
-                const SizedBox(height: 8),
-                Text(
-                  solo ? l10n.tripExpensesEmptySolo : l10n.tripExpensesEmpty,
-                  textAlign: TextAlign.center,
-                  style:
-                      text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-              ],
+            padding: const EdgeInsets.fromLTRB(
+                AppSizes.space16, AppSizes.space8, AppSizes.space16, 0),
+            child: EmptyState(
+              compact: true,
+              mood: DuckMood.sleep,
+              body: solo ? l10n.tripExpensesEmptySolo : l10n.tripExpensesEmpty,
             ),
           )
         else
@@ -443,7 +439,8 @@ class _ExpenseRow extends ConsumerWidget {
               ? () => showExpenseSheet(context, group, uid, expense: expense)
               : null,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.space16, vertical: AppSizes.space12),
         child: Row(
           children: [
             Container(
@@ -451,16 +448,14 @@ class _ExpenseRow extends ConsumerWidget {
               height: 40,
               decoration: BoxDecoration(
                 color: fill,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppSizes.radiusSm),
               ),
-              child: Icon(
-                  expense.isReceipt
-                      ? Icons.document_scanner_outlined
-                      : Icons.receipt_long_rounded,
+              child: AppIcon(
+                  expense.isReceipt ? AppIcons.scan : AppIcons.receipt,
                   size: 20,
                   color: scheme.onSurface),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSizes.space12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -472,7 +467,7 @@ class _ExpenseRow extends ConsumerWidget {
                   // Alone, "you paid, added by you" says nothing; older
                   // expenses from a former member still name them.
                   if (!ownSolo) ...[
-                    const SizedBox(height: 2),
+                    const SizedBox(height: AppSizes.space2),
                     Text(
                       [payer, if (split != null) split].join(' · '),
                       maxLines: 1,
@@ -491,12 +486,12 @@ class _ExpenseRow extends ConsumerWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSizes.space8),
             Text(formatCents(expense.amountCents, locale),
                 style: text.titleMedium?.copyWith(fontSize: 16)),
             if (mine || expense.isReceipt) ...[
-              const SizedBox(width: 4),
-              Icon(Icons.chevron_right_rounded,
+              const SizedBox(width: AppSizes.space4),
+              AppIcon(AppIcons.chevronRight,
                   size: 20, color: scheme.onSurfaceVariant),
             ],
           ],
@@ -512,8 +507,8 @@ class _ExpenseRow extends ConsumerWidget {
       background: Container(
         color: scheme.error,
         alignment: Alignment.centerRight,
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Icon(Icons.delete_outline_rounded, color: scheme.onError),
+        padding: const EdgeInsets.symmetric(horizontal: AppSizes.space16),
+        child: AppIcon(AppIcons.delete, color: scheme.onError),
       ),
       confirmDismiss: (_) => confirmDeleteExpense(context, expense),
       onDismissed: (_) => onDelete(),

@@ -29,6 +29,11 @@ import '../widgets/trip_steps_card.dart';
 import '../widgets/trip_members_sheet.dart';
 import '../widgets/trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
+import '../../../common/models/trip_plan_prefs.dart';
+import '../widgets/plan_assistant_sheet.dart';
+import '../../../common/utils/trip_days.dart';
 
 /// The segments of a trip.
 /// A trip's plan: polls, the wishlist and the way into the day plan.
@@ -67,9 +72,17 @@ class _TripDetailScreenState extends ConsumerState<TripDetailScreen> {
       return;
     }
     if (!mounted) return;
+    final prefs = await showPlanAssistant(
+      context,
+      initial: group.tripPlan?.prefsOrDefault ?? const TripPlanPrefs(),
+      dayCount: tripDayCount(group.tripStart, group.tripEnd),
+    );
+    if (prefs == null || !mounted) return;
     setState(() => _building = true);
     try {
-      await ref.read(tripActionsProvider.notifier).buildPlan(group, ideas);
+      await ref
+          .read(tripActionsProvider.notifier)
+          .buildPlan(group, ideas, prefs: prefs);
       if (mounted) unawaited(context.push('/trip/${group.groupId}/day/0'));
     } catch (e) {
       if (mounted) {
@@ -191,7 +204,7 @@ class _PlanBody extends ConsumerWidget {
                 child: Row(
                   children: [
                     GlassButton(
-                      icon: Icons.person_add_alt_1_rounded,
+                      icon: AppIcons.invite,
                       tooltip: l10n.tripInviteFriends,
                       // Alone, the steps card has the big invite button.
                       label: group.isSolo ? null : l10n.tripInvite,
@@ -199,7 +212,7 @@ class _PlanBody extends ConsumerWidget {
                     ),
                     const SizedBox(width: 8),
                     GlassButton(
-                      icon: Icons.more_horiz_rounded,
+                      icon: AppIcons.more,
                       tooltip: l10n.moreOptions,
                       onTap: () => showTripActions(context, ref, group, uid),
                     ),
@@ -214,10 +227,11 @@ class _PlanBody extends ConsumerWidget {
           child: Container(
             decoration: BoxDecoration(
               color: context.swipeColors.sheet,
-              borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(24)),
+              borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(AppSizes.radiusLg)),
             ),
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 40),
+            padding: const EdgeInsets.fromLTRB(
+                AppSizes.space16, AppSizes.space16, AppSizes.space16, 40),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -230,7 +244,7 @@ class _PlanBody extends ConsumerWidget {
                     TripSyncBadge(groupId: group.groupId),
                   ],
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSizes.space2),
                 InkWell(
                   onTap: () => showTripMembersSheet(context, group, uid),
                   child: Row(
@@ -242,15 +256,15 @@ class _PlanBody extends ConsumerWidget {
                               ?.copyWith(color: scheme.onSurfaceVariant),
                         ),
                       ),
-                      Icon(Icons.chevron_right_rounded,
+                      AppIcon(AppIcons.chevronRight,
                           size: 18, color: scheme.onSurfaceVariant),
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSizes.space16),
                 // Into the map, the journal and the costs.
                 TripDashboard(group: group, uid: uid),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSizes.space16),
                 // What to do, in order: swipe, wishlist, day plan.
                 TripStepsCard(
                   group: group,
@@ -260,20 +274,20 @@ class _PlanBody extends ConsumerWidget {
                   building: building,
                   onBuildPlan: onBuildPlan,
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSizes.space24),
                 TripSectionHeader(
                   l10n.tripWishlist,
                   action: l10n.tripAddIdea,
                   onAction: () => showIdeaSheet(context, group),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSizes.space8),
                 _AddIdeas(group: group, uid: uid),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSizes.space8),
                 _Wishlist(group: group, uid: uid, ideas: ideas),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSizes.space16),
                 for (final poll in polls) ...[
                   _PollCard(group: group, poll: poll, uid: uid),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSizes.space12),
                 ],
                 // Polls need others to vote; alone only older ones show.
                 if (!group.isSolo)
@@ -281,13 +295,13 @@ class _PlanBody extends ConsumerWidget {
                     alignment: Alignment.centerLeft,
                     child: TextButton.icon(
                       onPressed: () => showPollSheet(context, group.groupId),
-                      icon: const Icon(Icons.how_to_vote_outlined, size: 20),
+                      icon: const AppIcon(AppIcons.vote, size: 20),
                       label: Text(l10n.tripNewPoll),
                     ),
                   ),
                 // The passport stamp is a bonus, so it waits at the end.
                 if (_canCheckIn(group)) ...[
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSizes.space16),
                   InsetGroup(children: [_CheckInRow(group: group)]),
                 ],
               ],
@@ -327,14 +341,15 @@ class _StickyTripBar extends StatelessWidget {
                   child: SafeArea(
                     bottom: false,
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(4, 0, 16, 10),
+                      padding: const EdgeInsets.fromLTRB(AppSizes.space4, 0,
+                          AppSizes.space16, AppSizes.space12),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Row(
                             children: [
                               IconButton(
-                                icon: Icon(appBackIcon),
+                                icon: AppIcon(appBackIcon),
                                 tooltip: l10n.back,
                                 onPressed: () => context.canPop()
                                     ? context.pop()
@@ -395,9 +410,9 @@ class _PollCard extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: Text(poll.question, style: text.titleMedium)),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSizes.space8),
               Padding(
-                padding: const EdgeInsets.only(top: 3),
+                padding: const EdgeInsets.only(top: AppSizes.space4),
                 child: Text(
                   poll.closed
                       ? l10n.tripPollClosed
@@ -413,7 +428,7 @@ class _PollCard extends ConsumerWidget {
                   child: PopupMenuButton<bool>(
                     padding: EdgeInsets.zero,
                     tooltip: l10n.moreOptions,
-                    icon: Icon(Icons.more_horiz_rounded,
+                    icon: AppIcon(AppIcons.more,
                         size: 20, color: scheme.onSurfaceVariant),
                     onSelected: (close) {
                       final actions = ref.read(tripActionsProvider.notifier);
@@ -434,9 +449,9 @@ class _PollCard extends ConsumerWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.space12),
           for (final (i, option) in poll.options.indexed) ...[
-            if (i > 0) const SizedBox(height: 8),
+            if (i > 0) const SizedBox(height: AppSizes.space8),
             _PollOptionBar(
               label: option.label,
               votes: poll.votesFor(option.id),
@@ -481,7 +496,7 @@ class _PollOptionBar extends StatelessWidget {
       selected: mine,
       child: Material(
         color: scheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppSizes.radiusSm),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
@@ -499,8 +514,7 @@ class _PollOptionBar extends StatelessWidget {
                   child: Row(
                     children: [
                       if (mine) ...[
-                        Icon(Icons.check_circle_rounded,
-                            size: 16, color: scheme.primary),
+                        AppIcon(AppIcons.done, size: 16, color: scheme.primary),
                         const SizedBox(width: 6),
                       ],
                       Expanded(
@@ -563,8 +577,8 @@ class _WishlistState extends ConsumerState<_Wishlist> {
       return TripCard(
         child: Row(
           children: [
-            Icon(Icons.lightbulb_outline_rounded, color: scheme.primary),
-            const SizedBox(width: 12),
+            AppIcon(AppIcons.tip, color: scheme.primary),
+            const SizedBox(width: AppSizes.space12),
             Expanded(
               child: Text(
                   (widget.group.isSolo
@@ -673,27 +687,28 @@ class _IdeaRow extends ConsumerWidget {
       onLongPress:
           idea.addedBy == uid && !isSwipeMatchIdea(idea) ? delete : null,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.space16, vertical: AppSizes.space12),
         child: Row(
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppSizes.radiusSm),
               child: SizedBox.square(
                 dimension: 48,
                 child: placeModel != null
                     ? PlacePhoto(place: placeModel)
                     : ColoredBox(
                         color: scheme.surfaceContainerHigh,
-                        child: Icon(
+                        child: AppIcon(
                           idea.source == IdeaSource.link
-                              ? Icons.link_rounded
-                              : Icons.lightbulb_outline_rounded,
+                              ? AppIcons.link
+                              : AppIcons.tip,
                           color: scheme.onSurfaceVariant,
                         ),
                       ),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSizes.space12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -704,7 +719,7 @@ class _IdeaRow extends ConsumerWidget {
                     overflow: TextOverflow.ellipsis,
                     style: text.titleMedium?.copyWith(fontSize: 16),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSizes.space2),
                   Text(
                     subtitle,
                     maxLines: 1,
@@ -715,7 +730,7 @@ class _IdeaRow extends ConsumerWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSizes.space8),
             Semantics(
               button: true,
               selected: liked,
@@ -724,31 +739,30 @@ class _IdeaRow extends ConsumerWidget {
                 color: liked
                     ? context.swipeColors.like.withValues(alpha: 0.12)
                     : scheme.surfaceContainerHigh,
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(AppSizes.radiusMd),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusMd),
                   onTap: () {
                     final actions = ref.read(tripActionsProvider.notifier);
                     runTripWrite(
                         context, () => actions.toggleLike(group.groupId, idea));
                   },
                   child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.space12,
+                        vertical: AppSizes.space4),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(
-                          liked
-                              ? Icons.favorite_rounded
-                              : Icons.favorite_border_rounded,
+                        AppIcon(
+                          liked ? AppIcons.heartFilled : AppIcons.heart,
                           size: 16,
                           // A liked heart is red, as everywhere else.
                           color: liked
                               ? context.swipeColors.like
                               : scheme.onSurfaceVariant,
                         ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: AppSizes.space4),
                         Text(
                           '${idea.likes}',
                           style: text.labelLarge?.copyWith(
@@ -799,21 +813,21 @@ class _AddIdeas extends ConsumerWidget {
         Expanded(
           child: OutlinedButton.icon(
             onPressed: () => context.push('/trip/$id/swipe'),
-            icon: const Icon(Icons.swipe_rounded, size: 20),
+            icon: const AppIcon(AppIcons.swipe, size: 20),
             // The count sits beside the label: on the icon it covered it.
             label: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Flexible(child: Text(l10n.quickSwipe)),
                 if (left > 0) ...[
-                  const SizedBox(width: 6),
+                  const SizedBox(width: AppSizes.space8),
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.space8, vertical: AppSizes.space2),
                     decoration: BoxDecoration(
                       // Brand colour, not alert red: a count, not a warning.
                       color: scheme.primary,
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(AppSizes.radiusSm),
                     ),
                     child: Text(
                       '$left',
@@ -826,11 +840,11 @@ class _AddIdeas extends ConsumerWidget {
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppSizes.space8),
         Expanded(
           child: OutlinedButton.icon(
             onPressed: () => context.push('/trip/$id/search'),
-            icon: const Icon(Icons.search_rounded, size: 20),
+            icon: const AppIcon(AppIcons.search, size: 20),
             label: Text(l10n.quickSearch),
           ),
         ),
@@ -885,7 +899,7 @@ class _CheckInRowState extends ConsumerState<_CheckInRow> {
     final place = widget.group.location!;
     final done = ref.watch(checkInsProvider).value?[stampKey(place)] != null;
     return _ActionRow(
-      icon: done ? Icons.verified_rounded : Icons.approval_rounded,
+      icon: done ? AppIcons.verified : AppIcons.stamp,
       title: done ? l10n.checkInStamped : l10n.checkInTitle,
       subtitle: done
           ? l10n.checkInOpenPass
@@ -909,7 +923,7 @@ class _ActionRow extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String? subtitle;
   final Widget? trailing;
@@ -923,15 +937,16 @@ class _ActionRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        padding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.space16, vertical: AppSizes.space12),
         child: Row(
           children: [
             SizedBox(
               width: 28,
-              child: Icon(icon,
+              child: AppIcon(icon,
                   color: enabled ? scheme.primary : scheme.onSurfaceVariant),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSizes.space12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -948,9 +963,12 @@ class _ActionRow extends StatelessWidget {
                 ],
               ),
             ),
-            if (trailing != null) ...[trailing!, const SizedBox(width: 6)],
+            if (trailing != null) ...[
+              trailing!,
+              const SizedBox(width: AppSizes.space8)
+            ],
             if (enabled)
-              Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+              AppIcon(AppIcons.chevronRight, color: scheme.onSurfaceVariant),
           ],
         ),
       ),

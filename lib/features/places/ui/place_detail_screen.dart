@@ -23,6 +23,8 @@ import '../widgets/maps_app_sheet.dart';
 import '../widgets/photo_credits.dart';
 import '../widgets/place_reviews_section.dart';
 import '../widgets/prompt_tile.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 final placeDetailProvider =
     FutureProvider.family<PlaceModel?, String>((ref, placeId) async {
@@ -47,7 +49,7 @@ class PlaceDetailScreen extends ConsumerWidget {
     return placeAsync.when(
       loading: () => const Scaffold(body: SkeletonDetail()),
       error: (error, stack) => _Message(
-        icon: Icons.error_outline_rounded,
+        icon: AppIcons.error,
         tone: ChipTone.peach,
         text: userMessage(
           error,
@@ -57,7 +59,7 @@ class PlaceDetailScreen extends ConsumerWidget {
       ),
       data: (place) => place == null
           ? _Message(
-              icon: Icons.wrong_location_outlined,
+              icon: AppIcons.placeOff,
               tone: ChipTone.sky,
               text: context.l10n.placeNotFound,
             )
@@ -73,7 +75,7 @@ class _Message extends StatelessWidget {
     required this.text,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final ChipTone tone;
   final String text;
 
@@ -162,14 +164,11 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
       final messenger = ScaffoldMessenger.of(context);
       if (isFav) {
         await swipeCtrl.removeFavorite(place.id);
-        messenger.showSnackBar(
-          SnackBar(content: Text(l10n.placeRemovedFromFavorites(name))),
-        );
+        messenger.toast(l10n.placeRemovedFromFavorites(name));
       } else {
         await swipeCtrl.addFavorite(place.id);
-        messenger.showSnackBar(
-          SnackBar(content: Text(l10n.placeAddedToFavorites(name))),
-        );
+        messenger.toast(l10n.placeAddedToFavorites(name),
+            tone: ToastTone.success);
       }
     }
 
@@ -194,7 +193,7 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
               leadingWidth: 64,
               leading: Center(
                 child: InkActionButton(
-                  icon: Icons.arrow_back_rounded,
+                  icon: AppIcons.back,
                   size: 42,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   onPressed: () => context.pop(),
@@ -204,9 +203,7 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
                 Padding(
                   padding: const EdgeInsets.only(right: AppSizes.screenEdge),
                   child: InkActionButton(
-                    icon: isFav
-                        ? Icons.favorite_rounded
-                        : Icons.favorite_border_rounded,
+                    icon: isFav ? AppIcons.heartFilled : AppIcons.heart,
                     size: 42,
                     iconColor: isFav ? context.swipeColors.like : null,
                     tooltip:
@@ -251,10 +248,10 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
                   _PerforatedTicket(
                     header: Padding(
                       padding: const EdgeInsets.fromLTRB(
-                        AppSizes.space16 + 4,
-                        AppSizes.space16 + 4,
-                        AppSizes.space16 + 4,
-                        AppSizes.space16 + 2,
+                        AppSizes.space16 + AppSizes.space4,
+                        AppSizes.space16 + AppSizes.space4,
+                        AppSizes.space16 + AppSizes.space4,
+                        AppSizes.space16 + AppSizes.space2,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -264,8 +261,8 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
                           if (tags.isNotEmpty) ...[
                             const SizedBox(height: AppSizes.space12),
                             Wrap(
-                              spacing: 6,
-                              runSpacing: 6,
+                              spacing: AppSizes.space8,
+                              runSpacing: AppSizes.space8,
                               children: [
                                 for (final (i, t) in tags.indexed)
                                   TagChip(
@@ -280,10 +277,10 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
                         ? null
                         : Padding(
                             padding: const EdgeInsets.fromLTRB(
-                              AppSizes.space16 + 4,
-                              AppSizes.space16 + 2,
-                              AppSizes.space16 + 4,
-                              AppSizes.space16 + 4,
+                              AppSizes.space16 + AppSizes.space4,
+                              AppSizes.space16 + AppSizes.space2,
+                              AppSizes.space16 + AppSizes.space4,
+                              AppSizes.space16 + AppSizes.space4,
                             ),
                             child: Text(
                               description,
@@ -330,13 +327,9 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
             await MapsLauncher.open(app, place.lat, place.lng, name);
           } catch (e) {
             if (!context.mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  userMessage(e, fallback: l10n.errorOpenMaps, l10n: l10n),
-                ),
-              ),
-            );
+            context.toast(
+                userMessage(e, fallback: l10n.errorOpenMaps, l10n: l10n),
+                tone: ToastTone.error);
           }
         },
       ),
@@ -424,9 +417,9 @@ class _MetaRow extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.star_rounded,
+                AppIcon(AppIcons.starFilled,
                     size: 18, color: context.swipeColors.gold),
-                const SizedBox(width: 2),
+                const SizedBox(width: AppSizes.space2),
                 Text(
                   rating.toStringAsFixed(1),
                   style: style?.copyWith(
@@ -440,9 +433,9 @@ class _MetaRow extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.place_outlined,
+                AppIcon(AppIcons.place,
                     size: 16, color: scheme.onSurfaceVariant),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSizes.space4),
                 Flexible(child: Text(location, style: style)),
               ],
             ),
@@ -458,11 +451,8 @@ Future<void> _openLink(BuildContext context, String url) async {
     await LinkLauncher.open(url);
   } catch (e) {
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n)),
-      ),
-    );
+    context.toast(userMessage(e, fallback: l10n.errorOpenLink, l10n: l10n),
+        tone: ToastTone.error);
   }
 }
 
@@ -475,7 +465,7 @@ class _InfoRow extends StatelessWidget {
     this.onTap,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String? label;
   final String value;
   final VoidCallback? onTap;
@@ -492,7 +482,7 @@ class _InfoRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 20, color: scheme.onSurface),
+          AppIcon(icon, size: 20, color: scheme.onSurface),
           const SizedBox(width: AppSizes.space12),
           Expanded(
             child: Column(
@@ -502,7 +492,7 @@ class _InfoRow extends StatelessWidget {
                   Text(label!,
                       style: text.labelMedium
                           ?.copyWith(color: scheme.onSurfaceVariant)),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSizes.space2),
                 ],
                 Text(
                   value,
@@ -516,7 +506,7 @@ class _InfoRow extends StatelessWidget {
             ),
           ),
           if (onTap != null)
-            Icon(Icons.north_east_rounded,
+            AppIcon(AppIcons.arrowUpRight,
                 size: 16, color: scheme.onSurfaceVariant),
         ],
       ),
@@ -562,13 +552,13 @@ class _PlaceFacts extends StatelessWidget {
       rows: [
         if (hours != null)
           _InfoRow(
-            icon: Icons.schedule_rounded,
+            icon: AppIcons.time,
             label: l10n.openingHoursLabel,
             value: formatOpeningHours(hours, l10n),
           ),
         if (website != null)
           _InfoRow(
-            icon: Icons.language_rounded,
+            icon: AppIcons.language,
             label: l10n.websiteLabel,
             value:
                 Uri.tryParse(website)?.host.replaceFirst('www.', '') ?? website,
@@ -597,25 +587,25 @@ class _Sources extends StatelessWidget {
       rows: [
         if (place.photoCredits.isNotEmpty)
           _InfoRow(
-            icon: Icons.photo_camera_outlined,
+            icon: AppIcons.camera,
             value: l10n.photoCreditsTitle,
             onTap: () => showPhotoCredits(context, place.photoCredits),
           ),
         if (wiki != null)
           _InfoRow(
-            icon: Icons.article_outlined,
+            icon: AppIcons.article,
             value: l10n.textSourceWikipedia,
             onTap: () => _openLink(context, wiki),
           ),
         if (osm != null)
           _InfoRow(
-            icon: Icons.map_outlined,
+            icon: AppIcons.map,
             value: l10n.osmAttribution,
             onTap: () => _openLink(context, osm),
           ),
         if (place.overtureId != null)
           _InfoRow(
-            icon: Icons.map_outlined,
+            icon: AppIcons.map,
             value: l10n.overtureAttribution,
             onTap: () => _openLink(context, AppConfig.overtureAttributionUrl),
           ),
@@ -658,9 +648,7 @@ class _ActionBar extends StatelessWidget {
           child: Row(
             children: [
               InkActionButton(
-                icon: isFav
-                    ? Icons.favorite_rounded
-                    : Icons.favorite_border_rounded,
+                icon: isFav ? AppIcons.heartFilled : AppIcons.heart,
                 size: 52,
                 iconColor: isFav ? context.swipeColors.like : null,
                 tooltip: isFav ? l10n.removeFromFavorites : l10n.addToFavorites,
@@ -668,7 +656,7 @@ class _ActionBar extends StatelessWidget {
               ),
               const SizedBox(width: AppSizes.space12),
               InkActionButton(
-                icon: Icons.map_outlined,
+                icon: AppIcons.map,
                 size: 52,
                 tooltip: l10n.openInMaps,
                 onPressed: onOpenMaps,
@@ -678,7 +666,7 @@ class _ActionBar extends StatelessWidget {
               Expanded(
                 child: ElevatedButton.icon(
                   onPressed: onAddToTrip,
-                  icon: const Icon(Icons.luggage_outlined),
+                  icon: const AppIcon(AppIcons.trips),
                   label: Text(l10n.addToTripShort),
                 ),
               ),

@@ -9,6 +9,7 @@ import '../../../common/widgets/ticket.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../l10n/l10n.dart';
 import '../../../common/widgets/wordmark.dart';
+import '../../../common/widgets/app_icon.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -23,6 +24,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
 
   Future<void> _handleLogin() async {
+    // Return on the keyboard can fire while a sign-in is still running.
+    if (ref.read(authControllerProvider).isLoading) return;
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -56,7 +59,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       // Scrollable so the keyboard cannot push the form off a small screen.
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.all(AppSizes.space24),
           child: Form(
             key: _formKey,
             child: Column(
@@ -67,114 +70,123 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   alignment: Alignment.centerLeft,
                   child: Wordmark(size: 22),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSizes.space24),
                 Text(
                   context.l10n.loginHeadline,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSizes.space8),
                 Text(
                   context.l10n.loginSubtitle,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                 ),
-                const SizedBox(height: 28),
+                const SizedBox(height: AppSizes.space32),
                 const SocialSignInButtons(),
                 const SizedBox(height: AppSizes.space24),
                 Ticket(
                   raised: true,
-                  padding: const EdgeInsets.all(AppSizes.space16 + 4),
+                  padding:
+                      const EdgeInsets.all(AppSizes.space16 + AppSizes.space4),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                TextFormField(
-                  controller: emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  autocorrect: false,
-                  enableSuggestions: false,
-                  textInputAction: TextInputAction.next,
-                  decoration: InputDecoration(
-                      labelText: context.l10n.emailLabel,
-                      prefixIcon: const Icon(Icons.mail_outline)),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return context.l10n.emailRequired;
-                    }
-                    if (!value.contains('@')) {
-                      return context.l10n.emailInvalid;
-                    }
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: passwordController,
-                  decoration: InputDecoration(
-                      labelText: context.l10n.passwordLabel,
-                      prefixIcon: const Icon(Icons.lock_outline)),
-                  obscureText: true,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return context.l10n.passwordRequired;
-                    }
-                    if (value.length < 6) {
-                      return context.l10n.passwordTooShort;
-                    }
-                    return null;
-                  },
-                ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: () => context.push(
-                      Uri(
-                        path: '/forgot-password',
-                        queryParameters: {
-                          if (emailController.text.trim().isNotEmpty)
-                            'email': emailController.text.trim(),
+                      TextFormField(
+                        controller: emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        autofillHints: const [AutofillHints.email],
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        textInputAction: TextInputAction.next,
+                        decoration: InputDecoration(
+                            labelText: context.l10n.emailLabel,
+                            prefixIcon: const AppIcon(AppIcons.mail)),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return context.l10n.emailRequired;
+                          }
+                          if (!value.contains('@')) {
+                            return context.l10n.emailInvalid;
+                          }
+                          return null;
                         },
-                      ).toString(),
-                    ),
-                    child: Text(context.l10n.forgotPasswordLink),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                // Error message
-                authState.when(
-                  data: (_) => const SizedBox.shrink(),
-                  loading: () => const SizedBox.shrink(),
-                  error: (error, stack) => Container(
-                    margin: const EdgeInsets.only(bottom: 16.0),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.errorContainer,
-                      borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-                      border: Border.all(
-                        color: Theme.of(context).colorScheme.error,
-                        width: AppSizes.edge,
                       ),
-                    ),
-                    child: Text(
-                      _getErrorMessage(error),
-                      style:
-                          TextStyle(color: Theme.of(context).colorScheme.error),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: authState.isLoading ? null : _handleLogin,
-                    child: authState.isLoading
-                        ? const SizedBox(
-                            height: 20,
-                            width: 20,
-                            child: CircularProgressIndicator.adaptive(strokeWidth: 2),
-                          )
-                        : Text(context.l10n.loginButton),
-                  ),
-                ),
+                      const SizedBox(height: AppSizes.space16),
+                      TextFormField(
+                        controller: passwordController,
+                        autofillHints: const [AutofillHints.password],
+                        // Return on the keyboard submits, as the button does.
+                        textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _handleLogin(),
+                        decoration: InputDecoration(
+                            labelText: context.l10n.passwordLabel,
+                            prefixIcon: const AppIcon(AppIcons.lock)),
+                        obscureText: true,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return context.l10n.passwordRequired;
+                          }
+                          if (value.length < 6) {
+                            return context.l10n.passwordTooShort;
+                          }
+                          return null;
+                        },
+                      ),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: () => context.push(
+                            Uri(
+                              path: '/forgot-password',
+                              queryParameters: {
+                                if (emailController.text.trim().isNotEmpty)
+                                  'email': emailController.text.trim(),
+                              },
+                            ).toString(),
+                          ),
+                          child: Text(context.l10n.forgotPasswordLink),
+                        ),
+                      ),
+                      const SizedBox(height: AppSizes.space8),
+                      // Error message
+                      authState.when(
+                        data: (_) => const SizedBox.shrink(),
+                        loading: () => const SizedBox.shrink(),
+                        error: (error, stack) => Container(
+                          margin:
+                              const EdgeInsets.only(bottom: AppSizes.space16),
+                          padding: const EdgeInsets.all(AppSizes.space12),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.errorContainer,
+                            borderRadius:
+                                BorderRadius.circular(AppSizes.radiusSm),
+                            border: Border.all(
+                              color: Theme.of(context).colorScheme.error,
+                              width: AppSizes.edge,
+                            ),
+                          ),
+                          child: Text(
+                            _getErrorMessage(error),
+                            style: TextStyle(
+                                color: Theme.of(context).colorScheme.error),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          onPressed: authState.isLoading ? null : _handleLogin,
+                          child: authState.isLoading
+                              ? const SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator.adaptive(
+                                      strokeWidth: 2),
+                                )
+                              : Text(context.l10n.loginButton),
+                        ),
+                      ),
                     ],
                   ),
                 ),

@@ -11,6 +11,8 @@ import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../logic/group_location_controller.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Over the trip map while the trip is under way: the switch to share the
 /// user's position with the group, then everyone else who shares theirs
@@ -55,15 +57,11 @@ class GroupLocationBar extends ConsumerWidget {
     if (await controller.setSharing(group.groupId, true) || !context.mounted) {
       return;
     }
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(l10n.groupLocationDenied),
-      action: SnackBarAction(
-        label: l10n.locationAllow,
-        onPressed: () => ref
+    context.toast(l10n.groupLocationDenied,
+        actionLabel: l10n.locationAllow,
+        onAction: () => ref
             .read(locationServiceProvider)
-            .openSettingsFor(LocationProblem.deniedForever),
-      ),
-    ));
+            .openSettingsFor(LocationProblem.deniedForever));
   }
 
   Future<void> _directions(
@@ -100,7 +98,8 @@ class GroupLocationBar extends ConsumerWidget {
         clipBehavior: Clip.none,
         children: [
           FilterChip(
-            avatar: sharing ? null : const Icon(Icons.my_location, size: 18),
+            avatar:
+                sharing ? null : const AppIcon(AppIcons.myLocation, size: 18),
             label: Text(
                 sharing ? l10n.groupLocationSharing : l10n.groupLocationShare),
             selected: sharing,

@@ -7,6 +7,7 @@ import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../logic/phrase_controller.dart';
 import 'phrasebook_screen.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Flashcards: the meaning first, the phrase on "show answer". "I know it"
 /// marks the phrase as learned, "again" puts it at the back of the queue.
@@ -160,7 +161,7 @@ class _Card extends ConsumerWidget {
                     ],
                     const SizedBox(height: AppSizes.space8),
                     IconButton(
-                      icon: const Icon(Icons.volume_up_rounded),
+                      icon: const AppIcon(AppIcons.speak),
                       tooltip: l10n.phrasesListen,
                       onPressed: () => speakPhrase(context, ref, lang,
                           fillName(t.text, userFirstName(ref) ?? '')),
@@ -208,7 +209,7 @@ class _Done extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.celebration_rounded,
+          AppIcon(AppIcons.celebrate,
               size: 56, color: Theme.of(context).colorScheme.primary),
           const SizedBox(height: AppSizes.space16),
           Text(l10n.phrasesDoneTitle, style: text.headlineSmall),

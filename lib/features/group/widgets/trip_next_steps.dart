@@ -11,10 +11,15 @@ import '../../../main_providers.dart';
 import '../logic/group_controller.dart';
 import 'trip_members_sheet.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// What is worth doing before the next trip, under its card on the trips
-/// tab. Dates and invite tick themselves off from the trip document; swipe
-/// and packing stay plain links, since checking them would cost reads.
+/// tab. Everything ticks itself off from data the app already has, without
+/// extra reads: dates and invite from the trip document, swiping once the
+/// trip has a day plan (as in the trip overview, where a plan means all
+/// steps are done), packing from the packed-trips stream that the packing
+/// reminder keeps open anyway.
 class TripNextSteps extends ConsumerWidget {
   const TripNextSteps({super.key, required this.group});
 
@@ -25,11 +30,13 @@ class TripNextSteps extends ConsumerWidget {
     final l10n = context.l10n;
     final uid = ref.watch(currentAccountProvider).value?.uid;
     final id = group.groupId;
+    final hasDayPlan = !(group.tripPlan?.isEmpty ?? true);
+    final packed = ref.watch(packedTripIdsProvider).value ?? const {};
     final steps = [
       // Only the owner may change the dates.
       if (group.ownerUid == uid || group.tripStart != null)
         _Step(
-          icon: Icons.calendar_month_outlined,
+          icon: AppIcons.calendar,
           title: l10n.tripStepDates,
           subtitle: l10n.tripStepDatesBody,
           done: group.tripStart != null,
@@ -37,22 +44,24 @@ class TripNextSteps extends ConsumerWidget {
         ),
       // Swiping first, as in the trip overview's steps.
       _Step(
-        icon: Icons.swipe_rounded,
+        icon: AppIcons.swipe,
         title: l10n.tripStepSwipe,
         subtitle: l10n.tripStepSwipeBody,
+        done: hasDayPlan,
         onTap: () => context.push('/trip/$id/swipe'),
       ),
       _Step(
-        icon: Icons.person_add_alt_1_outlined,
+        icon: AppIcons.invite,
         title: l10n.tripInviteFriends,
         subtitle: l10n.tripStepInviteBody,
         done: group.members.length > 1,
         onTap: () => copyTripInvite(context, group),
       ),
       _Step(
-        icon: Icons.luggage_outlined,
+        icon: AppIcons.trips,
         title: l10n.tripStepPacking,
         subtitle: l10n.tripStepPackingBody,
+        done: packed.contains(id),
         onTap: () => context.push('/trip/$id/packing'),
       ),
     ];
@@ -65,7 +74,7 @@ class TripNextSteps extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TripSectionHeader(l10n.tripNextSteps),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         for (final (i, step) in ordered.indexed) ...[
           if (i > 0)
             Padding(
@@ -117,7 +126,7 @@ class _Step extends StatelessWidget {
     this.done = false,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String subtitle;
   final VoidCallback onTap;
@@ -130,7 +139,7 @@ class _Step extends StatelessWidget {
     const tone = TagTone.done;
     // Rows sit straight on the page, not in a card.
     return InkWell(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppSizes.radiusSm),
       onTap: done ? null : onTap,
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: done ? 56 : 64),
@@ -143,15 +152,15 @@ class _Step extends StatelessWidget {
                 color: done
                     ? (dark ? tone.darkFill : tone.fill)
                     : context.pageFill,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppSizes.radiusSm),
               ),
-              child: Icon(
-                done ? Icons.check_rounded : icon,
+              child: AppIcon(
+                done ? AppIcons.check : icon,
                 size: 22,
                 color: done ? (dark ? tone.darkInk : tone.ink) : context.onBg,
               ),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: AppSizes.space16),
             Expanded(
               child: done
                   ? Text(
@@ -175,11 +184,11 @@ class _Step extends StatelessWidget {
                       ],
                     ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSizes.space8),
             if (done)
               TripTag(context.l10n.tripStepDone, tone: tone)
             else
-              Icon(Icons.chevron_right_rounded, color: context.onBg2),
+              AppIcon(AppIcons.chevronRight, color: context.onBg2),
           ],
         ),
       ),

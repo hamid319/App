@@ -6,6 +6,7 @@ import '../../../common/models/journal_entry.dart';
 import '../../../common/widgets/wordmark.dart';
 import '../../../core/constants/colors.dart';
 import '../../../core/services/image_cache.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Size of the shared recap image (Instagram portrait).
 const recapCardSize = Size(1080, 1350);
@@ -76,7 +77,7 @@ class RecapShareCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(28),
                     ),
                     child: const Center(
-                      child: Icon(Icons.luggage_rounded,
+                      child: AppIcon(AppIcons.trips,
                           size: 160, color: BrandColors.forest),
                     ),
                   ),

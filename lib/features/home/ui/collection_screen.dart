@@ -9,6 +9,7 @@ import '../../../l10n/l10n.dart';
 import '../logic/home_feed_controller.dart';
 import '../widgets/place_ticket_tile.dart';
 import 'home_screen.dart';
+import '../../../common/widgets/app_icon.dart';
 
 const _gridDelegate = SliverGridDelegateWithFixedCrossAxisCount(
   crossAxisCount: 2,
@@ -50,7 +51,7 @@ class CollectionScreen extends ConsumerWidget {
           ),
         ),
         error: (e, _) => _Message(
-          icon: Icons.cloud_off_rounded,
+          icon: AppIcons.offline,
           text: userMessage(e, fallback: l10n.errorLoadPlaces, l10n: l10n),
         ),
         data: (feed) {
@@ -58,7 +59,7 @@ class CollectionScreen extends ConsumerWidget {
               collection == null ? const [] : feed.places(collection);
           if (places.isEmpty) {
             return _Message(
-              icon: Icons.travel_explore,
+              icon: AppIcons.travelExplore,
               text: l10n.collectionEmpty,
             );
           }
@@ -86,7 +87,7 @@ class CollectionScreen extends ConsumerWidget {
 class _Message extends StatelessWidget {
   const _Message({required this.icon, required this.text});
 
-  final IconData icon;
+  final AppIconData icon;
   final String text;
 
   @override

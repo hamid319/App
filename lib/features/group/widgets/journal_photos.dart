@@ -6,6 +6,9 @@ import '../../../common/models/journal_entry.dart';
 import '../../../common/widgets/place_photo.dart';
 import '../../../core/services/image_cache.dart';
 import '../../../l10n/l10n.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// One journal photo, cropped to fill its box.
 class JournalImage extends StatelessWidget {
@@ -28,7 +31,7 @@ class JournalImage extends StatelessWidget {
         placeholder: (_, __) => ColoredBox(color: fill),
         errorWidget: (_, __, ___) => ColoredBox(
           color: fill,
-          child: const Center(child: Icon(Icons.broken_image_outlined)),
+          child: const Center(child: AppIcon(AppIcons.brokenImage)),
         ),
       ),
     );
@@ -109,12 +112,12 @@ class _PhotoViewerState extends State<_PhotoViewer> {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(AppSizes.space8),
               child: Row(
                 children: [
                   if (widget.photos.length > 1)
                     Padding(
-                      padding: const EdgeInsets.only(left: 8),
+                      padding: const EdgeInsets.only(left: AppSizes.space8),
                       child: Text(
                         '${_page + 1} / ${widget.photos.length}',
                         style: const TextStyle(color: Colors.white),
@@ -125,7 +128,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                   IconButton(
                     tooltip: l10n.close,
                     color: Colors.white,
-                    icon: const Icon(Icons.close_rounded),
+                    icon: const AppIcon(AppIcons.close),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -137,7 +140,8 @@ class _PhotoViewerState extends State<_PhotoViewer> {
               alignment: Alignment.bottomCenter,
               child: SafeArea(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                  padding: const EdgeInsets.fromLTRB(
+                      AppSizes.space16, 0, AppSizes.space16, AppSizes.space16),
                   child: Text(text,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white, height: 1.4)),
@@ -161,7 +165,7 @@ Future<void> shareJournalPhotos(
   final box = context.findRenderObject() as RenderBox?;
   final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
   if (photos.length > 1) {
-    messenger?.showSnackBar(SnackBar(content: Text(l10n.albumPreparing)));
+    messenger?.toast(l10n.albumPreparing);
   }
   try {
     // shortcut: downloads one after the other and holds all paths; fine
@@ -175,6 +179,6 @@ Future<void> shareJournalPhotos(
     await SharePlus.instance
         .share(ShareParams(files: files, sharePositionOrigin: origin));
   } catch (_) {
-    messenger?.showSnackBar(SnackBar(content: Text(l10n.errorGeneric)));
+    messenger?.toast(l10n.errorGeneric, tone: ToastTone.error);
   }
 }

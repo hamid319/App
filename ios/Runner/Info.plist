@@ -6,6 +6,11 @@
 		<false/>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
+		<key>CFBundleLocalizations</key>
+		<array>
+			<string>en</string>
+			<string>de</string>
+		</array>
 		<key>MBXAccessToken</key>
 		<string>$(MAPBOX_ACCESS_TOKEN)</string>
 		<key>GIDClientID</key>

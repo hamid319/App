@@ -24,6 +24,8 @@ import '../widgets/trip_create_sheet.dart';
 import '../widgets/trip_next_steps.dart';
 import '../widgets/travel_friends_section.dart';
 import '../widgets/trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// "Trips" tab: the next trip as a large card, other planned trips and
 /// past trips as grouped lists. "+" plans a new trip or joins one by code.
@@ -55,15 +57,16 @@ class TripsScreen extends ConsumerWidget {
             final hero = split.upcoming.isEmpty ? null : split.upcoming.first;
             final planned = split.upcoming.skip(1).toList();
             final destinations = [
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSizes.space24),
               TripSectionHeader(l10n.tripsDestinations),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.space8),
               _Destinations(onPick: (city) => _create(context, city: city)),
             ];
             return RefreshIndicator.adaptive(
               onRefresh: () async => ref.invalidate(userGroupsProvider),
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
+                padding: const EdgeInsets.fromLTRB(AppSizes.space24,
+                    AppSizes.space16, AppSizes.space24, AppSizes.space32),
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
@@ -75,13 +78,14 @@ class TripsScreen extends ConsumerWidget {
                       ),
                       if (openCreate) _OnFirstFrame(() => _create(context)),
                       const Padding(
-                        padding: EdgeInsets.only(right: 8, bottom: 12),
+                        padding: EdgeInsets.only(
+                            right: AppSizes.space8, bottom: AppSizes.space12),
                         child: TripsSyncBadge(),
                       ),
                       _AddButton(onTap: () => _showAddMenu(context, ref)),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AppSizes.space24),
                   if (groups.isEmpty)
                     _EmptyHero(
                       onCreate: () => _create(context),
@@ -89,24 +93,24 @@ class TripsScreen extends ConsumerWidget {
                     ),
                   if (hero != null) _HeroTripCard(group: hero),
                   if (hero != null && !_started(hero)) ...[
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSizes.space24),
                     Divider(height: 1, thickness: 1, color: context.pageLine),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSizes.space24),
                     TripNextSteps(group: hero),
                   ],
                   const TravelFriendsSection(),
                   // Nothing coming up: inspiration for the next trip.
                   if (hero == null) ...destinations,
                   if (groups.isEmpty) ...[
-                    const SizedBox(height: 24),
+                    const SizedBox(height: AppSizes.space24),
                     TripSectionHeader(l10n.tripsHowTitle),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSizes.space8),
                     const _HowItWorks(),
                   ],
                   if (planned.isNotEmpty) ...[
-                    const SizedBox(height: 20),
+                    const SizedBox(height: AppSizes.space24),
                     TripSectionHeader(l10n.tripsPlanned),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSizes.space8),
                     InsetGroup(
                       separatorIndent: 14 + 56 + 12,
                       children: [
@@ -116,9 +120,9 @@ class TripsScreen extends ConsumerWidget {
                     ),
                   ],
                   if (split.past.isNotEmpty) ...[
-                    const SizedBox(height: 20),
+                    const SizedBox(height: AppSizes.space24),
                     TripSectionHeader(l10n.tripsPast),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSizes.space8),
                     InsetGroup(
                       separatorIndent: 14 + 56 + 12,
                       children: [
@@ -145,10 +149,12 @@ class TripsScreen extends ConsumerWidget {
       useSafeArea: true,
       backgroundColor: context.swipeColors.sheet,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius:
+            BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
       ),
       builder: (sheetContext) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.fromLTRB(
+            AppSizes.space16, 0, AppSizes.space16, AppSizes.space16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -156,12 +162,12 @@ class TripsScreen extends ConsumerWidget {
             InsetGroup(
               children: [
                 ListTile(
-                  leading: const Icon(Icons.add_location_alt_outlined),
+                  leading: const AppIcon(AppIcons.addPlace),
                   title: Text(l10n.tripNewTitle),
                   onTap: () => Navigator.pop(sheetContext, 0),
                 ),
                 ListTile(
-                  leading: const Icon(Icons.group_add_outlined),
+                  leading: const AppIcon(AppIcons.groupAdd),
                   title: Text(l10n.tripJoinByCode),
                   onTap: () => Navigator.pop(sheetContext, 1),
                 ),
@@ -232,7 +238,7 @@ class _AddButton extends StatelessWidget {
           onTap: onTap,
           child: SizedBox.square(
             dimension: 44,
-            child: Icon(Icons.add_rounded, color: scheme.primary, size: 24),
+            child: AppIcon(AppIcons.add, color: scheme.primary, size: 24),
           ),
         ),
       ),
@@ -273,13 +279,13 @@ class _HeroTripCard extends ConsumerWidget {
 
     // No card: the photo and its caption sit straight on the page.
     return InkWell(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(AppSizes.radiusLg),
       onTap: () => context.push('/trip/${group.groupId}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppSizes.radiusLg),
             child: SizedBox(
               height: 232,
               child: Stack(
@@ -314,7 +320,7 @@ class _HeroTripCard extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: AppSizes.space16),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -328,13 +334,13 @@ class _HeroTripCard extends ConsumerWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: AppSizes.space2),
                     Text(
                       subtitle,
                       style: text.bodyMedium?.copyWith(color: context.onBg2),
                     ),
                     if (openPolls > 0) ...[
-                      const SizedBox(height: 6),
+                      const SizedBox(height: AppSizes.space8),
                       Text(
                         l10n.tripOpenPolls(openPolls),
                         style:
@@ -345,9 +351,9 @@ class _HeroTripCard extends ConsumerWidget {
                 ),
               ),
               if (group.tripStart == null) ...[
-                const SizedBox(width: 12),
+                const SizedBox(width: AppSizes.space12),
                 Padding(
-                  padding: const EdgeInsets.only(top: 2),
+                  padding: const EdgeInsets.only(top: AppSizes.space2),
                   child: TripTag(l10n.tripDatesOpen),
                 ),
               ],
@@ -385,17 +391,18 @@ class _TripRow extends StatelessWidget {
     return InkWell(
       onTap: () => context.push('/trip/${group.groupId}'),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.space16, vertical: AppSizes.space12),
         child: Row(
           children: [
             ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppSizes.radiusSm),
               child: SizedBox.square(
                 dimension: 56,
                 child: TripCover(group: group, animate: false),
               ),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSizes.space12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -406,7 +413,7 @@ class _TripRow extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: text.titleMedium,
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSizes.space2),
                   Text(
                     subtitle,
                     maxLines: 1,
@@ -417,7 +424,7 @@ class _TripRow extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+            AppIcon(AppIcons.chevronRight, color: scheme.onSurfaceVariant),
           ],
         ),
       ),
@@ -438,7 +445,7 @@ class _EmptyHero extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     // Brand colours on purpose: the card looks the same in light and dark.
     return ClipRRect(
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(AppSizes.radiusLg),
       child: ColoredBox(
         color: BrandColors.forest,
         child: Stack(
@@ -453,7 +460,8 @@ class _EmptyHero extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
+              padding: const EdgeInsets.fromLTRB(AppSizes.space16,
+                  AppSizes.space24, AppSizes.space16, AppSizes.space16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -464,7 +472,7 @@ class _EmptyHero extends StatelessWidget {
                       style: text.headlineSmall?.copyWith(color: Colors.white),
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: AppSizes.space8),
                   Padding(
                     padding: const EdgeInsets.only(right: 110),
                     child: Text(
@@ -473,13 +481,13 @@ class _EmptyHero extends StatelessWidget {
                           color: Colors.white.withValues(alpha: 0.8)),
                     ),
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: AppSizes.space24),
                   Row(
                     children: [
                       Expanded(
                         child: FilledButton.icon(
                           onPressed: onCreate,
-                          icon: const Icon(Icons.add_rounded),
+                          icon: const AppIcon(AppIcons.add),
                           label: Text(l10n.tripsPlanTrip),
                           style: FilledButton.styleFrom(
                             backgroundColor: Colors.white,
@@ -488,14 +496,15 @@ class _EmptyHero extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: AppSizes.space12),
                       TextButton(
                         onPressed: onJoin,
                         style: TextButton.styleFrom(
                           foregroundColor: Colors.white,
                           backgroundColor: Colors.white.withValues(alpha: 0.14),
                           minimumSize: const Size(0, 48),
-                          padding: const EdgeInsets.symmetric(horizontal: 18),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: AppSizes.space16),
                         ),
                         child: Text(l10n.tripsJoin),
                       ),
@@ -623,19 +632,19 @@ class _HowItWorks extends StatelessWidget {
       separatorIndent: 14 + 40 + 12,
       children: [
         _Step(
-          icon: Icons.style_rounded,
+          icon: AppIcons.cards,
           tint: colors.peach,
           title: l10n.tripsHowSwipe,
           body: l10n.tripsHowSwipeBody,
         ),
         _Step(
-          icon: Icons.map_rounded,
+          icon: AppIcons.map,
           tint: colors.sky,
           title: l10n.tripsHowDays,
           body: l10n.tripsHowDaysBody,
         ),
         _Step(
-          icon: Icons.receipt_long_rounded,
+          icon: AppIcons.receipt,
           tint: colors.mint,
           title: l10n.tripsHowCosts,
           body: l10n.tripsHowCostsBody,
@@ -653,7 +662,7 @@ class _Step extends StatelessWidget {
     required this.body,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final Color tint;
   final String title;
   final String body;
@@ -663,7 +672,8 @@ class _Step extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.space16, vertical: AppSizes.space12),
       child: Row(
         children: [
           Container(
@@ -671,17 +681,17 @@ class _Step extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(
               color: tint,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppSizes.radiusSm),
             ),
-            child: Icon(icon, size: 22, color: scheme.onSurface),
+            child: AppIcon(icon, size: 22, color: scheme.onSurface),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSizes.space12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: text.titleMedium),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSizes.space2),
                 Text(
                   body,
                   style: text.bodyMedium

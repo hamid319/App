@@ -4,6 +4,7 @@ import '../common/widgets/ticket.dart';
 import '../core/constants/sizes.dart';
 import '../l10n/l10n.dart';
 import 'theme_mode_controller.dart';
+import '../common/widgets/app_icon.dart';
 
 String themeModeName(AppLocalizations l10n, ThemeMode mode) => switch (mode) {
       ThemeMode.light => l10n.appearanceLight,
@@ -12,19 +13,21 @@ String themeModeName(AppLocalizations l10n, ThemeMode mode) => switch (mode) {
     };
 
 /// Bottom sheet with "System default", "Light" and "Dark".
-Future<void> showThemeModePicker(BuildContext context, WidgetRef ref) {
+Future<void> showThemeModePicker(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     // Above the shell's bottom navigation bar, which would cover the options.
     useRootNavigator: true,
-    builder: (sheetContext) {
+    // Its own Consumer: the page that opened the sheet is rebuilt (and its
+    // ref disposed) when the choice changes the theme or the language.
+    builder: (_) => Consumer(builder: (sheetContext, ref, _) {
       final selected = ref.read(themeModeControllerProvider);
       final l10n = sheetContext.l10n;
-      Widget option(ThemeMode mode, IconData icon) => ListTile(
-            leading: Icon(icon),
+      Widget option(ThemeMode mode, AppIconData icon) => ListTile(
+            leading: AppIcon(icon),
             title: Text(themeModeName(l10n, mode)),
             trailing: selected == mode
-                ? Icon(Icons.check_rounded,
+                ? AppIcon(AppIcons.check,
                     color: Theme.of(sheetContext).colorScheme.onSurface)
                 : null,
             onTap: () {
@@ -50,14 +53,14 @@ Future<void> showThemeModePicker(BuildContext context, WidgetRef ref) {
               ),
             ),
             _OptionsTicket(options: [
-              option(ThemeMode.system, Icons.brightness_auto_outlined),
-              option(ThemeMode.light, Icons.light_mode_outlined),
-              option(ThemeMode.dark, Icons.dark_mode_outlined),
+              option(ThemeMode.system, AppIcons.systemMode),
+              option(ThemeMode.light, AppIcons.lightMode),
+              option(ThemeMode.dark, AppIcons.darkMode),
             ]),
           ],
         ),
       );
-    },
+    }),
   );
 }
 

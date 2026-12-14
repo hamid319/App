@@ -16,6 +16,8 @@ import '../logic/trip_controller.dart';
 import '../widgets/trip_members_sheet.dart';
 import '../widgets/trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// The trip's swipe deck. Always open: every member swipes through the
 /// city's places whenever they like, and a place the group agrees on goes
@@ -136,15 +138,15 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
         final text = Theme.of(dialogContext).textTheme;
         final scheme = Theme.of(dialogContext).colorScheme;
         return AlertDialog(
-          icon: const IconBadge(
-              icon: Icons.favorite_rounded, tone: ChipTone.peach),
+          icon:
+              const IconBadge(icon: AppIcons.heartFilled, tone: ChipTone.peach),
           title: Text(l10n.tripSwipeMatchTitle),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(place.nameFor(lang),
                   textAlign: TextAlign.center, style: text.titleMedium),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.space8),
               Text(
                 l10n.tripSwipeMatchBody(names),
                 textAlign: TextAlign.center,
@@ -196,14 +198,14 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
       body = const SwipeDeckSkeleton();
     } else if (places.value!.isEmpty) {
       body = _DeckMessage(
-        icon: Icons.travel_explore_rounded,
+        icon: AppIcons.travelExplore,
         title: l10n.tripSwipeNoPlaces,
       );
     } else if (deck.isEmpty) {
       // Alone, every like is already a match; inviting is what comes next.
       final alone = trip != null && trip.members.length < 2;
       body = _DeckMessage(
-        icon: Icons.check_circle_outline,
+        icon: AppIcons.done,
         title: l10n.tripSwipeDone,
         body: alone ? l10n.tripSwipeDoneAloneBody : l10n.tripSwipeDoneBody,
         action: Column(
@@ -212,10 +214,10 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
             if (alone) ...[
               FilledButton.icon(
                 onPressed: () => copyTripInvite(context, trip),
-                icon: const Icon(Icons.person_add_alt_1_rounded, size: 20),
+                icon: const AppIcon(AppIcons.invite, size: 20),
                 label: Text(l10n.tripInviteFriends),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.space8),
             ],
             alone
                 ? OutlinedButton(
@@ -271,10 +273,10 @@ class _TripSwipeScreenState extends ConsumerState<TripSwipeScreen> {
               onPressed: () => _veto(current, mine?.veto, places.value!),
               style: TextButton.styleFrom(
                   foregroundColor: Theme.of(context).colorScheme.error),
-              icon: const Icon(Icons.block_rounded, size: 20),
+              icon: const AppIcon(AppIcons.block, size: 20),
               label: Text(l10n.tripSwipeVeto),
             ),
-          const SizedBox(width: 8),
+          const SizedBox(width: AppSizes.space8),
         ],
       ),
       body: body,
@@ -294,12 +296,14 @@ class _SwipeHint extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      padding: const EdgeInsets.fromLTRB(
+          AppSizes.space16, AppSizes.space4, AppSizes.space16, AppSizes.space8),
       child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 6, 6),
+        padding: const EdgeInsets.fromLTRB(AppSizes.space16, AppSizes.space12,
+            AppSizes.space8, AppSizes.space8),
         decoration: BoxDecoration(
           color: scheme.primaryContainer,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppSizes.radiusMd),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,9 +311,9 @@ class _SwipeHint extends StatelessWidget {
             Text(l10n.swipeHintTitle,
                 style: text.titleSmall
                     ?.copyWith(color: scheme.onPrimaryContainer)),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSizes.space4),
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsets.only(right: AppSizes.space8),
               child: Text(l10n.swipeHintBody,
                   style: text.bodyMedium
                       ?.copyWith(color: scheme.onPrimaryContainer)),
@@ -336,7 +340,7 @@ class _DeckMessage extends StatelessWidget {
     this.action,
   });
 
-  final IconData icon;
+  final AppIconData icon;
   final String title;
   final String? body;
   final Widget? action;
@@ -347,22 +351,22 @@ class _DeckMessage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32),
+        padding: const EdgeInsets.all(AppSizes.space32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             IconBadge(icon: icon, tone: ChipTone.mint),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSizes.space24),
             Text(title, textAlign: TextAlign.center, style: text.headlineSmall),
             if (body != null) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.space8),
               Text(body!,
                   textAlign: TextAlign.center,
                   style: text.bodyMedium
                       ?.copyWith(color: scheme.onSurfaceVariant)),
             ],
             if (action != null) ...[
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSizes.space24),
               action!,
             ],
           ],

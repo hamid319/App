@@ -11,6 +11,7 @@ import '../logic/trip_controller.dart';
 import 'trip_members_sheet.dart';
 import 'trip_next_steps.dart';
 import 'trip_ui.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// "How this trip works": the planning steps in order (swipe, fill the
 /// wishlist, create the day plan), each with what it does, and one button
@@ -132,8 +133,8 @@ class TripStepsCard extends ConsumerWidget {
       separatorIndent: 56,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(
-              AppSizes.space12, AppSizes.space12, AppSizes.space16, 10),
+          padding: const EdgeInsets.fromLTRB(AppSizes.space12, AppSizes.space12,
+              AppSizes.space16, AppSizes.space12),
           child: Row(
             children: [
               SizedBox.square(
@@ -206,10 +207,9 @@ class _StepRow extends StatelessWidget {
     final muted = !current && !optional;
 
     final Widget badge = done
-        ? Icon(Icons.check_circle_rounded, color: scheme.primary, size: 28)
+        ? AppIcon(AppIcons.done, color: scheme.primary, size: 28)
         : number == 0
-            ? Icon(Icons.person_add_alt_1_rounded,
-                color: scheme.onSurfaceVariant, size: 24)
+            ? AppIcon(AppIcons.invite, color: scheme.onSurfaceVariant, size: 24)
             : Container(
                 width: 28,
                 height: 28,
@@ -256,7 +256,7 @@ class _StepRow extends StatelessWidget {
                       ),
                     ),
                     if (optional) ...[
-                      const SizedBox(width: 8),
+                      const SizedBox(width: AppSizes.space8),
                       Text(l10n.tripStepsOptional,
                           style: text.labelSmall
                               ?.copyWith(color: scheme.onSurfaceVariant)),
@@ -264,7 +264,7 @@ class _StepRow extends StatelessWidget {
                   ],
                 ),
                 if (body != null) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSizes.space4),
                   Text(body!,
                       style: text.bodyMedium
                           ?.copyWith(color: scheme.onSurfaceVariant)),
@@ -284,7 +284,7 @@ class _StepRow extends StatelessWidget {
                 if (early case (final label, final onTap)?)
                   TextButton(onPressed: onTap, child: Text(label)),
                 if (secondary != null) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSizes.space4),
                   OutlinedButton(onPressed: onPressed, child: Text(secondary!)),
                 ],
               ],
@@ -312,10 +312,11 @@ class _Done extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      padding: const EdgeInsets.fromLTRB(AppSizes.space12, AppSizes.space12,
+          AppSizes.space12, AppSizes.space12),
       decoration: BoxDecoration(
         color: _green.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppSizes.radiusMd),
       ),
       child: Row(
         children: [
@@ -324,8 +325,7 @@ class _Done extends StatelessWidget {
             height: 36,
             decoration:
                 const BoxDecoration(color: _green, shape: BoxShape.circle),
-            child:
-                const Icon(Icons.check_rounded, color: Colors.white, size: 22),
+            child: const AppIcon(AppIcons.check, color: Colors.white, size: 22),
           ),
           const SizedBox(width: AppSizes.space12),
           Expanded(
@@ -354,7 +354,7 @@ class _Done extends StatelessWidget {
                 minimumSize: const Size(0, 40),
               ),
               onPressed: onInvite,
-              icon: const Icon(Icons.person_add_alt_1_rounded, size: 18),
+              icon: const AppIcon(AppIcons.invite, size: 18),
               label: Text(l10n.tripInvite),
             ),
         ],

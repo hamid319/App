@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/constants/colors.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// The three animated scenes of the onboarding, one per promise: swipe and
 /// vote together, a day plan on the map, costs split by themselves. Drawn
@@ -162,9 +163,9 @@ class SwipeVoteScene extends _LoopingScene {
   double get stillFrame => 0.8;
 
   static const _places = [
-    (Icons.museum_rounded, BrandColors.forest, BrandColors.forestLight),
-    (Icons.ramen_dining_rounded, BrandColors.coral, Color(0xFFFF8A4C)),
-    (Icons.park_rounded, Color(0xFF0E9F7E), Color(0xFF3CC39C)),
+    (AppIcons.museum, BrandColors.forest, BrandColors.forestLight),
+    (AppIcons.noodles, BrandColors.coral, Color(0xFFFF8A4C)),
+    (AppIcons.park, Color(0xFF0E9F7E), Color(0xFF3CC39C)),
   ];
 
   @override
@@ -220,7 +221,7 @@ class SwipeVoteScene extends _LoopingScene {
                                   colors: [b, a],
                                 ),
                               ),
-                              child: Icon(icon,
+                              child: AppIcon(icon,
                                   size: 64,
                                   color: Colors.white.withValues(alpha: 0.92)),
                             ),
@@ -241,7 +242,7 @@ class SwipeVoteScene extends _LoopingScene {
                                       border: Border.all(
                                           color: BrandColors.heart, width: 3),
                                     ),
-                                    child: const Icon(Icons.favorite_rounded,
+                                    child: const AppIcon(AppIcons.heartFilled,
                                         color: BrandColors.heart, size: 26),
                                   ),
                                 ),
@@ -315,11 +316,11 @@ class SwipeVoteScene extends _LoopingScene {
                         child: Stack(
                           alignment: Alignment.center,
                           children: [
-                            Icon(Icons.favorite_rounded,
+                            AppIcon(AppIcons.heartFilled,
                                 size: 22, color: scheme.surfaceContainerHigh),
                             Transform.scale(
                               scale: h,
-                              child: const Icon(Icons.favorite_rounded,
+                              child: const AppIcon(AppIcons.heartFilled,
                                   size: 22, color: BrandColors.heart),
                             ),
                           ],
@@ -364,7 +365,7 @@ class SwipeVoteScene extends _LoopingScene {
                             offset: Offset(0, 6)),
                       ],
                     ),
-                    child: const Icon(Icons.check_rounded,
+                    child: const AppIcon(AppIcons.check,
                         color: Colors.white, size: 34),
                   ),
                 ),
@@ -753,7 +754,7 @@ class SplitScene extends _LoopingScene {
                                 color: BrandColors.lime,
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: const Icon(Icons.restaurant_rounded,
+                              child: const AppIcon(AppIcons.food,
                                   size: 18, color: BrandColors.forest),
                             ),
                             const SizedBox(width: 10),
@@ -837,7 +838,7 @@ class SplitScene extends _LoopingScene {
                 child: done > 0
                     ? Transform.scale(
                         scale: done,
-                        child: const Icon(Icons.check_rounded,
+                        child: const AppIcon(AppIcons.check,
                             size: 16, color: Colors.white),
                       )
                     : null,

@@ -4,6 +4,7 @@ import '../common/widgets/ticket.dart';
 import '../core/constants/sizes.dart';
 import '../l10n/l10n.dart';
 import 'locale_controller.dart';
+import '../common/widgets/app_icon.dart';
 
 /// Language names are shown in their own language ("Deutsch", "English"), so
 /// people can find theirs even when the app is in a language they can't read.
@@ -14,18 +15,20 @@ String languageName(AppLocalizations l10n, String? code) => switch (code) {
     };
 
 /// Bottom sheet with "System default", "English" and "Deutsch".
-Future<void> showLanguagePicker(BuildContext context, WidgetRef ref) {
+Future<void> showLanguagePicker(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     // Above the shell's bottom navigation bar, which would cover the options.
     useRootNavigator: true,
-    builder: (sheetContext) {
+    // Its own Consumer: the page that opened the sheet is rebuilt (and its
+    // ref disposed) when the choice changes the theme or the language.
+    builder: (_) => Consumer(builder: (sheetContext, ref, _) {
       final selected = ref.read(localeControllerProvider)?.languageCode;
       final l10n = sheetContext.l10n;
       Widget option(String? code) => ListTile(
             title: Text(languageName(l10n, code)),
             trailing: selected == code
-                ? Icon(Icons.check_rounded,
+                ? AppIcon(AppIcons.check,
                     color: Theme.of(sheetContext).colorScheme.onSurface)
                 : null,
             onTap: () {
@@ -57,7 +60,7 @@ Future<void> showLanguagePicker(BuildContext context, WidgetRef ref) {
           ],
         ),
       );
-    },
+    }),
   );
 }
 

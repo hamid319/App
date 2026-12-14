@@ -142,10 +142,12 @@ class _PackingDoneState extends State<_PackingDone>
                           scale: _miles.value,
                           child: Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 6),
+                                horizontal: AppSizes.space12,
+                                vertical: AppSizes.space8),
                             decoration: BoxDecoration(
                               color: BrandColors.amber,
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius:
+                                  BorderRadius.circular(AppSizes.radiusLg),
                             ),
                             child: Text(
                               l10n.packingDoneMiles(milesPerPackedTrip),

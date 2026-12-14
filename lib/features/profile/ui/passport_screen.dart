@@ -24,6 +24,9 @@ import '../logic/passport_controller.dart';
 import '../logic/profile_controller.dart';
 import '../widgets/passport_stamp_view.dart';
 import '../../../core/services/image_cache.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 const _stampsPerPage = 4;
 const _paper = Color(0xFFF7F3E8);
@@ -186,11 +189,9 @@ class _PassportScreenState extends ConsumerState<PassportScreen>
       ));
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(
-              userMessage(e, fallback: l10n.passportShareError, l10n: l10n)),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ));
+        context.toast(
+            userMessage(e, fallback: l10n.passportShareError, l10n: l10n),
+            tone: ToastTone.error);
       }
     } finally {
       if (mounted) setState(() => _sharing = false);
@@ -211,7 +212,7 @@ class _PassportScreenState extends ConsumerState<PassportScreen>
       appBar: WalletAppBar(
         color: BrandColors.forest,
         onColor: Colors.white,
-        icon: Icons.public_rounded,
+        icon: AppIcons.world,
         title: l10n.passportTitle,
         actions: [
           if (list != null)
@@ -225,7 +226,7 @@ class _PassportScreenState extends ConsumerState<PassportScreen>
                   ? const SizedBox.square(
                       dimension: 20,
                       child: CircularProgressIndicator.adaptive(strokeWidth: 2))
-                  : const Icon(Icons.ios_share_rounded),
+                  : const AppIcon(AppIcons.share),
             ),
         ],
       ),
@@ -337,7 +338,7 @@ class _PassportScreenState extends ConsumerState<PassportScreen>
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           AnimatedBuilder(
             animation: Listenable.merge([_flip, _open]),
             builder: (context, _) => Text(
@@ -514,7 +515,7 @@ class _Shaded extends StatelessWidget {
 
 const _pageRadius = BorderRadius.horizontal(
   left: Radius.circular(4),
-  right: Radius.circular(14),
+  right: Radius.circular(AppSizes.radiusMd),
 );
 
 class _Cover extends StatelessWidget {
@@ -563,33 +564,36 @@ class _Cover extends StatelessWidget {
       child: Stack(fit: StackFit.expand, children: [
         // Embossed gold frame, like the border on a real passport.
         Container(
-          margin: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+          margin: const EdgeInsets.fromLTRB(AppSizes.space16, AppSizes.space16,
+              AppSizes.space16, AppSizes.space16),
           decoration: BoxDecoration(
             border: Border.all(color: _gold.withValues(alpha: 0.55)),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppSizes.radiusXs),
           ),
-          padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 12),
+          padding: const EdgeInsets.symmetric(
+              vertical: AppSizes.space24, horizontal: AppSizes.space12),
           child: Column(
             children: [
               foil(Text(l10n.passportCoverTitle,
-                  style: gold(20, spacing: 6, weight: FontWeight.w700))),
-              const SizedBox(height: 4),
+                  style: gold(20,
+                      spacing: AppSizes.space8, weight: FontWeight.w700))),
+              const SizedBox(height: AppSizes.space4),
               foil(Text(l10n.passportCoverSubtitle,
-                  style: gold(11, spacing: 3))),
+                  style: gold(11, spacing: AppSizes.space4))),
               const Spacer(),
               ClipRRect(
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(AppSizes.radiusLg),
                 child: const BrandMark(size: 96),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSizes.space24),
               if (name != null && name!.trim().isNotEmpty) ...[
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSizes.space8),
                 Text(name!, style: gold(13)),
               ],
               const Spacer(),
               Text(l10n.passportStampCount(stamps).toUpperCase(),
-                  style: gold(11, spacing: 2)),
-              const SizedBox(height: 12),
+                  style: gold(11, spacing: AppSizes.space2)),
+              const SizedBox(height: AppSizes.space12),
               // The e-passport chip symbol.
               Container(
                 width: 34,
@@ -719,7 +723,7 @@ class _PassportPage extends StatelessWidget {
             width: size,
             height: size,
             alignment: Alignment.center,
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppSizes.space12),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(color: _ink.withValues(alpha: 0.4)),
@@ -762,7 +766,8 @@ class _PassportPage extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+          padding: const EdgeInsets.fromLTRB(AppSizes.space16, AppSizes.space16,
+              AppSizes.space16, AppSizes.space16),
           child: LayoutBuilder(builder: (context, box) {
             final cellW = box.maxWidth / 2;
             final cellH = (box.maxHeight - 48) / 2;
@@ -906,12 +911,12 @@ class _DataPage extends StatelessWidget {
       color: Color(0xFF2B2A33), fontSize: 14, fontWeight: FontWeight.w600);
 
   Widget _field(String title, String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 8),
+        padding: const EdgeInsets.only(bottom: AppSizes.space8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(title.toUpperCase(), style: _label),
-            const SizedBox(height: 1),
+            const SizedBox(height: AppSizes.space2),
             Text(text,
                 style: _value, maxLines: 1, overflow: TextOverflow.ellipsis),
           ],
@@ -954,7 +959,8 @@ class _DataPage extends StatelessWidget {
       child: Stack(fit: StackFit.expand, children: [
         _paperPattern(0),
         Padding(
-          padding: const EdgeInsets.fromLTRB(22, 16, 18, 14),
+          padding: const EdgeInsets.fromLTRB(AppSizes.space24, AppSizes.space16,
+              AppSizes.space16, AppSizes.space16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -964,7 +970,7 @@ class _DataPage extends StatelessWidget {
                 Text('OWG', style: header),
               ]),
               const Divider(color: Color(0x338C8577), height: 16),
-              const SizedBox(height: 6),
+              const SizedBox(height: AppSizes.space8),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -979,7 +985,7 @@ class _DataPage extends StatelessWidget {
                     ),
                     child: photo,
                   ),
-                  const SizedBox(width: 14),
+                  const SizedBox(width: AppSizes.space16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -993,7 +999,7 @@ class _DataPage extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: AppSizes.space12),
               Row(children: [
                 Expanded(
                     child: _field(l10n.passportDataCountries, '$countries')),
@@ -1003,7 +1009,8 @@ class _DataPage extends StatelessWidget {
               const Spacer(),
               // Machine-readable zone, in the monospace type of real ones.
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+                padding: const EdgeInsets.symmetric(
+                    vertical: AppSizes.space8, horizontal: AppSizes.space4),
                 color: const Color(0x0F000000),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -1065,10 +1072,10 @@ class _PassportShareCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(AppSizes.radiusLg),
                   child: const BrandMark(size: 96),
                 ),
-                const SizedBox(width: 28),
+                const SizedBox(width: AppSizes.space32),
                 const Text('Out.We.Go',
                     style: TextStyle(
                         color: Colors.white,
@@ -1077,7 +1084,7 @@ class _PassportShareCard extends StatelessWidget {
                         letterSpacing: -1)),
               ],
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: AppSizes.space32),
             Text(title.toUpperCase(),
                 style: const TextStyle(
                     color: _gold,
@@ -1112,7 +1119,7 @@ class _PassportShareCard extends StatelessWidget {
                     color: Colors.white,
                     fontSize: 52,
                     fontWeight: FontWeight.w700)),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSizes.space16),
             Text(tagline,
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Color(0xB3FFFFFF), fontSize: 34)),

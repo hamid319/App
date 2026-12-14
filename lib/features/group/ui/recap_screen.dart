@@ -19,6 +19,8 @@ import '../widgets/recap_share_card.dart';
 import '../widgets/trip_ui.dart';
 import '../../../core/services/image_cache.dart';
 import '../../../app/theme.dart';
+import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Looking back on a trip: numbers, a photo collage, the planned places
 /// on a map, and a picture of it all to share.
@@ -181,14 +183,14 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
             const Spacer(),
             _sharing
                 ? const Padding(
-                    padding: EdgeInsets.all(12),
+                    padding: EdgeInsets.all(AppSizes.space12),
                     child: SizedBox.square(
                         dimension: 20,
                         child:
                             CircularProgressIndicator.adaptive(strokeWidth: 2)),
                   )
                 : GlassButton(
-                    icon: Icons.ios_share_rounded,
+                    icon: AppIcons.share,
                     tooltip: l10n.recapShare,
                     label: l10n.recapShare,
                     opacity: 1,
@@ -196,14 +198,14 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
                   ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         Text(l10n.recapTitle, style: text.displaySmall),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSizes.space4),
         Text(group.groupName ?? l10n.unnamedGroup, style: text.headlineSmall),
         if (subtitle.isNotEmpty)
           Text(subtitle,
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         TripCard(
           radius: 18,
           child: Column(
@@ -212,7 +214,7 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
                 stat(stats.days, l10n.recapStatDays(stats.days)),
                 stat(stats.members, l10n.recapStatMembers(stats.members)),
               ]),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.space12),
               Row(children: [
                 stat(stats.places, l10n.recapStatPlaces(stats.places)),
                 stat(stats.photos, l10n.recapStatPhotos(stats.photos)),
@@ -242,15 +244,15 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
           ),
         ),
         if (photos.isNotEmpty) ...[
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           ClipRRect(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
             child: GridView.count(
               crossAxisCount: photos.length == 1
                   ? 1
                   : (photos.length == 2 || photos.length == 4 ? 2 : 3),
-              mainAxisSpacing: 2,
-              crossAxisSpacing: 2,
+              mainAxisSpacing: AppSizes.space2,
+              crossAxisSpacing: AppSizes.space2,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               children: [
@@ -269,17 +271,18 @@ class _RecapBodyState extends ConsumerState<_RecapBody> {
           ),
         ],
         if (mapsReady && places != null && places.isNotEmpty) ...[
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSizes.space24),
           TripSectionHeader(
               group.isSolo ? l10n.recapPlacesSolo : l10n.recapPlaces),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSizes.space8),
           ClipRRect(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(AppSizes.radiusMd),
             child: SizedBox(
               height: 280,
               child: PlacesMap(
                 places: places,
-                onTapPlace: (place) => context.push('/place/${place.id}', extra: place),
+                onTapPlace: (place) =>
+                    context.push('/place/${place.id}', extra: place),
               ),
             ),
           ),

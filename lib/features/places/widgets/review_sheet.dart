@@ -8,6 +8,8 @@ import '../../../core/constants/sizes.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/review_controller.dart';
+import '../../../common/widgets/app_toast.dart';
+import '../../../common/widgets/app_icon.dart';
 
 /// Lets the signed-in user write, change or delete their review of
 /// [placeId]. [existing] fills in their earlier review.
@@ -54,14 +56,13 @@ class _ReviewSheetState extends ConsumerState<_ReviewSheet> {
     try {
       await action();
       navigator.pop();
-      messenger.showSnackBar(SnackBar(content: Text(doneMessage)));
+      messenger.toast(doneMessage, tone: ToastTone.success);
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
-      messenger.showSnackBar(SnackBar(
-        content:
-            Text(userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n)),
-      ));
+      messenger.toast(
+          userMessage(e, fallback: l10n.errorSaveReview, l10n: l10n),
+          tone: ToastTone.error);
     }
   }
 
@@ -122,10 +123,8 @@ class _ReviewSheetState extends ConsumerState<_ReviewSheet> {
                                 _rating = star;
                                 _showRatingError = false;
                               }),
-                      icon: Icon(
-                        star <= _rating
-                            ? Icons.star_rounded
-                            : Icons.star_outline_rounded,
+                      icon: AppIcon(
+                        star <= _rating ? AppIcons.starFilled : AppIcons.star,
                         color: star <= _rating
                             ? context.swipeColors.gold
                             : scheme.onSurfaceVariant,
