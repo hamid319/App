@@ -42,13 +42,14 @@ class PhotoCreditChip extends StatelessWidget {
         child: InkWell(
           onTap: () => showPhotoCredits(context, credits),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSizes.space12, vertical: AppSizes.space4),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const AppIcon(AppIcons.copyright,
                     size: 13, color: Colors.white),
-                const SizedBox(width: 5),
+                const SizedBox(width: AppSizes.space4),
                 Flexible(
                   child: ExcludeSemantics(
                     child: Text(
@@ -181,7 +182,7 @@ class _CreditLink extends StatelessWidget {
       onTap: () => onOpen(link),
       borderRadius: BorderRadius.circular(AppSizes.radiusXs),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2),
+        padding: const EdgeInsets.symmetric(vertical: AppSizes.space2),
         child: Text(
           label,
           style: base?.copyWith(

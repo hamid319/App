@@ -182,10 +182,10 @@ class _OnboardingPage extends StatelessWidget {
               builder: (context, scene) {
                 // -1..1 while this page slides out or in: the scene drifts
                 // a little slower than the page and fades at the edges.
-                final page = controller.hasClients &&
-                        controller.position.haveDimensions
-                    ? controller.page ?? index.toDouble()
-                    : index.toDouble();
+                final page =
+                    controller.hasClients && controller.position.haveDimensions
+                        ? controller.page ?? index.toDouble()
+                        : index.toDouble();
                 final offset = (index - page).clamp(-1.0, 1.0);
                 return Opacity(
                   opacity: 1 - offset.abs() * 0.6,
@@ -269,7 +269,7 @@ class _Dots extends StatelessWidget {
         for (var i = 0; i < count; i++)
           AnimatedContainer(
             duration: const Duration(milliseconds: 250),
-            margin: const EdgeInsets.only(right: 5),
+            margin: const EdgeInsets.only(right: AppSizes.space4),
             width: i == active ? 20 : 6,
             height: 6,
             decoration: BoxDecoration(
@@ -291,7 +291,7 @@ class _LanguageChip extends ConsumerWidget {
     final current = Localizations.localeOf(context).languageCode;
     final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.all(3),
+      padding: const EdgeInsets.all(AppSizes.space4),
       decoration: BoxDecoration(
         color: scheme.surface,
         borderRadius: BorderRadius.circular(999),
@@ -309,10 +309,11 @@ class _LanguageChip extends ConsumerWidget {
                     .setLanguage(code),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: AppSizes.space12, vertical: AppSizes.space8),
                   decoration: BoxDecoration(
-                    color: code == current ? scheme.primary : Colors.transparent,
+                    color:
+                        code == current ? scheme.primary : Colors.transparent,
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
@@ -320,9 +321,8 @@ class _LanguageChip extends ConsumerWidget {
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 12,
-                      color: code == current
-                          ? scheme.onPrimary
-                          : scheme.onSurface,
+                      color:
+                          code == current ? scheme.onPrimary : scheme.onSurface,
                     ),
                   ),
                 ),

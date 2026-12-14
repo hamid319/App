@@ -12,6 +12,7 @@ import '../logic/group_controller.dart';
 import 'trip_members_sheet.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// What is worth doing before the next trip, under its card on the trips
 /// tab. Dates and invite tick themselves off from the trip document; swipe
@@ -66,7 +67,7 @@ class TripNextSteps extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TripSectionHeader(l10n.tripNextSteps),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         for (final (i, step) in ordered.indexed) ...[
           if (i > 0)
             Padding(
@@ -131,7 +132,7 @@ class _Step extends StatelessWidget {
     const tone = TagTone.done;
     // Rows sit straight on the page, not in a card.
     return InkWell(
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppSizes.radiusSm),
       onTap: done ? null : onTap,
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: done ? 56 : 64),
@@ -144,7 +145,7 @@ class _Step extends StatelessWidget {
                 color: done
                     ? (dark ? tone.darkFill : tone.fill)
                     : context.pageFill,
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppSizes.radiusSm),
               ),
               child: AppIcon(
                 done ? AppIcons.check : icon,
@@ -152,7 +153,7 @@ class _Step extends StatelessWidget {
                 color: done ? (dark ? tone.darkInk : tone.ink) : context.onBg,
               ),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: AppSizes.space16),
             Expanded(
               child: done
                   ? Text(
@@ -176,7 +177,7 @@ class _Step extends StatelessWidget {
                       ],
                     ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSizes.space8),
             if (done)
               TripTag(context.l10n.tripStepDone, tone: tone)
             else

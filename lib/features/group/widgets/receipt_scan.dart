@@ -10,6 +10,7 @@ import '../data/receipt_scan_repository.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Photo of a receipt (camera or library) → read on the device → the
 /// review screen, where the payer checks the lines before saving.
@@ -63,7 +64,7 @@ Future<void> startReceiptScan(
         content: Row(
           children: [
             const CircularProgressIndicator.adaptive(),
-            const SizedBox(width: 20),
+            const SizedBox(width: AppSizes.space24),
             Expanded(child: Text(l10n.receiptReading)),
           ],
         ),

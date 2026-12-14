@@ -368,7 +368,7 @@ class _CityScenePreviewState extends State<_CityScenePreview> {
           const SizedBox(height: AppSizes.space16),
           // As on the trips tab: the big next-trip card, animated.
           ClipRRect(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppSizes.radiusLg),
             child: SizedBox(
               height: 232,
               child:
@@ -382,7 +382,7 @@ class _CityScenePreviewState extends State<_CityScenePreview> {
           Row(
             children: [
               ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppSizes.radiusSm),
                 child: SizedBox.square(
                   dimension: 56,
                   child: CityScene(cityId: _city, time: _time, animate: false),

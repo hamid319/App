@@ -7,6 +7,7 @@ import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Sheet to ask the group a question with two to six answers.
 Future<void> showPollSheet(BuildContext context, String groupId) {
@@ -16,7 +17,8 @@ Future<void> showPollSheet(BuildContext context, String groupId) {
     useSafeArea: true,
     backgroundColor: context.swipeColors.sheet,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
     ),
     builder: (_) => _PollSheet(groupId: groupId),
   );
@@ -74,17 +76,19 @@ class _PollSheetState extends ConsumerState<_PollSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.fromLTRB(
+            AppSizes.space16, 0, AppSizes.space16, AppSizes.space16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(l10n.tripNewPoll, style: text.headlineSmall),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.space12),
             InsetGroup(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppSizes.space16),
                   child: TextField(
                     controller: _question,
                     autofocus: true,
@@ -96,12 +100,13 @@ class _PollSheetState extends ConsumerState<_PollSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSizes.space16),
             InsetGroup(
               children: [
                 for (final (i, c) in _options.indexed)
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.space16),
                     child: TextField(
                       controller: c,
                       maxLength: 80,
@@ -122,7 +127,7 @@ class _PollSheetState extends ConsumerState<_PollSheet> {
                   label: Text(l10n.tripPollAddOption),
                 ),
               ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.space12),
             FloatingPrimaryButton(
               label: l10n.tripPollCreate,
               onPressed: _valid ? _create : null,

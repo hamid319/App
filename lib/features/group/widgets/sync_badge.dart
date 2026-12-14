@@ -7,6 +7,7 @@ import '../../../common/models/sync_status.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Small pill for the trip screens: "Offline" without a connection,
 /// "Syncing…" while local changes are still on their way. Nothing when
@@ -93,7 +94,8 @@ class _SyncBadgeState extends State<SyncBadge> {
           key: ValueKey(status),
           message: l10n.tripOfflineHint,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSizes.space12, vertical: AppSizes.space4),
             decoration: BoxDecoration(
               color: scheme.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(999),
@@ -108,7 +110,7 @@ class _SyncBadgeState extends State<SyncBadge> {
                   size: 14,
                   color: scheme.onSurfaceVariant,
                 ),
-                const SizedBox(width: 5),
+                const SizedBox(width: AppSizes.space4),
                 Text(
                   status == SyncStatus.offline
                       ? l10n.tripOffline

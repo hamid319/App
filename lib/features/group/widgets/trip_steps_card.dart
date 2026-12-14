@@ -133,8 +133,8 @@ class TripStepsCard extends ConsumerWidget {
       separatorIndent: 56,
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(
-              AppSizes.space12, AppSizes.space12, AppSizes.space16, 10),
+          padding: const EdgeInsets.fromLTRB(AppSizes.space12, AppSizes.space12,
+              AppSizes.space16, AppSizes.space12),
           child: Row(
             children: [
               SizedBox.square(
@@ -256,7 +256,7 @@ class _StepRow extends StatelessWidget {
                       ),
                     ),
                     if (optional) ...[
-                      const SizedBox(width: 8),
+                      const SizedBox(width: AppSizes.space8),
                       Text(l10n.tripStepsOptional,
                           style: text.labelSmall
                               ?.copyWith(color: scheme.onSurfaceVariant)),
@@ -264,7 +264,7 @@ class _StepRow extends StatelessWidget {
                   ],
                 ),
                 if (body != null) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSizes.space4),
                   Text(body!,
                       style: text.bodyMedium
                           ?.copyWith(color: scheme.onSurfaceVariant)),
@@ -284,7 +284,7 @@ class _StepRow extends StatelessWidget {
                 if (early case (final label, final onTap)?)
                   TextButton(onPressed: onTap, child: Text(label)),
                 if (secondary != null) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: AppSizes.space4),
                   OutlinedButton(onPressed: onPressed, child: Text(secondary!)),
                 ],
               ],
@@ -312,10 +312,11 @@ class _Done extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      padding: const EdgeInsets.fromLTRB(AppSizes.space12, AppSizes.space12,
+          AppSizes.space12, AppSizes.space12),
       decoration: BoxDecoration(
         color: _green.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppSizes.radiusMd),
       ),
       child: Row(
         children: [

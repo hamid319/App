@@ -219,7 +219,7 @@ abstract final class AppIcons {
   static const verified =
       AppIconData.huge(HugeIcons.strokeRoundedCheckmarkBadge01);
   static const vote = AppIconData.huge(HugeIcons.strokeRoundedCheckList);
-  static const walk = AppIconData.huge(HugeIcons.strokeRoundedWorkoutRun);
+  static const walk = AppIconData.huge(HugeIcons.strokeRoundedWalking);
   static const wallet = AppIconData.huge(HugeIcons.strokeRoundedWallet01);
   static const world = AppIconData.huge(HugeIcons.strokeRoundedGlobe02);
 }

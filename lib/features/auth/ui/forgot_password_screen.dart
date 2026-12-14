@@ -119,17 +119,17 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             alignment: Alignment.centerLeft,
             child: IconBadge(icon: AppIcons.passwordReset, size: 64),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSizes.space24),
           Text(l10n.forgotPasswordTitle, style: text.headlineMedium),
           const SizedBox(height: AppSizes.space8),
           Text(
             l10n.forgotPasswordBody,
             style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
           ),
-          const SizedBox(height: 28),
+          const SizedBox(height: AppSizes.space32),
           Ticket(
             raised: true,
-            padding: const EdgeInsets.all(AppSizes.space16 + 4),
+            padding: const EdgeInsets.all(AppSizes.space16 + AppSizes.space4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -152,7 +152,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSizes.space24),
                 if (error != null)
                   Container(
                     margin: const EdgeInsets.only(bottom: AppSizes.space16),
@@ -209,14 +209,14 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             size: 64,
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: AppSizes.space24),
         Text(l10n.resetLinkSentTitle, style: text.headlineMedium),
         const SizedBox(height: AppSizes.space8),
         Text(
           l10n.resetLinkSentBody(email),
           style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: AppSizes.space32),
         PrimaryButton(
           label: widget.fromSettings ? l10n.back : l10n.backToLogin,
           onPressed: _backToLogin,

@@ -60,7 +60,8 @@ class DiscoverLocationChip extends ConsumerWidget {
           customBorder: const StadiumBorder(),
           onTap: () => showLocationPicker(context, ref),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 6, 8, 6),
+            padding: const EdgeInsets.fromLTRB(AppSizes.space12,
+                AppSizes.space8, AppSizes.space8, AppSizes.space8),
             child: ExcludeSemantics(
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -70,7 +71,7 @@ class DiscoverLocationChip extends ConsumerWidget {
                     size: 16,
                     color: scheme.primary,
                   ),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: AppSizes.space4),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 120),
                     child: Text(
@@ -191,8 +192,8 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
             ),
             const SizedBox(height: AppSizes.space12),
             Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: AppSizes.space8,
+              runSpacing: AppSizes.space8,
               children: [
                 // The deck shows sights only, so a food filter could never
                 // match there.

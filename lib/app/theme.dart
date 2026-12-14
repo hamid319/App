@@ -330,7 +330,8 @@ class AppTheme {
         secondaryLabelStyle: textTheme.labelLarge?.copyWith(
           color: p.ink,
         ),
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+        padding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.space4, vertical: AppSizes.space2),
       ),
       checkboxTheme: CheckboxThemeData(
         shape: const CircleBorder(),

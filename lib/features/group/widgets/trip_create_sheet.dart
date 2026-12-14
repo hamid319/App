@@ -15,6 +15,7 @@ import 'calendar_trip_sheet.dart';
 import 'trip_created_celebration.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Sheet to plan a new trip: name, city and optional dates (also from a
 /// calendar event), optionally with [city] already picked. Returns the new
@@ -27,7 +28,8 @@ Future<({String id, bool swipe})?> showCreateTripSheet(BuildContext context,
     useSafeArea: true,
     backgroundColor: context.swipeColors.sheet,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
     ),
     builder: (_) => _CreateTripSheet(city: city),
   );
@@ -154,7 +156,8 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.fromLTRB(
+            AppSizes.space16, 0, AppSizes.space16, AppSizes.space16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -169,11 +172,12 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
                 label: Text(l10n.fromCalendar),
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: AppSizes.space4),
             InsetGroup(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppSizes.space16),
                   child: TextField(
                     controller: _name,
                     textCapitalization: TextCapitalization.sentences,
@@ -228,7 +232,7 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSizes.space16),
             if (_note case final note?) ...[
               Text(
                 note,
@@ -237,7 +241,7 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
                     color:
                         _noteIsError ? scheme.error : scheme.onSurfaceVariant),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.space12),
             ],
             FloatingPrimaryButton(
               label: l10n.tripCreateButton,

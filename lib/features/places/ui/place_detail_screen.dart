@@ -248,10 +248,10 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
                   _PerforatedTicket(
                     header: Padding(
                       padding: const EdgeInsets.fromLTRB(
-                        AppSizes.space16 + 4,
-                        AppSizes.space16 + 4,
-                        AppSizes.space16 + 4,
-                        AppSizes.space16 + 2,
+                        AppSizes.space16 + AppSizes.space4,
+                        AppSizes.space16 + AppSizes.space4,
+                        AppSizes.space16 + AppSizes.space4,
+                        AppSizes.space16 + AppSizes.space2,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -261,8 +261,8 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
                           if (tags.isNotEmpty) ...[
                             const SizedBox(height: AppSizes.space12),
                             Wrap(
-                              spacing: 6,
-                              runSpacing: 6,
+                              spacing: AppSizes.space8,
+                              runSpacing: AppSizes.space8,
                               children: [
                                 for (final (i, t) in tags.indexed)
                                   TagChip(
@@ -277,10 +277,10 @@ class _PlaceDetailContentState extends ConsumerState<_PlaceDetailContent> {
                         ? null
                         : Padding(
                             padding: const EdgeInsets.fromLTRB(
-                              AppSizes.space16 + 4,
-                              AppSizes.space16 + 2,
-                              AppSizes.space16 + 4,
-                              AppSizes.space16 + 4,
+                              AppSizes.space16 + AppSizes.space4,
+                              AppSizes.space16 + AppSizes.space2,
+                              AppSizes.space16 + AppSizes.space4,
+                              AppSizes.space16 + AppSizes.space4,
                             ),
                             child: Text(
                               description,
@@ -419,7 +419,7 @@ class _MetaRow extends StatelessWidget {
               children: [
                 AppIcon(AppIcons.starFilled,
                     size: 18, color: context.swipeColors.gold),
-                const SizedBox(width: 2),
+                const SizedBox(width: AppSizes.space2),
                 Text(
                   rating.toStringAsFixed(1),
                   style: style?.copyWith(
@@ -435,7 +435,7 @@ class _MetaRow extends StatelessWidget {
               children: [
                 AppIcon(AppIcons.place,
                     size: 16, color: scheme.onSurfaceVariant),
-                const SizedBox(width: 4),
+                const SizedBox(width: AppSizes.space4),
                 Flexible(child: Text(location, style: style)),
               ],
             ),
@@ -492,7 +492,7 @@ class _InfoRow extends StatelessWidget {
                   Text(label!,
                       style: text.labelMedium
                           ?.copyWith(color: scheme.onSurfaceVariant)),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: AppSizes.space2),
                 ],
                 Text(
                   value,

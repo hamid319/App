@@ -12,6 +12,7 @@ import '../models/place_model.dart';
 import '../utils/trip_dates.dart';
 import '../utils/trip_days.dart';
 import 'app_icon.dart';
+import '../../core/constants/sizes.dart';
 
 /// "Add to trip" for a place, from the place detail and the place tiles of
 /// the home feed and favorites: lists the user's trips (upcoming first) and
@@ -28,7 +29,8 @@ Future<void> showAddToTripSheet(BuildContext context, PlaceModel place) {
     useSafeArea: true,
     backgroundColor: context.swipeColors.sheet,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
     ),
     builder: (_) => AddToTripSheet(place: place),
   );
@@ -52,7 +54,7 @@ class AddToTripSheet extends ConsumerWidget {
     if (!account.hasValue && !account.hasError ||
         !trips.hasValue && !trips.hasError) {
       body = const Padding(
-        padding: EdgeInsets.all(32),
+        padding: EdgeInsets.all(AppSizes.space32),
         child: Center(child: CircularProgressIndicator.adaptive()),
       );
     } else if (trips.hasError) {
@@ -81,9 +83,10 @@ class AddToTripSheet extends ConsumerWidget {
               trips: split.upcoming,
             ),
             if (split.past.isNotEmpty) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.space16),
               Padding(
-                padding: const EdgeInsets.only(left: 4, bottom: 6),
+                padding: const EdgeInsets.only(
+                    left: AppSizes.space4, bottom: AppSizes.space8),
                 child: Text(
                   l10n.tripsPast,
                   style:
@@ -102,17 +105,18 @@ class AddToTripSheet extends ConsumerWidget {
           BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.8),
       child: ListView(
         shrinkWrap: true,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        padding: const EdgeInsets.fromLTRB(
+            AppSizes.space16, 0, AppSizes.space16, AppSizes.space24),
         children: [
           Text(l10n.addToTrip, style: text.headlineSmall),
-          const SizedBox(height: 2),
+          const SizedBox(height: AppSizes.space2),
           Text(
             place.nameFor(lang),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           body,
         ],
       ),
@@ -137,7 +141,7 @@ class _TripGroup extends StatelessWidget {
     if (trips.isEmpty) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppSizes.radiusMd),
       child: Material(
         color: scheme.surface,
         child: Column(
@@ -146,7 +150,8 @@ class _TripGroup extends StatelessWidget {
             for (final (i, trip) in trips.indexed) ...[
               if (i > 0)
                 Padding(
-                  padding: const EdgeInsets.only(left: 14 + 40 + 12),
+                  padding: const EdgeInsets.only(
+                      left: AppSizes.space16 + 40 + AppSizes.space12),
                   child: Divider(
                       height: 0.5,
                       thickness: 0.5,
@@ -212,7 +217,8 @@ class _TripRow extends ConsumerWidget {
     return InkWell(
       onTap: added.hasValue ? choose : null,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+            horizontal: AppSizes.space16, vertical: AppSizes.space12),
         child: Row(
           children: [
             Container(
@@ -220,12 +226,12 @@ class _TripRow extends ConsumerWidget {
               height: 40,
               decoration: BoxDecoration(
                 color: scheme.surfaceContainerHigh,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppSizes.radiusSm),
               ),
               child: AppIcon(AppIcons.trips,
                   size: 20, color: scheme.onSurfaceVariant),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppSizes.space12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -243,7 +249,7 @@ class _TripRow extends ConsumerWidget {
                 ],
               ),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: AppSizes.space8),
             isAdded
                 ? Semantics(
                     label: l10n.addToTripAdded,
@@ -274,7 +280,7 @@ class _NoTrips extends StatelessWidget {
           l10n.addToTripNoTrips,
           style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         ElevatedButton.icon(
           onPressed: onCreate,
           icon: const AppIcon(AppIcons.add),

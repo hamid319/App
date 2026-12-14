@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'app_icon.dart';
+import '../../core/constants/sizes.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String label;
@@ -29,7 +30,8 @@ class PrimaryButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         backgroundColor: backgroundColor,
         foregroundColor: textColor,
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+        padding: const EdgeInsets.symmetric(
+            vertical: AppSizes.space16, horizontal: AppSizes.space24),
       ),
       child: isLoading
           ? SizedBox(
@@ -46,7 +48,7 @@ class PrimaryButton extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     AppIcon(icon!, size: 20),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppSizes.space8),
                     Text(label),
                   ],
                 )

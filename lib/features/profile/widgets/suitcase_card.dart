@@ -50,10 +50,11 @@ class SuitcaseCard extends ConsumerWidget {
 
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(18)),
+      decoration:
+          BoxDecoration(borderRadius: BorderRadius.circular(AppSizes.radiusMd)),
       // In front, or the square Material would cover the rounded corners.
       foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppSizes.radiusMd),
         border: Border.all(color: scheme.outlineVariant),
       ),
       child: Material(
@@ -69,10 +70,11 @@ class SuitcaseCard extends ConsumerWidget {
                   children: [
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
+                          horizontal: AppSizes.space12,
+                          vertical: AppSizes.space4),
                       decoration: BoxDecoration(
                         color: scheme.primary,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(AppSizes.radiusSm),
                       ),
                       child: Text(
                         l10n.suitcaseLevel(p.level + 1),
@@ -120,7 +122,7 @@ class SuitcaseCard extends ConsumerWidget {
                     minHeight: 10,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSizes.space8),
                 Row(
                   children: [
                     Text(l10n.suitcaseMilesTotal(p.miles),
@@ -228,16 +230,17 @@ class _LockedExtra extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Container(
       width: 96,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.space8, vertical: AppSizes.space8),
       decoration: BoxDecoration(
         color: scheme.surface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppSizes.radiusMd),
         border: Border.all(color: scheme.primary.withValues(alpha: 0.35)),
       ),
       child: Column(
         children: [
           AppIcon(AppIcons.lock, size: 18, color: scheme.primary),
-          const SizedBox(height: 2),
+          const SizedBox(height: AppSizes.space2),
           Text(name,
               textAlign: TextAlign.center,
               style: text.labelSmall?.copyWith(fontWeight: FontWeight.w600)),

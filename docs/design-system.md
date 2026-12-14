@@ -9,6 +9,7 @@ For general UI/UX checks, the `ui-ux-pro-max` skill is installed in
 
 | Token | Value | Use for |
 |---|---|---|
+| `AppSizes.space2` | 2 | only between two stacked lines of text |
 | `AppSizes.space4` | 4 | icon to its label, inside chips |
 | `AppSizes.space8` | 8 | between items in a row, label to field |
 | `AppSizes.space12` | 12 | inside list rows, between cards in a list |
@@ -19,6 +20,10 @@ For general UI/UX checks, the `ui-ux-pro-max` skill is installed in
 - No other numbers in `EdgeInsets`, `SizedBox` or `gap`. If a value seems
   needed, it is a new token here first.
 - Content starts `screenEdge` (16) from the screen edge, on every screen.
+- Section headings (`TripSectionHeader`) start on the same edge as the
+  content below them; no extra indent.
+- Values above 32 (room for a fixed bottom bar, a map inset) and numbers
+  inside drawings (city scenes, duck, suitcase, logo) stay as they are.
 
 ## 2. Corners: four radii
 

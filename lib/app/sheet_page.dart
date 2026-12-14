@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/constants/sizes.dart';
 
 /// A GoRouter page shown as a tall bottom sheet over the current screen,
 /// like a card pulled out of the wallet. Pages pushed from inside it open
@@ -21,7 +22,8 @@ class SheetPage<T> extends Page<T> {
         showDragHandle: false,
         clipBehavior: Clip.antiAlias,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius:
+              BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
         ),
         builder: (_) => FractionallySizedBox(heightFactor: 0.94, child: child),
       );

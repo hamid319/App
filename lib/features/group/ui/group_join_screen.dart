@@ -7,6 +7,7 @@ import '../../../l10n/l10n.dart';
 import '../logic/group_controller.dart';
 import '../widgets/trip_joined_celebration.dart';
 import '../../../common/widgets/app_toast.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Target of an invite link: joins the trip, then opens it.
 class GroupJoinScreen extends ConsumerStatefulWidget {
@@ -59,7 +60,7 @@ class _GroupJoinScreenState extends ConsumerState<GroupJoinScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const CircularProgressIndicator.adaptive(),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSizes.space16),
             Text(context.l10n.joiningGroup),
           ],
         ),

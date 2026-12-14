@@ -30,9 +30,9 @@ class DiscoverScreen extends ConsumerWidget {
         ),
         actions: const [
           DiscoverLocationChip(),
-          SizedBox(width: 6),
+          SizedBox(width: AppSizes.space8),
           DiscoverFilterButton(),
-          SizedBox(width: 12),
+          SizedBox(width: AppSizes.space12),
         ],
       ),
       // Outside the shell there is no nav bar, so keep the buttons clear of
@@ -54,18 +54,18 @@ class _SwipeContent extends ConsumerWidget {
       loading: () => const SwipeDeckSkeleton(),
       error: (e, st) => Center(
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.all(AppSizes.space24),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               AppIcon(AppIcons.error,
                   size: 64, color: Theme.of(context).colorScheme.error),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.space16),
               Text(
                 context.l10n.errorLoadingPlacesTitle,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.space8),
               Text(
                 userMessage(e,
                     fallback: context.l10n.errorLoadPlaces, l10n: context.l10n),
@@ -73,7 +73,7 @@ class _SwipeContent extends ConsumerWidget {
                 style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.space16),
               ElevatedButton(
                 onPressed: () => ref.refresh(swipeControllerProvider),
                 child: Text(context.l10n.retry),
@@ -187,20 +187,20 @@ class _EmptyDeck extends ConsumerWidget {
 
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(32),
+        padding: const EdgeInsets.all(AppSizes.space32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             IconBadge(icon: icon, tone: tone),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSizes.space24),
             Text(title, style: text.headlineSmall, textAlign: TextAlign.center),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSizes.space8),
             Text(
               body,
               textAlign: TextAlign.center,
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSizes.space24),
             SizedBox(height: 48, child: action),
           ],
         ),

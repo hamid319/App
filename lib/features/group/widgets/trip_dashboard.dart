@@ -12,6 +12,7 @@ import '../logic/packing_controller.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// The ways from the trip page into its parts, each with what is in it:
 /// the map (days and stops, today's during the trip), the album and the
@@ -95,7 +96,7 @@ class TripDashboard extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Expanded(child: a),
-              const SizedBox(width: 8),
+              const SizedBox(width: AppSizes.space8),
               Expanded(child: b),
             ],
           ),
@@ -113,7 +114,7 @@ class TripDashboard extends ConsumerWidget {
           wide: true,
           onTap: () => context.push('/trip/$id/day/$mapDay'),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         pair(
           _Tile(
             icon: AppIcons.album,
@@ -137,7 +138,7 @@ class TripDashboard extends ConsumerWidget {
             onTap: () => context.push('/trip/$id/costs'),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         pair(
           _Tile(
             icon: AppIcons.trips,
@@ -207,10 +208,11 @@ class _Tile extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppSizes.radiusMd),
           onTap: onTap,
           child: TripCard(
-            padding: const EdgeInsets.fromLTRB(10, 10, 8, 10),
+            padding: const EdgeInsets.fromLTRB(AppSizes.space12,
+                AppSizes.space12, AppSizes.space8, AppSizes.space12),
             child: Row(
               children: [
                 Container(
@@ -218,11 +220,11 @@ class _Tile extends StatelessWidget {
                   height: 34,
                   decoration: BoxDecoration(
                     color: color.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppSizes.radiusSm),
                   ),
                   child: AppIcon(icon, size: 19, color: color),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: AppSizes.space12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

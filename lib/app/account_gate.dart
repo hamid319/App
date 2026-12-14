@@ -5,6 +5,7 @@ import '../common/widgets/duck_moment.dart';
 import '../features/auth/logic/auth_controller.dart';
 import '../l10n/l10n.dart';
 import '../common/widgets/app_icon.dart';
+import '../core/constants/sizes.dart';
 
 /// Why a guest is asked to create an account. Each reason has its own full
 /// sentence in the translations, because word order differs per language.
@@ -56,7 +57,7 @@ class AccountGate extends ConsumerWidget {
       appBar: AppBar(actions: guestActions),
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(32),
+          padding: const EdgeInsets.all(AppSizes.space32),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -65,20 +66,20 @@ class AccountGate extends ConsumerWidget {
                 const DuckMoment(mood: DuckMood.idle, size: 150)
               else
                 AppIcon(icon, size: 72, color: theme.colorScheme.primary),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSizes.space24),
               Text(
                 _title(context.l10n),
                 style: theme.textTheme.titleLarge,
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.space12),
               Text(
                 context.l10n.gateBody,
                 style: theme.textTheme.bodyMedium
                     ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: AppSizes.space32),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -86,7 +87,7 @@ class AccountGate extends ConsumerWidget {
                   child: Text(context.l10n.gateCreateAccount),
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.space12),
               TextButton(
                 onPressed: () => context.push('/login'),
                 child: Text(context.l10n.gateHaveAccount),

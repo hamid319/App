@@ -85,11 +85,12 @@ class TravelMapScreen extends ConsumerWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: theme.colorScheme.surface,
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(AppSizes.radiusMd),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 10),
+                          horizontal: AppSizes.space16,
+                          vertical: AppSizes.space12),
                       child: Text(
                         l10n.travelMapEmpty,
                         textAlign: TextAlign.center,
@@ -119,19 +120,20 @@ class _FriendsLegend extends ConsumerWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppSizes.radiusMd),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        padding: const EdgeInsets.fromLTRB(AppSizes.space16, AppSizes.space12,
+            AppSizes.space16, AppSizes.space12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(l10n.travelMapFriends, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSizes.space8),
             for (final f in friends.take(4))
               Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.only(bottom: AppSizes.space8),
                 child: Row(
                   children: [
                     MemberAvatar(
@@ -139,7 +141,7 @@ class _FriendsLegend extends ConsumerWidget {
                       name: ref.watch(_friendNameProvider(f.uid)).value ?? '?',
                       size: 26,
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: AppSizes.space12),
                     Expanded(
                       child: Text(
                         '${ref.watch(_friendNameProvider(f.uid)).value ?? '…'}'

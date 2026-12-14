@@ -14,6 +14,7 @@ import 'trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/app_toast.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Opens the share sheet with an invitation: the web link (friends join in
 /// the browser, no app needed) and the code for people with the app.
@@ -45,7 +46,8 @@ Future<void> showTripMembersSheet(
     useSafeArea: true,
     backgroundColor: context.swipeColors.sheet,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
     ),
     builder: (_) => _MembersSheet(group: group, userId: userId),
   );
@@ -70,11 +72,12 @@ class _MembersSheet extends ConsumerWidget {
       maxChildSize: 0.92,
       builder: (context, controller) => ListView(
         controller: controller,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        padding: const EdgeInsets.fromLTRB(
+            AppSizes.space16, 0, AppSizes.space16, AppSizes.space24),
         children: [
           Text(l10n.membersHeader(group.members.length),
               style: text.headlineSmall),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           if (showInvite)
             TripCard(
               child: Row(
@@ -104,7 +107,7 @@ class _MembersSheet extends ConsumerWidget {
             Text(l10n.joiningDisabled,
                 style:
                     text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSizes.space16),
           InsetGroup(
             separatorIndent: 14 + 40 + 12,
             children: [
@@ -135,10 +138,12 @@ Future<void> showTripActions(BuildContext context, WidgetRef ref,
     useSafeArea: true,
     backgroundColor: context.swipeColors.sheet,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
     ),
     builder: (sheetContext) => Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      padding: const EdgeInsets.fromLTRB(
+          AppSizes.space16, 0, AppSizes.space16, AppSizes.space24),
       child: InsetGroup(
         children: [
           ListTile(
@@ -237,11 +242,12 @@ class _MemberRow extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final name = memberName(ref, memberId, fallbackName);
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.space16, vertical: AppSizes.space8),
       child: Row(
         children: [
           MemberAvatar(id: memberId, name: name, size: 40),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSizes.space12),
           Expanded(
             child: Text(
               isMe ? l10n.memberYou(name) : name,

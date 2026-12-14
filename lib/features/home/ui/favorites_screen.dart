@@ -274,7 +274,7 @@ class _FilterChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.only(right: 6),
+      padding: const EdgeInsets.only(right: AppSizes.space8),
       child: Center(
         child: ChoiceChip(
           label: Text(label),

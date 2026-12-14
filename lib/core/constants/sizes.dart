@@ -1,6 +1,8 @@
 /// Spacing, radii and motion tokens. Spacing follows a 4 px grid.
 class AppSizes {
   // Spacing
+  /// Only between two stacked lines of text (title and subtitle).
+  static const double space2 = 2;
   static const double space4 = 4;
   static const double space8 = 8;
   static const double space12 = 12;

@@ -161,7 +161,8 @@ class _PackingBodyState extends ConsumerState<_PackingBody> {
         if (mine.where((i) => i.category == c).toList() case final items
             when items.isNotEmpty) ...[
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 8, 4, 6),
+            padding: const EdgeInsets.fromLTRB(AppSizes.space4, AppSizes.space8,
+                AppSizes.space4, AppSizes.space8),
             child: Text(packingCategoryLabel(l10n, c).toUpperCase(),
                 style: text.labelSmall?.copyWith(
                   color: scheme.onSurfaceVariant,
@@ -213,7 +214,8 @@ class _PackingBodyState extends ConsumerState<_PackingBody> {
       const SizedBox(height: AppSizes.space12),
       if (shared.isEmpty)
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+          padding: const EdgeInsets.symmetric(
+              vertical: AppSizes.space8, horizontal: AppSizes.space4),
           child: Text(l10n.packingSharedEmpty, style: text.bodyMedium),
         )
       else
@@ -246,13 +248,13 @@ class _PackingBodyState extends ConsumerState<_PackingBody> {
       if (suggestions.isNotEmpty) ...[
         const SizedBox(height: AppSizes.space16),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
+          padding: const EdgeInsets.symmetric(horizontal: AppSizes.space4),
           child: Text(l10n.packingSuggestions, style: text.titleSmall),
         ),
         const SizedBox(height: AppSizes.space8),
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: AppSizes.space8,
+          runSpacing: AppSizes.space8,
           children: [
             for (final s in suggestions)
               ActionChip(
@@ -315,7 +317,7 @@ class _ProgressCard extends ConsumerWidget {
                   children: [
                     Text(l10n.packingYouProgress(me.percent),
                         style: text.titleMedium),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: AppSizes.space8),
                     ClipRRect(
                       borderRadius: BorderRadius.circular(4),
                       child: TweenAnimationBuilder<double>(
@@ -342,7 +344,7 @@ class _ProgressCard extends ConsumerWidget {
             const SizedBox(height: AppSizes.space8),
             for (final (i, m) in others.indexed)
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
+                padding: const EdgeInsets.symmetric(vertical: AppSizes.space4),
                 child: Row(
                   children: [
                     MemberAvatar(
@@ -350,7 +352,7 @@ class _ProgressCard extends ConsumerWidget {
                       name: memberName(ref, m, ''),
                       size: 26,
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: AppSizes.space12),
                     Expanded(
                       child: Text(
                         memberName(ref, m, l10n.memberFallback(i + 1)),
@@ -404,7 +406,7 @@ class _Note extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         AppIcon(icon, size: 16, color: scheme.onSurfaceVariant),
-        const SizedBox(width: 8),
+        const SizedBox(width: AppSizes.space8),
         Expanded(
           child: Text(text,
               style: Theme.of(context)
@@ -442,7 +444,8 @@ class _CheckRow extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          padding: const EdgeInsets.symmetric(
+              horizontal: AppSizes.space16, vertical: AppSizes.space12),
           child: Row(
             children: [
               SizedBox(
@@ -460,7 +463,7 @@ class _CheckRow extends StatelessWidget {
                         ),
                       ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSizes.space12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -542,7 +545,8 @@ class _SharedRow extends ConsumerWidget {
                 // The theme's buttons are full width; this one sits in a row.
                 minimumSize: const Size(0, 36),
                 visualDensity: VisualDensity.compact,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: AppSizes.space12),
               ),
               child:
                   Text(l10n.packingBring, style: const TextStyle(fontSize: 14)),
@@ -603,7 +607,8 @@ class _AddField extends StatelessWidget {
     return InsetGroup(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(14, 2, 4, 2),
+          padding: const EdgeInsets.fromLTRB(AppSizes.space16, AppSizes.space2,
+              AppSizes.space4, AppSizes.space2),
           child: Row(
             children: [
               Expanded(
@@ -645,7 +650,7 @@ class _DeleteBackground extends StatelessWidget {
     return Container(
       color: scheme.error,
       alignment: Alignment.centerRight,
-      padding: const EdgeInsets.only(right: 20),
+      padding: const EdgeInsets.only(right: AppSizes.space16),
       child: AppIcon(AppIcons.delete, color: scheme.onError),
     );
   }

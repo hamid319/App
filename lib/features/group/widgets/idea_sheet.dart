@@ -9,6 +9,7 @@ import '../../../l10n/l10n.dart';
 import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Sheet to add an idea to the wishlist: free text or a link, or one of the
 /// city's places (only those can go into the day plan).
@@ -19,7 +20,8 @@ Future<void> showIdeaSheet(BuildContext context, GroupModel group) {
     useSafeArea: true,
     backgroundColor: context.swipeColors.sheet,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
     ),
     builder: (_) => _IdeaSheet(group: group),
   );
@@ -78,10 +80,11 @@ class _IdeaSheetState extends ConsumerState<_IdeaSheet> {
             BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
         child: ListView(
           shrinkWrap: true,
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          padding: const EdgeInsets.fromLTRB(
+              AppSizes.space16, 0, AppSizes.space16, AppSizes.space16),
           children: [
             Text(l10n.tripAddIdeaTitle, style: text.headlineSmall),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.space12),
             TextField(
               controller: _title,
               autofocus: true,
@@ -95,16 +98,17 @@ class _IdeaSheetState extends ConsumerState<_IdeaSheet> {
               onChanged: (_) => setState(() {}),
               onSubmitted: (_) => _add(),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.space12),
             FloatingPrimaryButton(
               label: l10n.tripAddIdeaButton,
               icon: AppIcons.add,
               onPressed: query.isEmpty ? null : () => _add(),
             ),
             if (suggestions.isNotEmpty) ...[
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSizes.space24),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: AppSizes.space4),
                 child: Text(
                   l10n.tripIdeaSuggestions(widget.group.location
                           ?.cityNameFor(context.l10n.localeName) ??
@@ -113,7 +117,7 @@ class _IdeaSheetState extends ConsumerState<_IdeaSheet> {
                       text.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.space8),
               InsetGroup(
                 separatorIndent: 14 + 40 + 12,
                 children: [
@@ -122,16 +126,18 @@ class _IdeaSheetState extends ConsumerState<_IdeaSheet> {
                       onTap: () => _add(place: place),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 8),
+                            horizontal: AppSizes.space16,
+                            vertical: AppSizes.space8),
                         child: Row(
                           children: [
                             ClipRRect(
-                              borderRadius: BorderRadius.circular(8),
+                              borderRadius:
+                                  BorderRadius.circular(AppSizes.radiusXs),
                               child: SizedBox.square(
                                   dimension: 40,
                                   child: PlacePhoto(place: place)),
                             ),
-                            const SizedBox(width: 12),
+                            const SizedBox(width: AppSizes.space12),
                             Expanded(
                               child: Text(place.nameFor(lang),
                                   maxLines: 1,

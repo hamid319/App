@@ -10,6 +10,7 @@ import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Sheet to add a shared expense: title, amount in euros, who paid
 /// (default: me) and who shares it (default: everyone), split equally.
@@ -26,7 +27,8 @@ Future<void> showExpenseSheet(
     useSafeArea: true,
     backgroundColor: context.swipeColors.sheet,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
     ),
     builder: (_) => _ExpenseSheet(group: group, uid: uid, expense: expense),
   );
@@ -171,7 +173,8 @@ class _ExpenseSheetState extends ConsumerState<_ExpenseSheet> {
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        padding: const EdgeInsets.fromLTRB(
+            AppSizes.space16, 0, AppSizes.space16, AppSizes.space16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -192,11 +195,12 @@ class _ExpenseSheetState extends ConsumerState<_ExpenseSheet> {
                   ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.space12),
             InsetGroup(
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppSizes.space16),
                   child: TextField(
                     controller: _title,
                     autofocus: !_editing,
@@ -206,7 +210,8 @@ class _ExpenseSheetState extends ConsumerState<_ExpenseSheet> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppSizes.space16),
                   child: TextField(
                     controller: _amount,
                     keyboardType:
@@ -220,11 +225,11 @@ class _ExpenseSheetState extends ConsumerState<_ExpenseSheet> {
             ),
             // Alone you paid it and it is yours: nothing to choose.
             if (!widget.group.isSolo) ...[
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.space16),
               _Label(l10n.tripExpensePaidBy),
               Wrap(
-                spacing: 8,
-                runSpacing: 8,
+                spacing: AppSizes.space8,
+                runSpacing: AppSizes.space8,
                 children: [
                   for (final (i, m) in members.indexed)
                     ChoiceChip(
@@ -234,11 +239,11 @@ class _ExpenseSheetState extends ConsumerState<_ExpenseSheet> {
                     ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.space16),
               _Label(l10n.tripExpenseSplitWith),
               Wrap(
-                spacing: 8,
-                runSpacing: 8,
+                spacing: AppSizes.space8,
+                runSpacing: AppSizes.space8,
                 children: [
                   for (final (i, m) in members.indexed)
                     FilterChip(
@@ -249,7 +254,7 @@ class _ExpenseSheetState extends ConsumerState<_ExpenseSheet> {
                     ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.space12),
               Text(
                 perPerson == null
                     ? l10n.tripExpenseSplitEqually
@@ -259,11 +264,11 @@ class _ExpenseSheetState extends ConsumerState<_ExpenseSheet> {
               ),
             ],
             if (_error != null) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.space8),
               Text(_error!,
                   style: text.bodyMedium?.copyWith(color: scheme.error)),
             ],
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSizes.space24),
             FloatingPrimaryButton(
               label: _editing ? l10n.save : l10n.tripAddExpense,
               icon: _editing ? AppIcons.check : AppIcons.add,
@@ -284,7 +289,8 @@ class _Label extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 4, bottom: 8),
+      padding:
+          const EdgeInsets.only(left: AppSizes.space4, bottom: AppSizes.space8),
       child: Text(
         text,
         style: Theme.of(context)

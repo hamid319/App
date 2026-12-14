@@ -8,6 +8,7 @@ import '../../../core/services/image_cache.dart';
 import '../../../l10n/l10n.dart';
 import '../../../common/widgets/app_toast.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// One journal photo, cropped to fill its box.
 class JournalImage extends StatelessWidget {
@@ -111,12 +112,12 @@ class _PhotoViewerState extends State<_PhotoViewer> {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(AppSizes.space8),
               child: Row(
                 children: [
                   if (widget.photos.length > 1)
                     Padding(
-                      padding: const EdgeInsets.only(left: 8),
+                      padding: const EdgeInsets.only(left: AppSizes.space8),
                       child: Text(
                         '${_page + 1} / ${widget.photos.length}',
                         style: const TextStyle(color: Colors.white),
@@ -139,7 +140,8 @@ class _PhotoViewerState extends State<_PhotoViewer> {
               alignment: Alignment.bottomCenter,
               child: SafeArea(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                  padding: const EdgeInsets.fromLTRB(
+                      AppSizes.space16, 0, AppSizes.space16, AppSizes.space16),
                   child: Text(text,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white, height: 1.4)),

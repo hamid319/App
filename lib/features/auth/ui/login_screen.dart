@@ -57,7 +57,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       // Scrollable so the keyboard cannot push the form off a small screen.
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.all(AppSizes.space24),
           child: Form(
             key: _formKey,
             child: Column(
@@ -68,24 +68,25 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   alignment: Alignment.centerLeft,
                   child: Wordmark(size: 22),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSizes.space24),
                 Text(
                   context.l10n.loginHeadline,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSizes.space8),
                 Text(
                   context.l10n.loginSubtitle,
                   style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                 ),
-                const SizedBox(height: 28),
+                const SizedBox(height: AppSizes.space32),
                 const SocialSignInButtons(),
                 const SizedBox(height: AppSizes.space24),
                 Ticket(
                   raised: true,
-                  padding: const EdgeInsets.all(AppSizes.space16 + 4),
+                  padding:
+                      const EdgeInsets.all(AppSizes.space16 + AppSizes.space4),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -108,7 +109,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           return null;
                         },
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: AppSizes.space16),
                       TextFormField(
                         controller: passwordController,
                         decoration: InputDecoration(
@@ -140,14 +141,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           child: Text(context.l10n.forgotPasswordLink),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: AppSizes.space8),
                       // Error message
                       authState.when(
                         data: (_) => const SizedBox.shrink(),
                         loading: () => const SizedBox.shrink(),
                         error: (error, stack) => Container(
-                          margin: const EdgeInsets.only(bottom: 16.0),
-                          padding: const EdgeInsets.all(12),
+                          margin:
+                              const EdgeInsets.only(bottom: AppSizes.space16),
+                          padding: const EdgeInsets.all(AppSizes.space12),
                           decoration: BoxDecoration(
                             color: Theme.of(context).colorScheme.errorContainer,
                             borderRadius:

@@ -270,7 +270,7 @@ class SettingsScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l10n.paypalHandleBody),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.space12),
             TextField(
               controller: controller,
               autofocus: true,
@@ -329,25 +329,25 @@ class SettingsScreen extends ConsumerWidget {
       title: l10n.privacy,
       children: [
         _bold(l10n.privacyWhatWeStore),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         Text(l10n.privacyItemAccount),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSizes.space4),
         Text(l10n.privacyItemTrips),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSizes.space4),
         Text(l10n.privacyItemLocation),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSizes.space4),
         Text(l10n.privacyItemReceipts),
-        const SizedBox(height: 4),
+        const SizedBox(height: AppSizes.space4),
         Text(l10n.privacyItemDiagnostics),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         _bold(l10n.privacyWhereStored),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         Text(l10n.privacyWhereStoredBody),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         _bold(l10n.privacyRights),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         Text(l10n.privacyRightsBody),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
@@ -382,17 +382,17 @@ class SettingsScreen extends ConsumerWidget {
       title: l10n.security,
       children: [
         _bold(l10n.securityHeader),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         Text(l10n.securityItemAuth),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         Text(l10n.securityItemHttps),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         _bold(l10n.securityTips),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppSizes.space8),
         Text(l10n.securityTipPassword),
         Text(l10n.securityTipLogout),
         Text(l10n.securityTipUpdate),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         Text(
           l10n.securityComingSoon,
           style: const TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
@@ -547,15 +547,15 @@ class _DeleteAccountTile extends ConsumerWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(l10n.deleteAccountIntro, style: bold),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.space8),
               Text(l10n.deleteAccountItemProfile),
               Text(l10n.deleteAccountItemActivity),
               Text(l10n.deleteAccountItemTrips),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.space16),
               Text(l10n.deleteAccountKeptTitle, style: bold),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppSizes.space8),
               Text(l10n.deleteAccountKeptBody),
-              const SizedBox(height: 16),
+              const SizedBox(height: AppSizes.space16),
               Text(l10n.deleteAccountIrreversible, style: bold),
             ],
           ),
@@ -593,7 +593,7 @@ class _DeleteAccountTile extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l10n.deleteAccountPasswordBody),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppSizes.space12),
             TextField(
               controller: controller,
               autofocus: true,
@@ -718,7 +718,7 @@ class _ProfileCard extends ConsumerWidget {
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(2),
+            padding: const EdgeInsets.all(AppSizes.space2),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
@@ -734,7 +734,7 @@ class _ProfileCard extends ConsumerWidget {
                     child: AppIcon(AppIcons.profile, color: scheme.onSurface),
                   ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSizes.space12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -745,7 +745,7 @@ class _ProfileCard extends ConsumerWidget {
                   overflow: TextOverflow.ellipsis,
                   style: text.titleMedium,
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: AppSizes.space2),
                 Text(
                   hasAccount
                       ? l10n.profileStats(favorites, groups)

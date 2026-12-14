@@ -151,7 +151,8 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                       size: 240, color: Colors.white.withValues(alpha: 0.06)),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 8, 16),
+                  padding: const EdgeInsets.fromLTRB(AppSizes.space16,
+                      AppSizes.space12, AppSizes.space8, AppSizes.space16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -162,12 +163,13 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                             height: 26,
                             decoration: BoxDecoration(
                               color: BrandColors.amber,
-                              borderRadius: BorderRadius.circular(7),
+                              borderRadius:
+                                  BorderRadius.circular(AppSizes.radiusXs),
                             ),
                             child: const AppIcon(AppIcons.flight,
                                 size: 16, color: BrandColors.forest),
                           ),
-                          const SizedBox(width: 8),
+                          const SizedBox(width: AppSizes.space8),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,7 +200,7 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: AppSizes.space4),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -259,12 +261,14 @@ class SimplifiedProfileScreen extends ConsumerWidget {
                       // Machine-readable zone, as at the foot of a
                       // passport.
                       Container(
-                        margin: const EdgeInsets.only(right: 8),
+                        margin: const EdgeInsets.only(right: AppSizes.space8),
                         padding: const EdgeInsets.symmetric(
-                            vertical: 8, horizontal: 6),
+                            vertical: AppSizes.space8,
+                            horizontal: AppSizes.space8),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius:
+                              BorderRadius.circular(AppSizes.radiusXs),
                         ),
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
@@ -465,11 +469,12 @@ class _WalletCard extends StatelessWidget {
                 top: 0,
                 height: _walletPeek,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppSizes.space16),
                   child: Row(
                     children: [
                       AppIcon(icon, color: onColor, size: 22),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: AppSizes.space12),
                       Expanded(
                         child: Text(title,
                             style: text.titleMedium?.copyWith(
@@ -506,7 +511,7 @@ class _IdField extends StatelessWidget {
     return Expanded(
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppSizes.radiusXs),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

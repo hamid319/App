@@ -317,7 +317,8 @@ class TagChip extends StatelessWidget {
       ChipTone.gold => c.gold.withValues(alpha: 0.35),
     };
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.space12, vertical: AppSizes.space4),
       decoration: BoxDecoration(
         color: fill,
         borderRadius: BorderRadius.circular(999),
@@ -327,7 +328,7 @@ class TagChip extends StatelessWidget {
         children: [
           if (icon != null) ...[
             AppIcon(icon!, size: 14, color: scheme.onSurface),
-            const SizedBox(width: 4),
+            const SizedBox(width: AppSizes.space4),
           ],
           // Narrow tiles (sliders) shorten long types instead of overflowing.
           Flexible(

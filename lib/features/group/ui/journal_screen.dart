@@ -22,6 +22,7 @@ import '../widgets/sync_badge.dart';
 import '../widgets/trip_ui.dart';
 import '../../../app/theme.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// The trip album: everyone's photos as one grid per trip day, notes
 /// below them. Anyone on the trip can save any photo to their phone.
@@ -90,7 +91,7 @@ class JournalScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: AppSizes.space12),
                     Expanded(
                       child: FloatingPrimaryButton(
                         label: l10n.journalAddShort,
@@ -140,7 +141,8 @@ Future<void> _addPhotos(
         shrinkWrap: true,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+            padding: const EdgeInsets.fromLTRB(AppSizes.space16,
+                AppSizes.space16, AppSizes.space16, AppSizes.space8),
             child: Text(l10n.albumWhichDay,
                 style: Theme.of(context).textTheme.titleMedium),
           ),
@@ -150,7 +152,7 @@ Future<void> _addPhotos(
                   i + 1, DateFormat.MMMMEEEEd(locale).format(d))),
               onTap: () => Navigator.pop(context, d),
             ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.space12),
         ],
       ),
     );
@@ -222,7 +224,7 @@ class _JournalBody extends ConsumerWidget {
               ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         // Which part of the trip this is; the trip page leads here.
         Text(
           l10n.tripTabJournal,
@@ -231,23 +233,24 @@ class _JournalBody extends ConsumerWidget {
           style: text.headlineMedium,
         ),
         if (ref.watch(albumUploadProvider)[group.groupId] case final up?) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSizes.space12),
           Text(l10n.journalUploading(up.done + 1, up.total),
               style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
-          const SizedBox(height: 6),
+          const SizedBox(height: AppSizes.space8),
           LinearProgressIndicator(value: up.done / up.total),
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSizes.space16),
         if (entries.isEmpty)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 32, 16, 0),
+            padding: const EdgeInsets.fromLTRB(
+                AppSizes.space16, AppSizes.space32, AppSizes.space16, 0),
             child: Column(
               children: [
                 const DuckMoment(mood: DuckMood.idle, size: 130),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSizes.space12),
                 Text(l10n.journalEmptyTitle,
                     textAlign: TextAlign.center, style: text.titleLarge),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSizes.space8),
                 Text(
                   group.isSolo
                       ? l10n.journalEmptyBodySolo
@@ -271,9 +274,10 @@ class _JournalBody extends ConsumerWidget {
             ),
           ),
           for (final day in days) ...[
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSizes.space24),
             Padding(
-              padding: const EdgeInsets.only(left: 4, bottom: 8),
+              padding: const EdgeInsets.only(
+                  left: AppSizes.space4, bottom: AppSizes.space8),
               child: Text(
                 _dayLabel(l10n, day, locale).toUpperCase(),
                 style: text.labelSmall?.copyWith(
@@ -286,7 +290,7 @@ class _JournalBody extends ConsumerWidget {
             _DayPhotos(group: group, uid: uid, entries: day.entries),
             for (final entry in day.entries)
               if (entry.text.isNotEmpty) ...[
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSizes.space12),
                 _EntryCard(group: group, uid: uid, entry: entry),
               ],
           ],
@@ -377,13 +381,15 @@ class _DayPhotos extends ConsumerWidget {
         );
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppSizes.radiusMd),
       child: GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         padding: EdgeInsets.zero,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3, mainAxisSpacing: 2, crossAxisSpacing: 2),
+            crossAxisCount: 3,
+            mainAxisSpacing: AppSizes.space2,
+            crossAxisSpacing: AppSizes.space2),
         itemCount: items.length,
         itemBuilder: (context, i) => Semantics(
           button: true,
@@ -467,14 +473,15 @@ class _EntryCard extends ConsumerWidget {
     }
 
     return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AppSizes.radiusMd),
       child: ColoredBox(
         color: scheme.surface,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: EdgeInsets.fromLTRB(16, 12, mine ? 4 : 16, 10),
+              padding: EdgeInsets.fromLTRB(AppSizes.space16, AppSizes.space12,
+                  mine ? AppSizes.space4 : AppSizes.space16, AppSizes.space12),
               child: Row(
                 children: [
                   MemberAvatar(
@@ -482,7 +489,7 @@ class _EntryCard extends ConsumerWidget {
                     name: memberName(ref, entry.authorUid, name),
                     size: 36,
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: AppSizes.space12),
                   Expanded(
                     child: Text(meta,
                         maxLines: 1,
@@ -512,11 +519,12 @@ class _EntryCard extends ConsumerWidget {
             ),
             if (entry.text.isNotEmpty)
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                padding: const EdgeInsets.fromLTRB(AppSizes.space16,
+                    AppSizes.space12, AppSizes.space16, AppSizes.space16),
                 child: Text(entry.text, style: text.bodyLarge),
               )
             else
-              const SizedBox(height: 4),
+              const SizedBox(height: AppSizes.space4),
           ],
         ),
       ),

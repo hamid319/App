@@ -17,6 +17,7 @@ import '../logic/trip_controller.dart';
 import 'trip_ui.dart';
 import '../../../common/widgets/confirm_dialog.dart';
 import '../../../common/widgets/app_icon.dart';
+import '../../../core/constants/sizes.dart';
 
 /// Sheet to add a journal entry: day, text and up to six photos. With
 /// [entry] it edits that entry's text instead.
@@ -31,7 +32,8 @@ Future<void> showJournalEntrySheet(
     useSafeArea: true,
     backgroundColor: context.swipeColors.sheet,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      borderRadius:
+          BorderRadius.vertical(top: Radius.circular(AppSizes.radiusLg)),
     ),
     builder: (_) => _JournalEntrySheet(group: group, entry: entry),
   );
@@ -189,17 +191,19 @@ class _JournalEntrySheetState extends ConsumerState<_JournalEntrySheet> {
         padding:
             EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          padding: const EdgeInsets.fromLTRB(
+              AppSizes.space16, 0, AppSizes.space16, AppSizes.space16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(_editing ? l10n.journalEditText : l10n.journalAddEntry,
                   style: text.headlineSmall),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppSizes.space12),
               if (!_editing && _days.length > 1) ...[
                 Padding(
-                  padding: const EdgeInsets.only(left: 4, bottom: 8),
+                  padding: const EdgeInsets.only(
+                      left: AppSizes.space4, bottom: AppSizes.space8),
                   child: Text(l10n.journalDay,
                       style: text.labelSmall
                           ?.copyWith(color: scheme.onSurfaceVariant)),
@@ -222,12 +226,13 @@ class _JournalEntrySheetState extends ConsumerState<_JournalEntrySheet> {
                     },
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSizes.space16),
               ],
               InsetGroup(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.space16),
                     child: TextField(
                       controller: _text,
                       autofocus: _editing,
@@ -249,7 +254,7 @@ class _JournalEntrySheetState extends ConsumerState<_JournalEntrySheet> {
                 ],
               ),
               if (!_editing) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: AppSizes.space12),
                 if (_photos.isNotEmpty)
                   SizedBox(
                     height: 76,
@@ -296,13 +301,13 @@ class _JournalEntrySheetState extends ConsumerState<_JournalEntrySheet> {
                 ),
               ],
               if (progress != null) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSizes.space8),
                 LinearProgressIndicator(
                   value: progress.total == 0
                       ? null
                       : progress.done / progress.total,
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: AppSizes.space8),
                 Text(
                   l10n.journalUploading(
                       (progress.done + 1).clamp(1, progress.total),
@@ -312,11 +317,11 @@ class _JournalEntrySheetState extends ConsumerState<_JournalEntrySheet> {
                 ),
               ],
               if (_error != null) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSizes.space8),
                 Text(_error!,
                     style: text.bodyMedium?.copyWith(color: scheme.error)),
               ],
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSizes.space24),
               FloatingPrimaryButton(
                 label: _editing ? l10n.save : l10n.journalAddEntry,
                 icon: _editing ? AppIcons.check : AppIcons.add,
@@ -347,7 +352,7 @@ class _Thumb extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppSizes.radiusSm),
             child:
                 Image.file(File(file.path), fit: BoxFit.cover, cacheWidth: 228),
           ),
@@ -361,7 +366,7 @@ class _Thumb extends StatelessWidget {
                 child: GestureDetector(
                   onTap: onRemove,
                   child: Container(
-                    padding: const EdgeInsets.all(3),
+                    padding: const EdgeInsets.all(AppSizes.space4),
                     decoration: const BoxDecoration(
                       color: Colors.black54,
                       shape: BoxShape.circle,

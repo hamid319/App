@@ -292,7 +292,8 @@ class PhotoChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.space12, vertical: AppSizes.space4),
       decoration: BoxDecoration(
         color: PhotoColors.chip,
         borderRadius: BorderRadius.circular(999),
