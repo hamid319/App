@@ -6,21 +6,30 @@ import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 /// SDK. The token comes from the git-ignored ios/Flutter/Secrets.xcconfig
 /// (via Info.plist, read by AppDelegate over a channel) or
 /// android/local.properties (a string resource the Android SDK reads
-/// itself, so Android is assumed set up). Never put the token in Dart code.
+/// itself, and MainActivity hands out over the same channel). Never put the
+/// token in Dart code.
 class MapsAvailability {
   static const _channel = MethodChannel('outwego/maps');
 
   Future<bool> isConfigured() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS) return true;
+    final token = await accessToken();
+    if (token == null) return false;
+    MapboxOptions.setAccessToken(token);
+    return true;
+  }
+
+  /// The public (`pk.`) token, for Mapbox web APIs such as Directions;
+  /// null when it is not set up.
+  static Future<String?> accessToken() async {
+    if (kIsWeb) return null;
     try {
       final token = await _channel.invokeMethod<String>('accessToken');
-      if (token == null || token.isEmpty) return false;
-      MapboxOptions.setAccessToken(token);
-      return true;
+      return token == null || token.isEmpty ? null : token;
     } on PlatformException {
-      return false;
+      return null;
     } on MissingPluginException {
-      return false;
+      return null;
     }
   }
 }

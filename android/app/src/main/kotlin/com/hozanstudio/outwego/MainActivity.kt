@@ -12,6 +12,18 @@ import java.io.File
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Mapbox public token for Dart (Directions API). The Maps SDK reads
+        // the same string resource itself; it comes from local.properties.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "outwego/maps")
+            .setMethodCallHandler { call, result ->
+                if (call.method != "accessToken") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                val id = resources.getIdentifier("mapbox_access_token", "string", packageName)
+                val token = if (id == 0) "" else getString(id)
+                result.success(token.ifEmpty { null })
+            }
         // Receipt scan: Google ML Kit text recognition with the bundled
         // model, entirely on the device; the photo stays here.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "outwego/text_recognition")

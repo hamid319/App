@@ -363,6 +363,8 @@ class _DayMap extends StatelessWidget {
       people: people,
       numbered: true,
       bottomInset: MediaQuery.sizeOf(context).height * _sheetStart,
+      // Status bar and the floating back button (8 + 44 below the bar).
+      topInset: MediaQuery.paddingOf(context).top + 52,
       onTapPlace: (place) => context.push('/place/${place.id}', extra: place),
     );
   }
