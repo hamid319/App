@@ -23,6 +23,7 @@ import { extraDraft, extraPopularity, extraType } from "./extras.js";
 import { overtureCandidates, type OvertureRow } from "./overture.js";
 import { selectVenues, venueCandidates, venueDraft, venuePopularity, venueScore, type VenueCandidate } from "./venues.js";
 import type { EntityInfo, PhotoMetadata, WikimediaSource } from "./wikimedia.js";
+import { isLatin, readableNames } from "./names.js";
 
 /** What collect needs from the outside world (fakes in tests). */
 export interface CollectSources {
@@ -267,6 +268,11 @@ async function enrichVenues(
       venueScore(candidate.place.tags, candidate.distanceKm, radiusKm, draft.photos.length > 0),
     );
     const entity = draft.wikidataId ? info.get(draft.wikidataId) : undefined;
+    // A local name in another script: Wikidata's English and German labels
+    // read better than the transliteration the draft fell back to.
+    if (entity && !isLatin(candidate.place.tags.name)) {
+      draft.names = readableNames(candidate.place.tags, entity.labels);
+    }
     for (const lang of ["en", "de"] as Lang[]) {
       const title = entity?.wikipediaTitles[lang];
       const summary = title ? await wikimedia.wikipediaSummary(lang, title) : null;
