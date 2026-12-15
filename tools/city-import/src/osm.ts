@@ -67,12 +67,29 @@ export function fetchCityVenues(http: WikimediaHttp, center: Coordinates, radius
   return overpass(http, venueQuery(center, radiusKm));
 }
 
+/** The main Overpass server first, then public mirrors when it is busy. */
+const OVERPASS_SERVERS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+];
+
 async function overpass(http: WikimediaHttp, query: string): Promise<OsmPlace[]> {
-  const url = new URL("https://overpass-api.de/api/interpreter");
-  url.searchParams.set("data", query);
-  const data = await http.json<OverpassResponse>(url, 260_000, 120 * 1024 * 1024);
+  let data: OverpassResponse | undefined;
+  for (const [i, server] of OVERPASS_SERVERS.entries()) {
+    const url = new URL(server);
+    url.searchParams.set("data", query);
+    try {
+      data = await http.json<OverpassResponse>(url, 260_000, 120 * 1024 * 1024);
+      break;
+    } catch (error) {
+      // A busy mirror may answer with an HTML error page: try the next one.
+      if (i === OVERPASS_SERVERS.length - 1) throw error;
+    }
+  }
   const places: OsmPlace[] = [];
-  for (const element of data.elements ?? []) {
+  for (const element of data?.elements ?? []) {
     const lat = element.lat ?? element.center?.lat;
     const lng = element.lon ?? element.center?.lon;
     if (lat === undefined || lng === undefined || !element.tags?.name) continue;
