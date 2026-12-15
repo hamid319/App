@@ -7,9 +7,10 @@
 //   1. OpenStreetMap's name in that language (name:en / name:de)
 //   2. Wikidata's label in that language (when the place has an item)
 //   3. for German: the English name
-//   4. OpenStreetMap's international or Latin name (int_name, name:latin,
-//      name:en-Latn)
-//   5. the local name transliterated to Latin letters (last resort)
+//   4. OpenStreetMap's international, Latin or romanized name (int_name,
+//      name:latin, name:ja_rm, name:th-Latn …)
+//   5. for a mixed name ("KungFu Noodle 武功牛"): its Latin part
+//   6. the local name transliterated to Latin letters (last resort)
 import anyAscii from "any-ascii";
 
 import type { Lang, Localized } from "./model.js";
@@ -32,6 +33,24 @@ export function transliterate(text: string): string {
 
 type Tags = Record<string, string | undefined>;
 
+/** Scripts any-ascii reads poorly (kanji come out as Chinese): dropped from mixed names. */
+const FOREIGN_RUN = /[\s()（）\[\]【】「」·・-]*[֐-ۿݐ-ݿऀ-෿฀-໿က-႟ᄀ-ᇿ぀-ヿ㄰-㆏㐀-鿿가-힯]+[()（）\[\]【】「」]*/g;
+
+/** OSM's romanized names, e.g. name:ja_rm, name:ja-Latn, name:th-Latn. */
+function romanized(tags: Tags): string[] {
+  return Object.entries(tags)
+    .filter(([k]) => /^name:[a-z]{2,3}([-_](Latn|rm)|-Latn-.+)$/.test(k))
+    .map(([, v]) => v ?? "");
+}
+
+/** The Latin part of a mixed [name], or undefined if too little of it is Latin. */
+function latinPart(name: string): string | undefined {
+  const rest = name.replace(FOREIGN_RUN, " ").replace(/\(\s*\)/g, " ").replace(/\s+/g, " ")
+    .replace(/^[\s\-–|/,]+|[\s\-–|/,]+$/g, "");
+  if ((rest.match(/[A-Za-zÀ-ɏ]/g) ?? []).length < 3) return undefined;
+  return isLatin(rest) ? rest : transliterate(rest);
+}
+
 /** Names in English and German for a place with OSM [tags] and, if known, its Wikidata [labels]. */
 export function readableNames(tags: Tags, labels: Partial<Localized> = {}): Localized {
   const local = tags.name ?? "";
@@ -39,7 +58,10 @@ export function readableNames(tags: Tags, labels: Partial<Localized> = {}): Loca
     return { en: tags["name:en"] ?? local, de: tags["name:de"] ?? local };
   }
   const en =
-    [tags["name:en"], labels.en, tags.int_name, tags["name:latin"], tags["name:en-Latn"]].find(isLatin) ??
+    [tags["name:en"], labels.en, tags.int_name, tags["name:latin"], tags["name:en-Latn"], ...romanized(tags)].find(
+      isLatin,
+    ) ??
+    latinPart(local) ??
     transliterate(local);
   const de = [tags["name:de"], labels.de].find(isLatin) ?? en;
   return { en, de };

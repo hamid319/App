@@ -28,6 +28,20 @@ describe("readable names", () => {
     expect(readableNames({ name: "Στοά του Αττάλου" })).toEqual({ en: "Stoa tou Attalou", de: "Stoa tou Attalou" });
   });
 
+  it("takes OpenStreetMap's romanized names", () => {
+    expect(readableNames({ name: "浅草寺", "name:ja_rm": "Sensōji" }).en).toBe("Sensōji");
+    expect(readableNames({ name: "วัดโพธิ์", "name:th-Latn": "Wat Pho" }).en).toBe("Wat Pho");
+  });
+
+  it("keeps the Latin part of a mixed name", () => {
+    expect(readableNames({ name: "KungFu Noodle Atocha 武功牛" }).en).toBe("KungFu Noodle Atocha");
+    expect(readableNames({ name: "Ippudo (一風堂)" }).en).toBe("Ippudo");
+    expect(readableNames({ name: "Riu Gastrobar江湖老酒馆" }).en).toBe("Riu Gastrobar");
+    expect(readableNames({ name: "麻辣拌 Let’s 拌" }).en).toBe("Let’s");
+    expect(readableNames({ name: "OΛEA" }).en).toBe("OLEA");
+    expect(readableNames({ name: "склеп" }).en).toBe("sklep");
+  });
+
   it("never trusts a label in another script", () => {
     expect(readableNames({ name: "Στοά" }, { en: "Στοά" }).en).toBe("Stoa");
   });
