@@ -86,6 +86,7 @@ async function overpass(http: WikimediaHttp, query: string): Promise<OsmPlace[]>
     } catch (error) {
       // A busy mirror may answer with an HTML error page: try the next one.
       if (i === OVERPASS_SERVERS.length - 1) throw error;
+      console.warn(`${url.hostname}: ${(error as Error).message}, trying the next server`);
     }
   }
   const places: OsmPlace[] = [];
