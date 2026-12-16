@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/errors/user_message.dart';
+import '../../../app/account_entry.dart';
 import '../logic/auth_controller.dart';
 import '../../../common/widgets/legal_links.dart';
 import '../widgets/social_sign_in_buttons.dart';
@@ -19,6 +20,8 @@ class RegisterScreen extends ConsumerStatefulWidget {
 }
 
 class _RegisterScreenState extends ConsumerState<RegisterScreen> {
+  bool _entered = false;
+
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -32,8 +35,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     ref.listen<AsyncValue>(authControllerProvider, (previous, next) {
       next.whenData((user) {
         // A guest session is not a finished sign-in; wait for a real account.
-        if (user != null && !user.isAnonymous && mounted) {
-          context.go('/trips');
+        if (user != null && !user.isAnonymous && mounted && !_entered) {
+          // Auth can emit the account more than once; finish only once.
+          _entered = true;
+          finishAccountEntry(context);
         }
       });
     });

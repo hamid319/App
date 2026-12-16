@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PreferencesService {
@@ -102,6 +104,34 @@ class PreferencesService {
   static Future<void> setDiscoverPreferences(String json) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyDiscoverPreferences, json);
+  }
+
+  /// Sets the Discover city chosen in onboarding and keeps the other
+  /// Discover settings (interests, radius, followed trip). A null [cityId]
+  /// changes nothing unless [clearIfNull] is true.
+  static Future<void> setOnboardingCityId(
+    String? cityId, {
+    bool clearIfNull = false,
+  }) async {
+    if (cityId == null && !clearIfNull) return;
+    Map<String, dynamic> stored = const {};
+    final raw = await getDiscoverPreferences();
+    if (raw != null) {
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map<String, dynamic>) stored = decoded;
+      } on FormatException {
+        // Unreadable JSON: start from the defaults.
+      }
+    }
+    final next = <String, dynamic>{
+      'cityId': cityId,
+      'interests': stored['interests'] is List ? stored['interests'] : const [],
+      'radiusKm': stored['radiusKm'] is num ? stored['radiusKm'] : 50,
+      if (stored['followedTripId'] is String)
+        'followedTripId': stored['followedTripId'],
+    };
+    await setDiscoverPreferences(jsonEncode(next));
   }
 
   /// Passport stamps (city ids) whose stamping animation [uid] has seen.

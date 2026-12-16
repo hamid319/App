@@ -6661,6 +6661,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{stops, plural, =0{No stops} =1{1 stop} other{{stops} stops}}'**
   String tripDayStops(int stops);
+
+  /// No description provided for @onb2WelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the trip. Not the group chat.'**
+  String get onb2WelcomeTitle;
+
+  /// No description provided for @onb2WelcomeLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe places together.'**
+  String get onb2WelcomeLine1;
+
+  /// No description provided for @onb2WelcomeLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn favourites into a day plan.'**
+  String get onb2WelcomeLine2;
+
+  /// No description provided for @onb2WelcomeLine3.
+  ///
+  /// In en, this message translates to:
+  /// **'Split costs without maths.'**
+  String get onb2WelcomeLine3;
+
+  /// No description provided for @onb2LetsGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s go'**
+  String get onb2LetsGo;
+
+  /// No description provided for @onb2HaveInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'I have an invite code or account'**
+  String get onb2HaveInvite;
+
+  /// No description provided for @onb2Skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onb2Skip;
+
+  /// No description provided for @onb2StepProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onb2StepProgress(int current, int total);
+
+  /// No description provided for @onb2CityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to first?'**
+  String get onb2CityTitle;
+
+  /// No description provided for @onb2CitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll open the app there. Change it anytime.'**
+  String get onb2CitySubtitle;
+
+  /// No description provided for @onb2CitySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a city'**
+  String get onb2CitySearchHint;
+
+  /// No description provided for @onb2CityNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure yet'**
+  String get onb2CityNotSure;
+
+  /// No description provided for @onb2CityNotSureSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore nearby or pick later'**
+  String get onb2CityNotSureSub;
+
+  /// No description provided for @onb2CityNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching city in our starter list'**
+  String get onb2CityNoMatches;
+
+  /// No description provided for @onb2CardHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'FIRST PAGE'**
+  String get onb2CardHeader;
+
+  /// No description provided for @onb2CardFallbackCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first stop'**
+  String get onb2CardFallbackCity;
+
+  /// No description provided for @onb2CardStampCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours once you get there.'**
+  String get onb2CardStampCaption;
+
+  /// No description provided for @onb2CommitTitleCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to explore {city}?'**
+  String onb2CommitTitleCity(String city);
+
+  /// No description provided for @onb2CommitTitleGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to start exploring?'**
+  String get onb2CommitTitleGeneric;
+
+  /// No description provided for @onb2HoldHintIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold'**
+  String get onb2HoldHintIdle;
+
+  /// No description provided for @onb2HoldHintActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep holding'**
+  String get onb2HoldHintActive;
+
+  /// No description provided for @onb2HoldHintRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold a little longer, or tap the link below'**
+  String get onb2HoldHintRetry;
+
+  /// No description provided for @onb2TapFallbackCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Or tap to explore {city}'**
+  String onb2TapFallbackCity(String city);
+
+  /// No description provided for @onb2TapFallbackGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Or tap to start exploring'**
+  String get onb2TapFallbackGeneric;
+
+  /// No description provided for @onb2HoldSemanticsCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore {city}'**
+  String onb2HoldSemanticsCity(String city);
+
+  /// No description provided for @onb2HoldSemanticsGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Start exploring'**
+  String get onb2HoldSemanticsGeneric;
+
+  /// No description provided for @onb2StampPageTitleCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {city} stamp is waiting'**
+  String onb2StampPageTitleCity(String city);
+
+  /// No description provided for @onb2StampPageTitleGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first stamp is waiting'**
+  String get onb2StampPageTitleGeneric;
+
+  /// No description provided for @onb2StampPageBodyCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a trip to {city} and check in when you\'re there: the stamp then lands on your profile.'**
+  String onb2StampPageBodyCity(String city);
+
+  /// No description provided for @onb2StampPageBodyGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a trip and check in when you\'re there: every city you visit adds a stamp to your profile.'**
+  String get onb2StampPageBodyGeneric;
+
+  /// No description provided for @onb2StampLabelFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'FIRST STOP'**
+  String get onb2StampLabelFallback;
+
+  /// No description provided for @onb2InviteSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a trip or sign in'**
+  String get onb2InviteSheetTitle;
+
+  /// No description provided for @onb2InviteSheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Got a code from a friend? Enter it and we\'ll take you to their trip once you\'re signed in.'**
+  String get onb2InviteSheetSubtitle;
+
+  /// No description provided for @onb2InviteContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with code'**
+  String get onb2InviteContinue;
+
+  /// No description provided for @onb2InviteOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get onb2InviteOr;
+
+  /// No description provided for @onb2InviteCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite codes have 6 letters or numbers.'**
+  String get onb2InviteCodeInvalid;
+
+  /// No description provided for @onb2InvitePreviewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview: nothing was saved and no trip was joined.'**
+  String get onb2InvitePreviewNote;
 }
 
 class _AppLocalizationsDelegate

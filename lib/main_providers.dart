@@ -133,3 +133,42 @@ final phraseRepositoryProvider =
 /// the trip page (its language) both use it.
 final phraseBookProvider = FutureProvider<PhraseBook>(
     (ref) => ref.watch(phraseRepositoryProvider).load());
+
+/// Bumped when something outside Discover rewrites the saved Discover
+/// preferences (onboarding's first city), so the Discover preferences
+/// controller reloads them. Global so onboarding needs no swipe import.
+final discoverPreferencesRevisionProvider =
+    NotifierProvider<DiscoverPreferencesRevision, int>(
+  DiscoverPreferencesRevision.new,
+);
+
+class DiscoverPreferencesRevision extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
+}
+
+/// An invite code entered in onboarding before signing in. After the sign-in
+/// `finishAccountEntry` (app/account_entry.dart) takes it and joins the trip.
+/// Memory only: it is gone when the app restarts.
+final pendingInviteCodeProvider =
+    NotifierProvider<PendingInviteCode, String?>(PendingInviteCode.new);
+
+class PendingInviteCode extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  /// Stores [code] trimmed and upper-cased; empty clears it.
+  void set(String? code) {
+    final normalized = code?.trim().toUpperCase() ?? '';
+    state = normalized.isEmpty ? null : normalized;
+  }
+
+  /// Returns the code and clears it, so it is used at most once.
+  String? take() {
+    final code = state;
+    state = null;
+    return code;
+  }
+}

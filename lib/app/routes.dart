@@ -53,10 +53,12 @@ GoRouter createRouter(Ref ref) {
       final currentPath = state.matchedLocation;
       final hasSeenOnboarding = await PreferencesService.hasSeenOnboarding();
 
-      // First time users see onboarding
-      if (!hasSeenOnboarding && currentPath != '/onboarding') {
-        return '/onboarding';
-      }
+      // First time users see onboarding (sign-in pages stay reachable).
+      final onboardingRedirect = resolveOnboardingRedirect(
+        path: currentPath,
+        hasSeenOnboarding: hasSeenOnboarding,
+      );
+      if (onboardingRedirect != null) return onboardingRedirect;
 
       final authState = ref.read(authControllerProvider);
       // Wait for auth to initialize if loading
@@ -129,7 +131,8 @@ GoRouter createRouter(Ref ref) {
       // the home feed's hero ticket.
       GoRoute(
         path: '/discover',
-        builder: (ctx, state) => const DiscoverScreen(),
+        pageBuilder: (ctx, state) =>
+            _afterOnboarding(state, const DiscoverScreen()),
       ),
       // Place search in the Discover city; opened from the home app bar.
       GoRoute(
@@ -276,7 +279,8 @@ GoRouter createRouter(Ref ref) {
       ),
       // All main routes wrapped in ShellRoute for persistent bottom nav
       ShellRoute(
-        builder: (context, state, child) => ShellNavigation(child: child),
+        pageBuilder: (context, state, child) =>
+            _afterOnboarding(state, ShellNavigation(child: child)),
         routes: [
           GoRoute(
             path: '/',
@@ -363,6 +367,18 @@ GoRouter createRouter(Ref ref) {
   );
 }
 
+/// Before onboarding is done every path goes to `/onboarding`, except the
+/// sign-in pages, which onboarding opens (Back returns to it). Signing in to
+/// an account marks onboarding as done (see `app/account_entry.dart`).
+String? resolveOnboardingRedirect({
+  required String path,
+  required bool hasSeenOnboarding,
+}) {
+  if (hasSeenOnboarding) return null;
+  const allowed = {'/onboarding', '/login', '/register', '/forgot-password'};
+  return allowed.contains(path) ? null : '/onboarding';
+}
+
 /// Onboarding is handled before this. [hasSession] is any Firebase session,
 /// guest included; [hasAccount] is a real (non-anonymous) account.
 /// Returns the path to redirect to, or null to stay.
@@ -388,3 +404,10 @@ String? resolveAuthRedirect({
   if (path == '/') return hasAccount ? '/trips' : '/home';
   return null;
 }
+
+/// The page for [child]; straight after the onboarding's hold it opens
+/// without a transition, so the orange screen cuts to the app.
+Page<void> _afterOnboarding(GoRouterState state, Widget child) =>
+    state.extra == onboardingHandoffExtra
+        ? NoTransitionPage<void>(key: state.pageKey, child: child)
+        : MaterialPage<void>(key: state.pageKey, child: child);

@@ -3932,4 +3932,131 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onb2WelcomeTitle => 'Plant die Reise. Nicht den Gruppenchat.';
+
+  @override
+  String get onb2WelcomeLine1 => 'Orte gemeinsam swipen.';
+
+  @override
+  String get onb2WelcomeLine2 => 'Lieblingsorte werden zum Tagesplan.';
+
+  @override
+  String get onb2WelcomeLine3 => 'Kosten teilen, ohne Rechnen.';
+
+  @override
+  String get onb2LetsGo => 'Los geht\'s';
+
+  @override
+  String get onb2HaveInvite => 'Ich habe einen Einladungscode oder Account';
+
+  @override
+  String get onb2Skip => 'Überspringen';
+
+  @override
+  String onb2StepProgress(int current, int total) {
+    return 'Schritt $current von $total';
+  }
+
+  @override
+  String get onb2CityTitle => 'Wohin soll es zuerst gehen?';
+
+  @override
+  String get onb2CitySubtitle => 'Dort öffnen wir die App. Jederzeit änderbar.';
+
+  @override
+  String get onb2CitySearchHint => 'Stadt suchen';
+
+  @override
+  String get onb2CityNotSure => 'Noch keine Ahnung';
+
+  @override
+  String get onb2CityNotSureSub => 'In der Nähe starten oder später wählen';
+
+  @override
+  String get onb2CityNoMatches => 'Keine passende Stadt in der Startliste';
+
+  @override
+  String get onb2CardHeader => 'ERSTE SEITE';
+
+  @override
+  String get onb2CardFallbackCity => 'Dein erster Halt';
+
+  @override
+  String get onb2CardStampCaption => 'Deins, sobald du da bist.';
+
+  @override
+  String onb2CommitTitleCity(String city) {
+    return 'Bereit für $city?';
+  }
+
+  @override
+  String get onb2CommitTitleGeneric => 'Bereit zum Entdecken?';
+
+  @override
+  String get onb2HoldHintIdle => 'Gedrückt halten';
+
+  @override
+  String get onb2HoldHintActive => 'Weiter halten';
+
+  @override
+  String get onb2HoldHintRetry => 'Etwas länger halten, oder unten tippen';
+
+  @override
+  String onb2TapFallbackCity(String city) {
+    return 'Oder tippen, um $city zu entdecken';
+  }
+
+  @override
+  String get onb2TapFallbackGeneric => 'Oder tippen zum Starten';
+
+  @override
+  String onb2HoldSemanticsCity(String city) {
+    return '$city entdecken';
+  }
+
+  @override
+  String get onb2HoldSemanticsGeneric => 'Entdecken starten';
+
+  @override
+  String onb2StampPageTitleCity(String city) {
+    return 'Dein $city-Stempel wartet';
+  }
+
+  @override
+  String get onb2StampPageTitleGeneric => 'Dein erster Stempel wartet';
+
+  @override
+  String onb2StampPageBodyCity(String city) {
+    return 'Plane eine Reise nach $city und checke vor Ort ein: Dann landet der Stempel in deinem Stempelheft.';
+  }
+
+  @override
+  String get onb2StampPageBodyGeneric =>
+      'Plane eine Reise und checke vor Ort ein: Jede Stadt bringt einen Stempel in dein Stempelheft.';
+
+  @override
+  String get onb2StampLabelFallback => 'ERSTER HALT';
+
+  @override
+  String get onb2InviteSheetTitle => 'Reise beitreten oder anmelden';
+
+  @override
+  String get onb2InviteSheetSubtitle =>
+      'Du hast einen Code von Freunden? Gib ihn ein, nach der Anmeldung bringen wir dich zur Reise.';
+
+  @override
+  String get onb2InviteContinue => 'Weiter mit Code';
+
+  @override
+  String get onb2InviteOr => 'oder';
+
+  @override
+  String get onb2InviteCodeInvalid =>
+      'Einladungscodes haben 6 Buchstaben oder Zahlen.';
+
+  @override
+  String get onb2InvitePreviewNote =>
+      'Vorschau: Nichts gespeichert, keiner Reise beigetreten.';
 }

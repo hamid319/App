@@ -3895,4 +3895,131 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get onb2WelcomeTitle => 'Plan the trip. Not the group chat.';
+
+  @override
+  String get onb2WelcomeLine1 => 'Swipe places together.';
+
+  @override
+  String get onb2WelcomeLine2 => 'Turn favourites into a day plan.';
+
+  @override
+  String get onb2WelcomeLine3 => 'Split costs without maths.';
+
+  @override
+  String get onb2LetsGo => 'Let\'s go';
+
+  @override
+  String get onb2HaveInvite => 'I have an invite code or account';
+
+  @override
+  String get onb2Skip => 'Skip';
+
+  @override
+  String onb2StepProgress(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onb2CityTitle => 'Where to first?';
+
+  @override
+  String get onb2CitySubtitle =>
+      'We\'ll open the app there. Change it anytime.';
+
+  @override
+  String get onb2CitySearchHint => 'Search a city';
+
+  @override
+  String get onb2CityNotSure => 'Not sure yet';
+
+  @override
+  String get onb2CityNotSureSub => 'Explore nearby or pick later';
+
+  @override
+  String get onb2CityNoMatches => 'No matching city in our starter list';
+
+  @override
+  String get onb2CardHeader => 'FIRST PAGE';
+
+  @override
+  String get onb2CardFallbackCity => 'Your first stop';
+
+  @override
+  String get onb2CardStampCaption => 'Yours once you get there.';
+
+  @override
+  String onb2CommitTitleCity(String city) {
+    return 'Ready to explore $city?';
+  }
+
+  @override
+  String get onb2CommitTitleGeneric => 'Ready to start exploring?';
+
+  @override
+  String get onb2HoldHintIdle => 'Press and hold';
+
+  @override
+  String get onb2HoldHintActive => 'Keep holding';
+
+  @override
+  String get onb2HoldHintRetry => 'Hold a little longer, or tap the link below';
+
+  @override
+  String onb2TapFallbackCity(String city) {
+    return 'Or tap to explore $city';
+  }
+
+  @override
+  String get onb2TapFallbackGeneric => 'Or tap to start exploring';
+
+  @override
+  String onb2HoldSemanticsCity(String city) {
+    return 'Explore $city';
+  }
+
+  @override
+  String get onb2HoldSemanticsGeneric => 'Start exploring';
+
+  @override
+  String onb2StampPageTitleCity(String city) {
+    return 'Your $city stamp is waiting';
+  }
+
+  @override
+  String get onb2StampPageTitleGeneric => 'Your first stamp is waiting';
+
+  @override
+  String onb2StampPageBodyCity(String city) {
+    return 'Plan a trip to $city and check in when you\'re there: the stamp then lands on your profile.';
+  }
+
+  @override
+  String get onb2StampPageBodyGeneric =>
+      'Plan a trip and check in when you\'re there: every city you visit adds a stamp to your profile.';
+
+  @override
+  String get onb2StampLabelFallback => 'FIRST STOP';
+
+  @override
+  String get onb2InviteSheetTitle => 'Join a trip or sign in';
+
+  @override
+  String get onb2InviteSheetSubtitle =>
+      'Got a code from a friend? Enter it and we\'ll take you to their trip once you\'re signed in.';
+
+  @override
+  String get onb2InviteContinue => 'Continue with code';
+
+  @override
+  String get onb2InviteOr => 'or';
+
+  @override
+  String get onb2InviteCodeInvalid => 'Invite codes have 6 letters or numbers.';
+
+  @override
+  String get onb2InvitePreviewNote =>
+      'Preview: nothing was saved and no trip was joined.';
 }

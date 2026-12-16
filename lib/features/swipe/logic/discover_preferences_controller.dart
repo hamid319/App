@@ -105,10 +105,10 @@ final discoverPreferencesProvider =
   DiscoverPreferencesController.new,
 );
 
-class DiscoverPreferencesController
-    extends AsyncNotifier<DiscoverPreferences> {
+class DiscoverPreferencesController extends AsyncNotifier<DiscoverPreferences> {
   @override
   Future<DiscoverPreferences> build() async {
+    ref.watch(discoverPreferencesRevisionProvider);
     ref.listen(ongoingTripCityProvider, (_, next) {
       final trip = next.value;
       if (trip != null) followTrip(trip.groupId, trip.city);
