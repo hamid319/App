@@ -8,6 +8,7 @@ import { VENUE_AMENITY_TYPES, VENUE_CAPS, VENUE_MAX_POPULARITY, VENUE_SCORE, VEN
 import { distanceKm, normalizeName } from "./match.js";
 import type { CityConfig, Coordinates, Localized, PlaceDraft } from "./model.js";
 import { isQid, osmAddress, osmCommonsFile, osmUrl, safeWebsite, type OsmPlace } from "./osm.js";
+import { readableNames } from "./names.js";
 
 export interface VenueCandidate {
   place: OsmPlace;
@@ -180,7 +181,7 @@ export function selectVenues(
 export function venueDraft(city: CityConfig, candidate: VenueCandidate, rank: number): PlaceDraft {
   const { place, type } = candidate;
   const tags = place.tags;
-  const names: Localized = { en: tags["name:en"] ?? tags.name, de: tags["name:de"] ?? tags.name };
+  const names: Localized = readableNames(tags);
   const address = osmAddress(tags);
   const website = safeWebsite(tags.website ?? tags["contact:website"]);
   const cuisine = venueCuisine(tags);
