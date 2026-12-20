@@ -5,6 +5,12 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
+## #35 · docs: Apple token revoke tested (9.6 done)
+Deleting an account that signed in with Apple must revoke the Apple token
+(App Store 5.1.1(v)). The code and the Firebase code flow were already in
+place; a test on a real iPhone removed Out We Go from "Sign in with
+Apple", so `POSSIBLE_ERRORS.md` 9.6 is done. Docs only.
+
 ## #34 · docs: location declared in both stores
 The group location feature stores a member's exact position under their
 user id, so App Store Connect now marks precise location as linked to the
