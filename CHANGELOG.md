@@ -5,7 +5,7 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
-## #31 · Design fixes: day map, push prompt, picker, VoiceOver
+## #31 · Design fixes: day map, push prompt, picker, VoiceOver (2026-12-20)
 The day map keeps its pins clear of the Mapbox logo (the sheet opens at
 52 %), the walking route touches the pins, the sheet is nearly opaque and
 the glass back button has a shadow. The push permission prompt waits until
