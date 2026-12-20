@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -10,6 +11,8 @@ import '../../../core/constants/sizes.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../logic/password_reset_controller.dart';
+import '../widgets/auth_header.dart';
+import 'auth_screen.dart';
 import '../../../common/widgets/app_icon.dart';
 
 /// "Forgot password": asks for the email and sends Firebase's reset link.
@@ -90,15 +93,30 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     final state = ref.watch(passwordResetControllerProvider);
     if (state.value != null) _lastSentTo = state.value;
     final sentTo = state.value ?? (state.isLoading ? _lastSentTo : null);
-    return Scaffold(
-      appBar: AppBar(),
-      // Scrollable so the keyboard cannot push the form off a small screen.
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSizes.space24),
-          child: sentTo == null
-              ? _buildForm(context, state)
-              : _buildSent(context, sentTo, state.isLoading),
+    final l10n = context.l10n;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        // Scrollable so the keyboard cannot push the form off a small screen.
+        body: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AuthHeader(
+                title: sentTo == null
+                    ? l10n.forgotPasswordTitle
+                    : l10n.resetLinkSentTitle,
+                subtitle: sentTo == null
+                    ? l10n.forgotPasswordBody
+                    : l10n.resetLinkSentBody(sentTo),
+              ),
+              AuthSheet(
+                child: sentTo == null
+                    ? _buildForm(context, state)
+                    : _buildSent(context, sentTo, state.isLoading),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -106,7 +124,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   Widget _buildForm(BuildContext context, AsyncValue<String?> state) {
     final l10n = context.l10n;
-    final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final error = state.error;
     return Form(
@@ -115,18 +132,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Align(
-            alignment: Alignment.centerLeft,
-            child: IconBadge(icon: AppIcons.passwordReset, size: 64),
-          ),
-          const SizedBox(height: AppSizes.space24),
-          Text(l10n.forgotPasswordTitle, style: text.headlineMedium),
-          const SizedBox(height: AppSizes.space8),
-          Text(
-            l10n.forgotPasswordBody,
-            style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: AppSizes.space32),
           Ticket(
             raised: true,
             padding: const EdgeInsets.all(AppSizes.space16 + AppSizes.space4),
@@ -194,29 +199,11 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   Widget _buildSent(BuildContext context, String email, bool sending) {
     final l10n = context.l10n;
-    final text = Theme.of(context).textTheme;
-    final scheme = Theme.of(context).colorScheme;
     final canResend = _secondsLeft <= 0 && !sending;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Align(
-          alignment: Alignment.centerLeft,
-          child: IconBadge(
-            icon: AppIcons.mailSent,
-            tone: ChipTone.mint,
-            size: 64,
-          ),
-        ),
-        const SizedBox(height: AppSizes.space24),
-        Text(l10n.resetLinkSentTitle, style: text.headlineMedium),
-        const SizedBox(height: AppSizes.space8),
-        Text(
-          l10n.resetLinkSentBody(email),
-          style: text.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
-        ),
-        const SizedBox(height: AppSizes.space32),
         PrimaryButton(
           label: widget.fromSettings ? l10n.back : l10n.backToLogin,
           onPressed: _backToLogin,

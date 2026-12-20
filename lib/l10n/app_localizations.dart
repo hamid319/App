@@ -422,6 +422,42 @@ abstract class AppLocalizations {
   /// **'Create account'**
   String get gateCreateAccount;
 
+  /// No description provided for @gatePerkFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your favorites'**
+  String get gatePerkFavorites;
+
+  /// No description provided for @gatePerkFavoritesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On every device'**
+  String get gatePerkFavoritesBody;
+
+  /// No description provided for @gatePerkGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan with friends'**
+  String get gatePerkGroups;
+
+  /// No description provided for @gatePerkGroupsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Trips, swipes and costs'**
+  String get gatePerkGroupsBody;
+
+  /// No description provided for @gatePerkStamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect stamps'**
+  String get gatePerkStamps;
+
+  /// No description provided for @gatePerkStampsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One for every city'**
+  String get gatePerkStampsBody;
+
   /// No description provided for @gateHaveAccount.
   ///
   /// In en, this message translates to:

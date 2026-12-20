@@ -5,6 +5,13 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
+## #41 · feat(auth): animated green head for login and register
+
+Login and register are now one screen with a forest-green head and waves
+that flow while you switch between the two, instead of two separate
+pages. The guest gate in the profile and the forgot-password screen use
+the same head, and login/register fade in when opened from the gate.
+
 ## #40 · fix(home): make the Discover interest chips act like tabs
 
 The category chips under the Discover headline now pick one category at a

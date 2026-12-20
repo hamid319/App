@@ -194,6 +194,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gateCreateAccount => 'Konto erstellen';
 
   @override
+  String get gatePerkFavorites => 'Favoriten behalten';
+
+  @override
+  String get gatePerkFavoritesBody => 'Auf allen Geräten';
+
+  @override
+  String get gatePerkGroups => 'Mit Freunden planen';
+
+  @override
+  String get gatePerkGroupsBody => 'Reisen, Swipes und Kosten';
+
+  @override
+  String get gatePerkStamps => 'Stempel sammeln';
+
+  @override
+  String get gatePerkStampsBody => 'Einen pro Stadt';
+
+  @override
   String get gateHaveAccount => 'Ich habe schon ein Konto';
 
   @override
