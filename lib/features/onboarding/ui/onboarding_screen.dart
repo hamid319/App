@@ -188,19 +188,13 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         ),
       ),
     );
-    // Very large text breaks words mid-way and pushes the stamp off screen;
-    // 1.5x still reads large and keeps every step on one screen.
-    final scaled = MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.5,
-      child: screen,
-    );
     final previewLocale = _previewLocale;
     return previewLocale == null
-        ? scaled
+        ? screen
         : Localizations.override(
             context: context,
             locale: previewLocale,
-            child: scaled,
+            child: screen,
           );
   }
 }

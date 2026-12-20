@@ -32,10 +32,15 @@ class OutWeGoApp extends ConsumerWidget {
       routerConfig: router,
       // The app's pages are cream in both modes: dark status bar icons,
       // except where a page (DarkTabPage, photo headers) sets light ones.
-      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.dark,
-        child: CheckInWatcher(
-          child: PushWatcher(child: LaunchIntro(child: child!)),
+      // Larger system text than 1.5x breaks words mid-way and pushes rows
+      // off screen; 1.5x still reads large.
+      builder: (context, child) => MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.5,
+        child: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: SystemUiOverlayStyle.dark,
+          child: CheckInWatcher(
+            child: PushWatcher(child: LaunchIntro(child: child!)),
+          ),
         ),
       ),
       locale: locale,

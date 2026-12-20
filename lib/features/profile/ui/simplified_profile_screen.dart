@@ -132,77 +132,70 @@ class SimplifiedProfileScreen extends ConsumerWidget {
       ),
     ];
 
-    // Larger text than 1.5x breaks words mid-way on the duck card; 1.5x
-    // still reads large (as in the onboarding).
-    return MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.5,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSizes.screenEdge,
-          AppSizes.space8,
-          AppSizes.screenEdge,
-          AppSizes.space32,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Who you are, straight on the page, as on the trips tab.
-            Row(
-              children: [
-                avatar,
-                const SizedBox(width: AppSizes.space16),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        AppSizes.screenEdge,
+        AppSizes.space8,
+        AppSizes.screenEdge,
+        AppSizes.space32,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Who you are, straight on the page, as on the trips tab.
+          Row(
+            children: [
+              avatar,
+              const SizedBox(width: AppSizes.space16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: text.headlineSmall?.copyWith(color: context.onBg),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (since != null)
                       Text(
-                        name,
-                        style:
-                            text.headlineSmall?.copyWith(color: context.onBg),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+                        l10n.profileSince(
+                            DateFormat.yMMMM(locale).format(since)),
+                        style: text.bodyMedium?.copyWith(color: context.onBg2),
                       ),
-                      if (since != null)
-                        Text(
-                          l10n.profileSince(
-                              DateFormat.yMMMM(locale).format(since)),
-                          style:
-                              text.bodyMedium?.copyWith(color: context.onBg2),
-                        ),
-                    ],
-                  ),
+                  ],
                 ),
-                IconButton(
-                  tooltip: l10n.editProfile,
-                  icon: AppIcon(AppIcons.edit, color: context.pageTint),
-                  onPressed: () => _showEditProfileDialog(context, ref, user),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSizes.space16),
-            // The one big thing on the page, with the numbers at its foot.
-            SuitcaseCard(
-              footer: _Stats(stats: [
-                (l10n.navTrips, groups, () => context.go('/trips')),
-                (l10n.passportDataCities, suitcase?.cities ?? 0, null),
-                (l10n.passportDataCountries, suitcase?.countries ?? 0, null),
-              ]),
-            ),
-            const SizedBox(height: AppSizes.space24),
-            Text(l10n.profileCollection,
-                style: text.titleLarge?.copyWith(color: context.onBg)),
-            const SizedBox(height: AppSizes.space8),
-            for (final (i, row) in rows.indexed) ...[
-              if (i > 0)
-                Padding(
-                  padding: const EdgeInsets.only(left: 60),
-                  child:
-                      Divider(height: 1, thickness: 1, color: context.pageLine),
-                ),
-              row,
+              ),
+              IconButton(
+                tooltip: l10n.editProfile,
+                icon: AppIcon(AppIcons.edit, color: context.pageTint),
+                onPressed: () => _showEditProfileDialog(context, ref, user),
+              ),
             ],
+          ),
+          const SizedBox(height: AppSizes.space16),
+          // The one big thing on the page, with the numbers at its foot.
+          SuitcaseCard(
+            footer: _Stats(stats: [
+              (l10n.navTrips, groups, () => context.go('/trips')),
+              (l10n.passportDataCities, suitcase?.cities ?? 0, null),
+              (l10n.passportDataCountries, suitcase?.countries ?? 0, null),
+            ]),
+          ),
+          const SizedBox(height: AppSizes.space24),
+          Text(l10n.profileCollection,
+              style: text.titleLarge?.copyWith(color: context.onBg)),
+          const SizedBox(height: AppSizes.space8),
+          for (final (i, row) in rows.indexed) ...[
+            if (i > 0)
+              Padding(
+                padding: const EdgeInsets.only(left: 60),
+                child:
+                    Divider(height: 1, thickness: 1, color: context.pageLine),
+              ),
+            row,
           ],
-        ),
+        ],
       ),
     );
   }
