@@ -203,14 +203,17 @@ privacy manifest, sign-in with Google (iOS + Android) and Apple (iOS only;
 Solo trips: a trip with one member (`GroupModel.isSolo`) speaks to "you",
 hides veto, new polls and the shared packing list, and shows costs as a
 spending log; a friend joining turns the group features on. No separate mode.
+Push works on iOS and Android (tested on a real iPhone 2026-12-20): APNs key
+"Out We Go Push" (key ID 4S37UUY7K5, sandbox and production) is in Firebase
+Cloud Messaging, the Firebase iOS app has Team ID NT99B7745X, and the App ID
+com.hozanstudio.outwego has Push Notifications enabled at Apple. iOS device
+builds: the first signing after a capability change must run in Xcode
+(Signing & Capabilities, then Run), because `flutter run` / `xcodebuild`
+report "No Accounts" even with accounts in Xcode; after that the command line
+uses the downloaded profile. A debug build from Xcode only starts with the
+debugger attached, so test push with `flutter run --release`.
 
 Not started or open:
-- FCM push on iOS: set up 2026-12-20 (APNs key "Out We Go Push", key ID
-  4S37UUY7K5, uploaded to Firebase for development and production; Team ID
-  set on the iOS app; `aps-environment` and the remote-notification
-  background mode in the repo). Not yet tested on a real iPhone. If a device
-  build fails to sign, add "Push Notifications" under Signing & Capabilities
-  in Xcode. Android push is built.
 - Affiliate links (GetYourGuide/Viator, check their terms first)
   and switch the Play Console trader status to "trader" before they
   ship (`POSSIBLE_ERRORS.md` 9.7)
