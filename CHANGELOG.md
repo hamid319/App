@@ -5,12 +5,18 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
-## #32 · iOS push: APNs entitlement, background mode, token wait
+## #33 · docs: iOS push tested on a real iPhone
+A test push from the Firebase console reached a real iPhone. It also
+needed Push Notifications on the App ID at Apple and a first signing in
+Xcode (the command line reports "No Accounts"); `CLAUDE.md` now says so
+and moves iOS push from the open items to the status. Docs only.
+
+## #32 · iOS push: APNs entitlement, background mode, token wait (2026-12-20)
 iOS gets pushes now: an APNs key is in Firebase (development and
 production), and the repo has the `aps-environment` entitlement and the
 remote-notification background mode. `PushService.register` waits up to
 10 s for the APNs token instead of giving up at once. Not yet tested on a
-real iPhone.
+real iPhone (2026-12-20).
 
 ## #31 · Design fixes: day map, push prompt, picker, VoiceOver (2026-12-20)
 The day map keeps its pins clear of the Mapbox logo (the sheet opens at
