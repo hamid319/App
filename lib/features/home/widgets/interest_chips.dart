@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -64,9 +65,9 @@ class InterestChips extends ConsumerWidget {
               label: interestLabel(l10n, i),
               icon: interestIcon(i),
               on: selected.contains(i),
-              onTap: () => set(selected.contains(i)
-                  ? ({...selected}..remove(i))
-                  : {...selected, i}),
+              // Tabs: one category at a time; tapping the only active one
+              // clears it. Several at once stay in the filter sheet.
+              onTap: () => set(setEquals(selected, {i}) ? const {} : {i}),
             ),
         ],
       ),
