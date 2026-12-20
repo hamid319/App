@@ -257,30 +257,38 @@ class InkActionButton extends StatelessWidget {
     // not the coloured fill faded into the cream page.
     final bg =
         enabled ? fill ?? scheme.surface : scheme.surfaceContainerHighest;
-    return Tooltip(
-      message: tooltip,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 150),
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: bg,
-          border: fill == null || !enabled
-              ? Border.all(color: edge, width: 0.5)
-              : null,
-          boxShadow: enabled ? printShadow(edge, offset: 4) : null,
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onPressed,
-            child: AppIcon(
-              icon,
-              size: size * 0.46,
-              color: enabled ? iconColor ?? scheme.onSurface : scheme.outline,
-              semanticLabel: tooltip,
+    // One button node for VoiceOver: tooltip and icon each added the label,
+    // read as "LikeLike" on a plain text node.
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: tooltip,
+      onTap: onPressed,
+      excludeSemantics: true,
+      child: Tooltip(
+        message: tooltip,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: bg,
+            border: fill == null || !enabled
+                ? Border.all(color: edge, width: 0.5)
+                : null,
+            boxShadow: enabled ? printShadow(edge, offset: 4) : null,
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onPressed,
+              child: AppIcon(
+                icon,
+                size: size * 0.46,
+                color: enabled ? iconColor ?? scheme.onSurface : scheme.outline,
+              ),
             ),
           ),
         ),

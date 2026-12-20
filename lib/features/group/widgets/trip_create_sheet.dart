@@ -8,6 +8,7 @@ import '../../../common/utils/trip_dates.dart';
 import '../../../common/widgets/city_picker.dart';
 import '../../../core/constants/popular_cities.dart';
 import '../../../core/errors/user_message.dart';
+import '../../../core/services/push_service.dart';
 import '../../../l10n/l10n.dart';
 import '../../../main_providers.dart';
 import '../logic/group_controller.dart';
@@ -117,30 +118,38 @@ class _CreateTripSheetState extends ConsumerState<_CreateTripSheet> {
       _busy = true;
       _note = null;
     });
-    await ref.read(groupControllerProvider.notifier).createGroupWithSettings(
-          groupName: name,
-          location: location,
-          tripStart: _dates?.start,
-          tripEnd: _dates?.end,
+    // The first trip triggers the push prompt; hold it until the
+    // celebration is closed (set before the trip exists, to win the race).
+    PushService.promptHeld.value = true;
+    try {
+      await ref.read(groupControllerProvider.notifier).createGroupWithSettings(
+            groupName: name,
+            location: location,
+            tripStart: _dates?.start,
+            tripEnd: _dates?.end,
+          );
+      if (!mounted) return;
+      setState(() => _busy = false);
+      final state = ref.read(groupControllerProvider);
+      if (state.hasError) {
+        _show(
+          userMessage(state.error!,
+              fallback: l10n.errorCreateGroup, l10n: l10n),
+          error: true,
         );
-    if (!mounted) return;
-    setState(() => _busy = false);
-    final state = ref.read(groupControllerProvider);
-    if (state.hasError) {
-      _show(
-        userMessage(state.error!, fallback: l10n.errorCreateGroup, l10n: l10n),
-        error: true,
+        return;
+      }
+      final id = ref.read(selectedGroupIdProvider);
+      final swipe = await showTripCreatedCelebration(
+        context,
+        cityName: city.nameFor(Localizations.localeOf(context).languageCode),
+        stickerSeed: stampSeed(location.cityId),
       );
-      return;
+      if (!mounted) return;
+      Navigator.of(context).pop(id == null ? null : (id: id, swipe: swipe));
+    } finally {
+      PushService.promptHeld.value = false;
     }
-    final id = ref.read(selectedGroupIdProvider);
-    final swipe = await showTripCreatedCelebration(
-      context,
-      cityName: city.nameFor(Localizations.localeOf(context).languageCode),
-      stickerSeed: stampSeed(location.cityId),
-    );
-    if (!mounted) return;
-    Navigator.of(context).pop(id == null ? null : (id: id, swipe: swipe));
   }
 
   @override

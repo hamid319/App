@@ -21,6 +21,10 @@ class PushService {
   String? _token;
   bool _started = false;
 
+  /// True while a full-screen moment (the new-trip celebration) is shown:
+  /// the permission prompt waits until it is closed instead of covering it.
+  static final promptHeld = ValueNotifier<bool>(false);
+
   /// Starts listening for taps ([onOpen] gets the route) and for pushes
   /// while the app is open ([onForeground]).
   Future<void> start({

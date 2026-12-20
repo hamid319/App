@@ -151,12 +151,23 @@ class DarkTabPage extends StatelessWidget {
 /// its dark page as their background while their text stays dark for the
 /// cream cards, so nothing is readable. Pass this as their `builder` to give
 /// them the app's normal theme back.
-Widget withAppTheme(BuildContext context, Widget? child) => Theme(
-      data: Theme.of(context).brightness == Brightness.dark
-          ? AppTheme.dark
-          : AppTheme.light,
-      child: child!,
-    );
+Widget withAppTheme(BuildContext context, Widget? child) {
+  final dark = Theme.of(context).brightness == Brightness.dark;
+  final theme = dark ? AppTheme.dark : AppTheme.light;
+  // The picker's own app bar sets the status bar; without this it took
+  // white icons on the cream page.
+  final status =
+      ThemeData.estimateBrightnessForColor(theme.colorScheme.surface) ==
+              Brightness.dark
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark;
+  return Theme(
+    data: theme.copyWith(
+      appBarTheme: theme.appBarTheme.copyWith(systemOverlayStyle: status),
+    ),
+    child: AnnotatedRegion<SystemUiOverlayStyle>(value: status, child: child!),
+  );
+}
 
 class _DarkTabMarker extends InheritedWidget {
   const _DarkTabMarker({required super.child});

@@ -90,13 +90,27 @@ class PlaceTicketTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style:
-                        text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-                  ),
+                  // One long word ("Reichstagsgebäude") would break inside
+                  // the word; shrink it to one line instead.
+                  if (name.trim().contains(' '))
+                    Text(
+                      name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
+                    )
+                  else
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        name,
+                        maxLines: 1,
+                        style: text.bodyMedium
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                    ),
                   if (subtitle != null)
                     Flexible(child: TagChip(label: subtitle!, tone: tone)),
                 ],
