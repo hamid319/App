@@ -13,6 +13,15 @@ the new-trip celebration is closed, the date range picker has a readable
 status bar, one-word place names stay on one line, and the swipe buttons
 are proper VoiceOver buttons. This PR also starts this changelog.
 
+## #30 · city-import: readable English and German place names (open)
+Places from OpenStreetMap without an English or German name showed their
+local script (23 cities, most of all Tokyo, Bangkok and Athens);
+`tools/city-import/src/names.ts` now picks the first Latin name (OSM
+tags, Wikidata label, romanized tags, else a transliteration), and
+Overpass falls back to mirror servers. Athens, Dubai and Singapore are
+re-published; the other 20 cities still need a re-collect and publish.
+Not merged when this entry was written: fix it here if that changes.
+
 ## #29 · Design system: one toast, Hugeicons, design rules (2026-12-14)
 Every message is one `AppToast` (41 SnackBars replaced), Hugeicons is the
 one icon set through `AppIcon`, and spacing and radii follow the 4-pt grid
