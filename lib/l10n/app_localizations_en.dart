@@ -3276,14 +3276,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Cities you have been to light up in orange here.';
 
   @override
-  String get profileIdTitle => 'Out We Go travel ID';
-
-  @override
-  String profileIdNumber(String number) {
-    return 'No. $number';
-  }
-
-  @override
   String get placeSearchTooltip => 'Search places';
 
   @override
@@ -4022,4 +4014,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onb2InvitePreviewNote =>
       'Preview: nothing was saved and no trip was joined.';
+
+  @override
+  String profileSince(String date) {
+    return 'Traveling since $date';
+  }
+
+  @override
+  String get profileCollection => 'Your collection';
+
+  @override
+  String profileFavoritesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved places',
+      one: '1 saved place',
+      zero: 'No saved places yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileMapSubtitle => 'Where you\'ve been';
 }

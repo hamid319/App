@@ -3312,14 +3312,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Städte, in denen du warst, leuchten hier orange.';
 
   @override
-  String get profileIdTitle => 'Out We Go Reiseausweis';
-
-  @override
-  String profileIdNumber(String number) {
-    return 'Nr. $number';
-  }
-
-  @override
   String get placeSearchTooltip => 'Orte suchen';
 
   @override
@@ -4059,4 +4051,27 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get onb2InvitePreviewNote =>
       'Vorschau: Nichts gespeichert, keiner Reise beigetreten.';
+
+  @override
+  String profileSince(String date) {
+    return 'Reist seit $date';
+  }
+
+  @override
+  String get profileCollection => 'Deine Sammlung';
+
+  @override
+  String profileFavoritesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Orte gespeichert',
+      one: '1 Ort gespeichert',
+      zero: 'Noch keine Orte gespeichert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get profileMapSubtitle => 'Wo du schon warst';
 }

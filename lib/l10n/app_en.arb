@@ -1556,12 +1556,6 @@
   },
   "profileMapTab": "Map",
   "travelMapEmpty": "Cities you have been to light up in orange here.",
-  "profileIdTitle": "Out We Go travel ID",
-  "profileIdNumber": "No. {number}",
-  "@profileIdNumber": {
-    "description": "Document number on the profile travel ID.",
-    "placeholders": {"number": {"type": "String"}}
-  },
   "placeSearchTooltip": "Search places",
   "placeSearchHint": "Search places",
   "placeSearchHintCity": "Search in {city}",
@@ -1845,5 +1839,19 @@
   "onb2InviteContinue": "Continue with code",
   "onb2InviteOr": "or",
   "onb2InviteCodeInvalid": "Invite codes have 6 letters or numbers.",
-  "onb2InvitePreviewNote": "Preview: nothing was saved and no trip was joined."
+  "onb2InvitePreviewNote": "Preview: nothing was saved and no trip was joined.",
+  "profileSince": "Traveling since {date}",
+  "@profileSince": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "profileCollection": "Your collection",
+  "profileFavoritesCount": "{count, plural, =0{No saved places yet} =1{1 saved place} other{{count} saved places}}",
+  "@profileFavoritesCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "profileMapSubtitle": "Where you've been"
 }

@@ -6,14 +6,14 @@ import '../logic/profile_controller.dart';
 import '../logic/passport_controller.dart';
 import '../widgets/suitcase_card.dart';
 import '../../auth/logic/auth_controller.dart';
-import '../../../common/utils/passport_mrz.dart';
 import '../../../common/widgets/error_view.dart';
 import '../../../core/errors/user_message.dart';
 import '../../../l10n/l10n.dart';
 import '../../../common/widgets/skeleton.dart';
 import '../../../common/widgets/member_avatar.dart';
 import '../../../core/constants/sizes.dart';
-import '../../../core/constants/colors.dart';
+import 'package:intl/intl.dart';
+import '../../../app/theme.dart';
 import '../../group/logic/group_controller.dart';
 import '../../swipe/logic/swipe_controller.dart';
 import '../../../core/services/image_cache.dart';
@@ -86,8 +86,9 @@ class SimplifiedProfileScreen extends ConsumerWidget {
     final favorites =
         ref.read(swipeControllerProvider.notifier).favoritesList.length;
     final groups = ref.watch(userGroupsProvider).value?.length ?? 0;
+    final since = user.createdAt as DateTime?;
+    final locale = Localizations.localeOf(context).toLanguageTag();
 
-    final email = (user.email as String?)?.trim() ?? '';
     const avatarSize = 64.0;
     final Widget avatar = user.photoUrl != null
         ? ClipOval(
@@ -110,6 +111,27 @@ class SimplifiedProfileScreen extends ConsumerWidget {
     final suitcase = ref.watch(suitcaseProgressProvider);
     final stamps = ref.watch(passportStampsProvider).value?.length ?? 0;
 
+    final rows = [
+      _CollectionRow(
+        icon: AppIcons.world,
+        title: l10n.passportTitle,
+        subtitle: l10n.passportStampCount(stamps),
+        onTap: () => context.push('/passport'),
+      ),
+      _CollectionRow(
+        icon: AppIcons.heart,
+        title: l10n.navFavorites,
+        subtitle: l10n.profileFavoritesCount(favorites),
+        onTap: () => context.push('/favorites'),
+      ),
+      _CollectionRow(
+        icon: AppIcons.map,
+        title: l10n.profileMapTab,
+        subtitle: l10n.profileMapSubtitle,
+        onTap: () => context.push('/travel-map'),
+      ),
+    ];
+
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(
         AppSizes.screenEdge,
@@ -120,234 +142,59 @@ class SimplifiedProfileScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // The travel ID on top, where people look for their account.
-          Container(
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  BrandColors.forestLight,
-                  BrandColors.forest,
-                  BrandColors.forestDeep
-                ],
-              ),
-              borderRadius: BorderRadius.circular(_walletRadius),
-              boxShadow: const [
-                BoxShadow(
-                    color: Color(0x33084434),
-                    blurRadius: 16,
-                    offset: Offset(0, 6)),
-              ],
-            ),
-            child: Stack(
-              children: [
-                // A faint globe printed into the card.
-                Positioned(
-                  right: -56,
-                  bottom: -64,
-                  child: AppIcon(AppIcons.world,
-                      size: 240, color: Colors.white.withValues(alpha: 0.06)),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSizes.space16,
-                      AppSizes.space12, AppSizes.space8, AppSizes.space16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 26,
-                            height: 26,
-                            decoration: BoxDecoration(
-                              color: BrandColors.amber,
-                              borderRadius:
-                                  BorderRadius.circular(AppSizes.radiusXs),
-                            ),
-                            child: const AppIcon(AppIcons.flight,
-                                size: 16, color: BrandColors.forest),
-                          ),
-                          const SizedBox(width: AppSizes.space8),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(l10n.profileIdTitle,
-                                    style: text.titleSmall?.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w600)),
-                                Text(
-                                  l10n.profileIdNumber(
-                                      passportNumber(user.uid as String)),
-                                  style: text.labelSmall?.copyWith(
-                                    color: BrandColors.amber,
-                                    fontFamily: 'Courier',
-                                    fontFamilyFallback: const ['Menlo'],
-                                    letterSpacing: 1.5,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          IconButton(
-                            tooltip: l10n.editProfile,
-                            icon: const AppIcon(AppIcons.edit,
-                                color: Colors.white),
-                            onPressed: () =>
-                                _showEditProfileDialog(context, ref, user),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSizes.space4),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Amber ring, like the photo on a real ID.
-                          Container(
-                            padding: const EdgeInsets.all(2.5),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                  color: BrandColors.amber, width: 2),
-                            ),
-                            child: avatar,
-                          ),
-                          const SizedBox(width: AppSizes.space16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  name,
-                                  style: text.headlineSmall
-                                      ?.copyWith(color: Colors.white),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                if (email.isNotEmpty)
-                                  Text(
-                                    email,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: text.bodySmall
-                                        ?.copyWith(color: _idSoft),
-                                  ),
-                                const SizedBox(height: AppSizes.space12),
-                                Row(
-                                  children: [
-                                    _IdField(
-                                      label: l10n.navTrips,
-                                      value: groups,
-                                      onTap: () => context.go('/trips'),
-                                    ),
-                                    _IdField(
-                                      label: l10n.passportDataCities,
-                                      value: suitcase?.cities ?? 0,
-                                    ),
-                                    _IdField(
-                                      label: l10n.passportDataCountries,
-                                      value: suitcase?.countries ?? 0,
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: AppSizes.space16),
-                      // Machine-readable zone, as at the foot of a
-                      // passport.
-                      Container(
-                        margin: const EdgeInsets.only(right: AppSizes.space8),
-                        padding: const EdgeInsets.symmetric(
-                            vertical: AppSizes.space8,
-                            horizontal: AppSizes.space8),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.1),
-                          borderRadius:
-                              BorderRadius.circular(AppSizes.radiusXs),
-                        ),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            () {
-                              final (l1, l2) = passportMrz(
-                                name: name,
-                                uid: user.uid as String,
-                                issued: user.createdAt as DateTime? ??
-                                    DateTime.now(),
-                              );
-                              return '$l1\n$l2';
-                            }(),
-                            style: const TextStyle(
-                              fontFamily: 'Courier',
-                              fontFamilyFallback: ['Menlo'],
-                              fontSize: 13,
-                              height: 1.35,
-                              letterSpacing: 1,
-                              color: _idSoft,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppSizes.space24),
-          // The collections as a wallet of their own, as in Apple Wallet:
-          // each card shows its top band, the suitcase sits in front.
-          Stack(
+          // Who you are, straight on the page, as on the trips tab.
+          Row(
             children: [
-              for (final (i, card) in [
-                _WalletCard(
-                  color: BrandColors.amber,
-                  onColor: BrandColors.forest,
-                  icon: AppIcons.world,
-                  title: l10n.passportTitle,
-                  value: l10n.passportStampCount(stamps),
-                  onTap: () => context.push('/passport'),
+              avatar,
+              const SizedBox(width: AppSizes.space16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: text.headlineSmall?.copyWith(color: context.onBg),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (since != null)
+                      Text(
+                        l10n.profileSince(
+                            DateFormat.yMMMM(locale).format(since)),
+                        style: text.bodyMedium?.copyWith(color: context.onBg2),
+                      ),
+                  ],
                 ),
-                _WalletCard(
-                  color: BrandColors.coral,
-                  onColor: Colors.white,
-                  icon: AppIcons.heartFilled,
-                  title: l10n.navFavorites,
-                  value: '$favorites',
-                  onTap: () => context.push('/favorites'),
-                ),
-                _WalletCard(
-                  color: BrandColors.lime,
-                  onColor: BrandColors.forest,
-                  icon: AppIcons.map,
-                  title: l10n.profileMapTab,
-                  onTap: () => context.push('/travel-map'),
-                ),
-              ].indexed)
-                Positioned(
-                  top: i * _walletPeek,
-                  left: 0,
-                  right: 0,
-                  height: _walletCardHeight,
-                  child: card,
-                ),
-              Padding(
-                padding: const EdgeInsets.only(top: 3 * _walletPeek),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(_walletRadius),
-                    boxShadow: _walletShadow,
-                  ),
-                  child: const SuitcaseCard(),
-                ),
+              ),
+              IconButton(
+                tooltip: l10n.editProfile,
+                icon: AppIcon(AppIcons.edit, color: context.pageTint),
+                onPressed: () => _showEditProfileDialog(context, ref, user),
               ),
             ],
           ),
+          const SizedBox(height: AppSizes.space16),
+          // The one big thing on the page, with the numbers at its foot.
+          SuitcaseCard(
+            footer: _Stats(stats: [
+              (l10n.navTrips, groups, () => context.go('/trips')),
+              (l10n.passportDataCities, suitcase?.cities ?? 0, null),
+              (l10n.passportDataCountries, suitcase?.countries ?? 0, null),
+            ]),
+          ),
+          const SizedBox(height: AppSizes.space24),
+          Text(l10n.profileCollection,
+              style: text.titleLarge?.copyWith(color: context.onBg)),
+          const SizedBox(height: AppSizes.space8),
+          for (final (i, row) in rows.indexed) ...[
+            if (i > 0)
+              Padding(
+                padding: const EdgeInsets.only(left: 60),
+                child:
+                    Divider(height: 1, thickness: 1, color: context.pageLine),
+              ),
+            row,
+          ],
         ],
       ),
     );
@@ -406,118 +253,90 @@ class SimplifiedProfileScreen extends ConsumerWidget {
   }
 }
 
-/// Profile wallet geometry: how much of each card shows above the next,
-/// the full card height and the corner radius.
-const double _walletPeek = 58;
-const double _walletCardHeight = 200;
-const double _walletRadius = 18;
+/// Trips, cities and countries side by side, at the foot of the duck card.
+class _Stats extends StatelessWidget {
+  const _Stats({required this.stats});
 
-/// The travel ID is navy in light and dark: its deep corner and soft text.
-const _idSoft = Color(0xB3FFFFFF);
+  final List<(String, int, VoidCallback?)> stats;
 
-/// The soft shadow a card casts upward onto the card behind it.
-const _walletShadow = [
-  BoxShadow(color: Color(0x2E000000), blurRadius: 10, offset: Offset(0, -3)),
-];
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      children: [
+        for (final (label, value, onTap) in stats)
+          Expanded(
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppSizes.space8),
+                child: Column(
+                  children: [
+                    Text('$value', style: text.titleLarge),
+                    Text(label,
+                        style: text.bodySmall
+                            ?.copyWith(color: scheme.onSurfaceVariant)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
 
-/// One collection card in the wallet; only its top band shows.
-class _WalletCard extends StatelessWidget {
-  const _WalletCard({
-    required this.color,
-    required this.onColor,
+/// One collection (stamps, favourites, map) as a row on the page, like the
+/// next steps on the trips tab.
+class _CollectionRow extends StatelessWidget {
+  const _CollectionRow({
     required this.icon,
     required this.title,
+    required this.subtitle,
     required this.onTap,
-    this.value,
   });
 
-  final Color color;
-  final Color onColor;
   final AppIconData icon;
   final String title;
-  final String? value;
+  final String subtitle;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(_walletRadius),
-        boxShadow: _walletShadow,
-      ),
-      child: Material(
-        color: color,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(_walletRadius),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Stack(
-            children: [
-              // The icon printed large into the card.
-              Positioned(
-                right: 44,
-                top: -8,
-                child: AppIcon(icon,
-                    size: 76, color: onColor.withValues(alpha: 0.07)),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                height: _walletPeek,
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: AppSizes.space16),
-                  child: Row(
-                    children: [
-                      AppIcon(icon, color: onColor, size: 22),
-                      const SizedBox(width: AppSizes.space12),
-                      Expanded(
-                        child: Text(title,
-                            style: text.titleMedium?.copyWith(
-                                color: onColor, fontWeight: FontWeight.w700)),
-                      ),
-                      if (value != null)
-                        Text(value!,
-                            style: text.labelLarge?.copyWith(color: onColor)),
-                      AppIcon(AppIcons.chevronRight,
-                          color: onColor.withValues(alpha: 0.7)),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A labelled number on the travel ID.
-class _IdField extends StatelessWidget {
-  const _IdField({required this.label, required this.value, this.onTap});
-
-  final String label;
-  final int value;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Expanded(
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(AppSizes.radiusXs),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return InkWell(
+      borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 64),
+        child: Row(
           children: [
-            Text(label, style: text.labelSmall?.copyWith(color: _idSoft)),
-            Text('$value',
-                style: text.titleLarge?.copyWith(color: Colors.white)),
+            Container(
+              width: 44,
+              height: 44,
+              decoration: BoxDecoration(
+                color: context.pageFill,
+                borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+              ),
+              child: AppIcon(icon, color: context.onBg),
+            ),
+            const SizedBox(width: AppSizes.space16),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title,
+                      style: text.titleMedium?.copyWith(color: context.onBg)),
+                  Text(subtitle,
+                      style: text.bodyMedium?.copyWith(color: context.onBg2)),
+                ],
+              ),
+            ),
+            const SizedBox(width: AppSizes.space8),
+            AppIcon(AppIcons.chevronRight, color: context.onBg2),
           ],
         ),
       ),

@@ -35,7 +35,11 @@ String _goalCount(AppLocalizations l10n, SuitcaseGoal goal, int n) =>
 /// (city stickers on its backpack), the next extra still locked, miles to the next level
 /// and how to earn more. Tap explains how it grows.
 class SuitcaseCard extends ConsumerWidget {
-  const SuitcaseCard({super.key});
+  const SuitcaseCard({super.key, this.footer});
+
+  /// Shown at the bottom of the card, under the miles (the profile's
+  /// trips, cities and countries).
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -137,6 +141,13 @@ class SuitcaseCard extends ConsumerWidget {
                     ),
                   ],
                 ),
+                if (footer != null) ...[
+                  const SizedBox(height: AppSizes.space12),
+                  Divider(
+                      height: 1, thickness: 1, color: scheme.outlineVariant),
+                  const SizedBox(height: AppSizes.space8),
+                  footer!,
+                ],
               ],
             ),
           ),
@@ -229,7 +240,7 @@ class _LockedExtra extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     return Container(
-      width: 96,
+      width: 108,
       padding: const EdgeInsets.symmetric(
           horizontal: AppSizes.space8, vertical: AppSizes.space8),
       decoration: BoxDecoration(
@@ -241,9 +252,14 @@ class _LockedExtra extends StatelessWidget {
         children: [
           AppIcon(AppIcons.lock, size: 18, color: scheme.primary),
           const SizedBox(height: AppSizes.space2),
-          Text(name,
-              textAlign: TextAlign.center,
-              style: text.labelSmall?.copyWith(fontWeight: FontWeight.w600)),
+          // Long names („Sonnenbrille“) shrink instead of breaking mid-word.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(name,
+                maxLines: 1,
+                textAlign: TextAlign.center,
+                style: text.labelSmall?.copyWith(fontWeight: FontWeight.w600)),
+          ),
           Text(missing,
               textAlign: TextAlign.center,
               style: text.labelSmall
