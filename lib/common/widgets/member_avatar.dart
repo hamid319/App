@@ -34,6 +34,8 @@ class MemberAvatar extends StatelessWidget {
       ),
       child: Text(
         initial,
+        // Sized by the circle: a larger text setting would clip it.
+        textScaler: TextScaler.noScaling,
         style: TextStyle(
           color: Colors.white,
           fontWeight: FontWeight.w800,
