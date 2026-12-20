@@ -5,6 +5,12 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
+## #36 · feat(profile): calmer profile that matches the trips tab
+The profile's dark travel ID and three loud wallet cards did not fit the
+rest of the app. Now the name sits straight on the page, the duck card is
+the one big element with trips, cities and countries at its foot, and the
+stamps, favourites and map are rows like the trips tab's next steps.
+
 ## #35 · docs: Apple token revoke tested (9.6 done)
 Deleting an account that signed in with Apple must revoke the Apple token
 (App Store 5.1.1(v)). The code and the Firebase code flow were already in
