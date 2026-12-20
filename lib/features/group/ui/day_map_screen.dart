@@ -428,8 +428,9 @@ class _DayMapScreenState extends ConsumerState<DayMapScreen> {
 const int _maxUnplannedChecked = 20;
 
 /// Share of the screen the day sheet covers when it opens; the map keeps
-/// its pins, logo and attribution above it.
-const double _sheetStart = 0.58;
+/// its pins, logo and attribution above it. At 0.58 the map was too short
+/// for a fit with room for the logo: Mapbox then left the camera unmoved.
+const double _sheetStart = 0.52;
 
 /// Mapbox map with numbered pins and the walking order as a line; tapping
 /// a pin opens the place.
@@ -669,7 +670,8 @@ class _DaySheet extends StatelessWidget {
             filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: scheme.surface.withValues(alpha: 0.86),
+                // Nearly opaque: at 0.86 the map showed through the list.
+                color: scheme.surface.withValues(alpha: 0.95),
                 borderRadius: BorderRadius.circular(36),
                 border: Border.all(
                     color: scheme.onSurface.withValues(alpha: 0.08),

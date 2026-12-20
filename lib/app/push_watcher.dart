@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/services/preferences_service.dart';
+import '../core/services/push_service.dart';
 import '../main_providers.dart';
 import 'routes.dart';
 
@@ -33,6 +34,13 @@ class _PushWatcherState extends ConsumerState<PushWatcher> {
         )
         // No plugin in widget tests (and on unsupported platforms).
         .catchError((Object e) => debugPrint('Push: $e'));
+    PushService.promptHeld.addListener(_sync);
+  }
+
+  @override
+  void dispose() {
+    PushService.promptHeld.removeListener(_sync);
+    super.dispose();
   }
 
   @override
@@ -49,7 +57,7 @@ class _PushWatcherState extends ConsumerState<PushWatcher> {
       _registered = null;
       return;
     }
-    if (trips.isEmpty) return;
+    if (trips.isEmpty || PushService.promptHeld.value) return;
     final lang = Localizations.localeOf(context).languageCode;
     final key = '${account.uid}:$lang';
     if (_registered == key) return;

@@ -357,7 +357,12 @@ class _PlacesMapState extends State<PlacesMap> {
     final walk = await _walking
         .route([for (final p in places) (lng: p.lng, lat: p.lat)]);
     if (walk == null || request != _routeRequest || !mounted) return;
-    await _showRoute([for (final p in walk) Position(p.lng, p.lat)]);
+    // The walk starts and ends on the nearest path; join it to the pins.
+    await _showRoute([
+      _position(places.first),
+      for (final p in walk) Position(p.lng, p.lat),
+      _position(places.last),
+    ]);
   }
 
   Future<void> _fitCamera() async {
@@ -383,11 +388,12 @@ class _PlacesMapState extends State<PlacesMap> {
     final camera = await map.cameraForCoordinatesPadding(
       [for (final p in points) Point(coordinates: p)],
       CameraOptions(),
-      // Room for the pins (about 17 pt each side of their point).
+      // Room for the pins (about 17 pt each side of their point); at the
+      // bottom also for the Mapbox logo, lifted 8 pt above the sheet.
       MbxEdgeInsets(
         top: widget.topInset + 40,
         left: 40,
-        bottom: widget.bottomInset + 32,
+        bottom: widget.bottomInset + 56,
         right: 40,
       ),
       16,

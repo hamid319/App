@@ -302,31 +302,45 @@ class GlassButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: tooltip,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppSizes.radiusLg),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-          child: Material(
-            color: scheme.surface.withValues(alpha: opacity),
-            child: InkWell(
-              onTap: onTap,
-              child: SizedBox(
-                height: 44,
-                child: Padding(
-                  padding:
-                      EdgeInsets.symmetric(horizontal: label == null ? 0 : 16),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox(
-                        width: label == null ? 44 : null,
-                        child: AppIcon(icon, size: 20, color: scheme.onSurface),
-                      ),
-                      if (label != null) ...[
-                        const SizedBox(width: 6),
-                        Text(label!, style: text.labelLarge),
+      // A soft shadow keeps it visible on a light map or photo.
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppSizes.radiusLg),
+          boxShadow: [
+            BoxShadow(
+              color: scheme.shadow.withValues(alpha: 0.18),
+              blurRadius: 10,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(AppSizes.radiusLg),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+            child: Material(
+              color: scheme.surface.withValues(alpha: opacity),
+              child: InkWell(
+                onTap: onTap,
+                child: SizedBox(
+                  height: 44,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                        horizontal: label == null ? 0 : 16),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          width: label == null ? 44 : null,
+                          child:
+                              AppIcon(icon, size: 20, color: scheme.onSurface),
+                        ),
+                        if (label != null) ...[
+                          const SizedBox(width: 6),
+                          Text(label!, style: text.labelLarge),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),
