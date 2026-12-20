@@ -5,6 +5,10 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
+## #38 · fix(app): clamp text scaling to 1.5x app-wide
+
+System text larger than 1.5x broke words mid-way and pushed rows off screen, so the app now clamps it once in the MaterialApp builder instead of per screen (onboarding, profile). The Discover logo keeps its size and shrinks instead of overflowing next to the city chip.
+
 ## #37 · fix(profile): hold up at the largest text size
 At the largest iOS text size the duck card's rows ran off the card and
 the avatar initial was clipped. The profile now clamps text to 1.5x like
