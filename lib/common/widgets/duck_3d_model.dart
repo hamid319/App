@@ -386,6 +386,7 @@ class DuckPose {
 
   /// Bill opened, 0 to 1.
   double bill = 0;
+  bool coverEyes = false;
   double wingL = 0, wingR = 0;
 
   /// The right wing raised to wave, 0 to about 2.
@@ -1010,9 +1011,14 @@ List<_Xf> _rig(DuckPose p) {
         _Xf.rx(side * p.browTilt * 0.35) *
         fi;
     final flap = left ? p.wingL : p.wingR;
-    b[(left ? _Bone.wingL : _Bone.wingR).index] = body *
-        _Xf.about(_shoulder(side),
-            _Xf.rx(-side * flap) * (left ? _Xf.identity : _Xf.rz(-p.wave)));
+    b[(left ? _Bone.wingL : _Bone.wingR).index] = p.coverEyes
+        ? head *
+            _Xf.t(56, 117, side * 16) *
+            _Xf.ry(math.pi / 2) *
+            _Xf.t(8, -58, -side * 38.5)
+        : body *
+            _Xf.about(_shoulder(side),
+                _Xf.rx(-side * flap) * (left ? _Xf.identity : _Xf.rz(-p.wave)));
     b[(left ? _Bone.footL : _Bone.footR).index] =
         root * _Xf.t(left ? p.strideL : p.strideR, left ? p.footL : p.footR, 0);
   }

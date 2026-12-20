@@ -9,6 +9,20 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get authHidePassword => 'Hide password';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get guestFavoritesNote =>
+      'You’ll keep the favorites you saved as a guest.';
+
+  @override
+  String get gateProfileSubtitle =>
+      'Your favorite places, trips and friends. All in one place.';
+
+  @override
   String get dayPlanMoveTo => 'Move to another day';
 
   @override
@@ -175,7 +189,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Create an account to see your group matches';
 
   @override
-  String get gateProfileTitle => 'Create an account to set up your profile';
+  String get gateProfileTitle => 'Make Out We Go yours.';
 
   @override
   String get gateFavoritesTitle => 'Create an account to keep your favorites';
@@ -186,6 +200,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gateCreateAccount => 'Create account';
+
+  @override
+  String get gatePerkFavorites => 'Your favorites';
+
+  @override
+  String get gatePerkFavoritesBody => 'With you on every device';
+
+  @override
+  String get gatePerkGroups => 'Plan together';
+
+  @override
+  String get gatePerkGroupsBody => 'Organize trips with friends';
+
+  @override
+  String get gatePerkStamps => 'Collect memories';
+
+  @override
+  String get gatePerkStampsBody => 'Explore cities and collect stamps';
 
   @override
   String get gateHaveAccount => 'I already have an account';
@@ -230,13 +262,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginButton => 'Login';
 
   @override
-  String get registerButton => 'Register';
+  String get registerButton => 'Create account';
 
   @override
   String get noAccountRegister => 'Don\'t have an account? Register';
 
   @override
-  String get haveAccountLogin => 'Already have an account? Login';
+  String get haveAccountLogin => 'Already a member? Sign in';
 
   @override
   String get continueAsGuest => 'Continue without an account';
@@ -273,7 +305,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get orDivider => 'or';
+  String get orDivider => 'or use email';
 
   @override
   String get authAccountExistsOtherMethod =>
@@ -1079,17 +1111,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestSubtitle => 'Not signed in';
 
   @override
-  String get loginHeadline => 'Welcome back';
+  String get loginHeadline => 'Welcome back!';
 
   @override
-  String get loginSubtitle => 'Log in to sync your favorites and groups.';
+  String get loginSubtitle => 'Your favorite places are waiting.';
 
   @override
-  String get registerHeadline => 'Create your account';
+  String get registerHeadline => 'Your adventure starts here.';
 
   @override
-  String get registerSubtitle =>
-      'Keep your favorites and plan trips with friends.';
+  String get registerSubtitle => 'Save places and plan together.';
 
   @override
   String get licenses => 'Open source licenses';

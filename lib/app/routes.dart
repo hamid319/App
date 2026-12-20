@@ -4,8 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/onboarding/ui/onboarding_screen.dart';
 import 'dev_screen.dart';
-import '../features/auth/ui/login_screen.dart';
-import '../features/auth/ui/register_screen.dart';
+import '../features/auth/ui/auth_screen.dart';
 import '../features/home/ui/collection_screen.dart';
 import '../features/home/ui/discover_screen.dart';
 import '../features/home/ui/home_screen.dart';
@@ -90,11 +89,12 @@ GoRouter createRouter(Ref ref) {
       // bottom navigation.
       GoRoute(
         path: '/login',
-        builder: (ctx, state) => const LoginScreen(),
+        pageBuilder: (ctx, state) => _authPage(state, const AuthScreen()),
       ),
       GoRoute(
         path: '/register',
-        builder: (ctx, state) => const RegisterScreen(),
+        pageBuilder: (ctx, state) =>
+            _authPage(state, const AuthScreen(register: true)),
       ),
       GoRoute(
         path: '/forgot-password',
@@ -404,6 +404,22 @@ String? resolveAuthRedirect({
   if (path == '/') return hasAccount ? '/trips' : '/home';
   return null;
 }
+
+/// Login and register fade in over the guest gate instead of sliding: both
+/// share the green wave head, so it reads as one screen changing.
+Page<void> _authPage(GoRouterState state, Widget child) =>
+    CustomTransitionPage<void>(
+      key: state.pageKey,
+      child: child,
+      transitionDuration: const Duration(milliseconds: 450),
+      reverseTransitionDuration: const Duration(milliseconds: 350),
+      transitionsBuilder: (context, animation, _, child) {
+        final curved =
+            CurvedAnimation(parent: animation, curve: Curves.easeInOutCubic);
+        // No slide: the green head stays in place while the rest fades.
+        return FadeTransition(opacity: curved, child: child);
+      },
+    );
 
 /// The page for [child]; straight after the onboarding's hold it opens
 /// without a transition, so the orange screen cuts to the app.

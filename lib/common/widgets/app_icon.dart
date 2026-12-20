@@ -115,7 +115,8 @@ abstract final class AppIcons {
   static const deleteForever =
       AppIconData.huge(HugeIcons.strokeRoundedDelete04);
   static const directions = AppIconData.huge(HugeIcons.strokeRoundedRoute01);
-  static const discover = AppIconData.huge(HugeIcons.strokeRoundedDiscoverCircle);
+  static const discover =
+      AppIconData.huge(HugeIcons.strokeRoundedDiscoverCircle);
   static const done =
       AppIconData.huge(HugeIcons.strokeRoundedCheckmarkCircle02);
   static const drag = AppIconData.huge(HugeIcons.strokeRoundedDragDropVertical);
@@ -143,6 +144,8 @@ abstract final class AppIcons {
   static const link = AppIconData.huge(HugeIcons.strokeRoundedLink01);
   static const locationOff =
       AppIconData.huge(HugeIcons.strokeRoundedLocationOffline01);
+  static const showPassword = AppIconData.huge(HugeIcons.strokeRoundedView);
+  static const hidePassword = AppIconData.huge(HugeIcons.strokeRoundedViewOff);
   static const lock = AppIconData.huge(HugeIcons.strokeRoundedSquareLock02);
   static const login = AppIconData.huge(HugeIcons.strokeRoundedLogin03);
   static const logout = AppIconData.huge(HugeIcons.strokeRoundedLogout03);

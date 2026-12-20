@@ -5,6 +5,13 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
+## #41 · feat(auth): animated green head for login and register
+
+Login and registration share an animated green header with the travel duck,
+side-by-side provider buttons on iOS and the app’s standard controls.
+Switching forms keeps the email address and clears the password. The guest
+profile explains what stays with the account, and password reset uses the same header style.
+
 ## #40 · fix(home): make the Discover interest chips act like tabs
 
 The category chips under the Discover headline now pick one category at a

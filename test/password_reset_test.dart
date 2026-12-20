@@ -8,7 +8,7 @@ import 'package:outwego/app/theme.dart';
 import 'package:outwego/common/models/user_model.dart';
 import 'package:outwego/core/services/auth_service.dart';
 import 'package:outwego/features/auth/logic/auth_controller.dart';
-import 'package:outwego/features/auth/ui/login_screen.dart';
+import 'package:outwego/features/auth/ui/auth_screen.dart';
 import 'package:outwego/features/auth/logic/password_reset_controller.dart';
 import 'package:outwego/features/auth/ui/forgot_password_screen.dart';
 import 'package:outwego/l10n/l10n.dart';
@@ -132,7 +132,7 @@ void main() {
     final router = GoRouter(
       initialLocation: '/login',
       routes: [
-        GoRoute(path: '/login', builder: (_, __) => const LoginScreen()),
+        GoRoute(path: '/login', builder: (_, __) => const AuthScreen()),
         GoRoute(
           path: '/forgot-password',
           builder: (_, state) => ForgotPasswordScreen(
@@ -157,6 +157,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField).first, 'ana@example.com');
+    // The login head is tall; the link sits below the fold of the test screen.
+    await tester.ensureVisible(find.text('Passwort vergessen?'));
     await tester.tap(find.text('Passwort vergessen?'));
     await tester.pumpAndSettle();
 
