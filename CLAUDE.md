@@ -205,9 +205,12 @@ hides veto, new polls and the shared packing list, and shows costs as a
 spending log; a friend joining turns the group features on. No separate mode.
 
 Not started or open:
-- FCM push on iOS: needs the Apple Developer account, an APNs key in the
-  Firebase console, and the Push Notifications + Background Modes (remote
-  notifications) capabilities in Xcode. Android push is built.
+- FCM push on iOS: set up 2026-12-20 (APNs key "Out We Go Push", key ID
+  4S37UUY7K5, uploaded to Firebase for development and production; Team ID
+  set on the iOS app; `aps-environment` and the remote-notification
+  background mode in the repo). Not yet tested on a real iPhone. If a device
+  build fails to sign, add "Push Notifications" under Signing & Capabilities
+  in Xcode. Android push is built.
 - Affiliate links (GetYourGuide/Viator, check their terms first)
   and switch the Play Console trader status to "trader" before they
   ship (`POSSIBLE_ERRORS.md` 9.7)

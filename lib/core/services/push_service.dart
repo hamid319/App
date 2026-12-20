@@ -54,10 +54,9 @@ class PushService {
   Future<void> register(String uid, String lang) async {
     final settings = await _fcm.requestPermission();
     if (settings.authorizationStatus == AuthorizationStatus.denied) return;
-    // shortcut: iOS has no APNs token until the Push capability and key are
-    // set up (Apple Developer account); until then iOS gets no pushes.
-    if (defaultTargetPlatform == TargetPlatform.iOS &&
-        await _fcm.getAPNSToken() == null) {
+    // iOS: FCM needs the APNs token, which arrives a moment after the
+    // permission. Without the Push capability it never comes: no pushes.
+    if (defaultTargetPlatform == TargetPlatform.iOS && !await _hasApnsToken()) {
       return;
     }
     final token = await _fcm.getToken();
@@ -70,6 +69,20 @@ class PushService {
       _save(t, uid, lang);
     });
   }
+
+  /// Waits up to [apnsWait] for the APNs token.
+  Future<bool> _hasApnsToken() async {
+    final end = DateTime.now().add(apnsWait);
+    while (await _fcm.getAPNSToken() == null) {
+      if (DateTime.now().isAfter(end)) return false;
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    }
+    return true;
+  }
+
+  /// How long [register] waits for the APNs token on iOS.
+  @visibleForTesting
+  static Duration apnsWait = const Duration(seconds: 10);
 
   Future<void> _save(String token, String uid, String lang) =>
       _db.collection('pushTokens').doc(token).set({
