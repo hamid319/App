@@ -5,6 +5,11 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
+## #37 · fix(profile): hold up at the largest text size
+At the largest iOS text size the duck card's rows ran off the card and
+the avatar initial was clipped. The profile now clamps text to 1.5x like
+the onboarding, those rows wrap, and avatar initials no longer scale.
+
 ## #36 · feat(profile): calmer profile that matches the trips tab
 The profile's dark travel ID and three loud wallet cards did not fit the
 rest of the app. Now the name sits straight on the page, the duck card is
