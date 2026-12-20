@@ -5,6 +5,13 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
+## #40 · fix(home): make the Discover interest chips act like tabs
+
+The category chips under the Discover headline now pick one category at a
+time, like tabs, instead of adding categories on top of each other. Tapping
+the active chip or "All" clears the filter; several at once stay in the
+filter sheet.
+
 ## #37 · fix(profile): hold up at the largest text size
 At the largest iOS text size the duck card's rows ran off the card and
 the avatar initial was clipped. The profile now clamps text to 1.5x like
