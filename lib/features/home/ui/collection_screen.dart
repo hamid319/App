@@ -11,14 +11,7 @@ import '../widgets/place_ticket_tile.dart';
 import 'home_screen.dart';
 import '../../../common/widgets/app_icon.dart';
 
-const _gridDelegate = SliverGridDelegateWithFixedCrossAxisCount(
-  crossAxisCount: 2,
-  mainAxisSpacing: AppSizes.space16,
-  crossAxisSpacing: AppSizes.space12,
-  childAspectRatio: 0.7,
-);
-
-/// All places of one home row ("All"), as a two-column ticket grid like
+/// All places of one home row ("All"), as a responsive ticket grid like
 /// the favorites. [theme] is the route slug, see [HomeCollection].
 class CollectionScreen extends ConsumerWidget {
   const CollectionScreen({super.key, required this.theme});
@@ -42,7 +35,7 @@ class CollectionScreen extends ConsumerWidget {
           child: GridView.builder(
             physics: const NeverScrollableScrollPhysics(),
             padding: const EdgeInsets.all(AppSizes.screenEdge),
-            gridDelegate: _gridDelegate,
+            gridDelegate: placeTicketGrid(context),
             itemCount: 6,
             itemBuilder: (_, __) => const SkeletonBox(
               width: double.infinity,
@@ -70,7 +63,7 @@ class CollectionScreen extends ConsumerWidget {
               AppSizes.screenEdge,
               AppSizes.space24,
             ),
-            gridDelegate: _gridDelegate,
+            gridDelegate: placeTicketGrid(context),
             itemCount: places.length,
             itemBuilder: (context, i) => PlaceTicketTile(
               place: places[i],

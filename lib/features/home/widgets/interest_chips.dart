@@ -48,7 +48,7 @@ class InterestChips extends ConsumerWidget {
         );
 
     return SizedBox(
-      height: 44,
+      height: 28 + MediaQuery.textScalerOf(context).scale(16),
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: AppSizes.screenEdge),
