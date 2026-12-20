@@ -86,9 +86,12 @@ class SuitcaseCard extends ConsumerWidget {
                             ?.copyWith(color: scheme.onPrimary, fontSize: 13),
                       ),
                     ),
-                    const Spacer(),
-                    Text(suitcaseLevelName(l10n, p.level),
-                        style: text.titleMedium?.copyWith(color: on)),
+                    const SizedBox(width: AppSizes.space8),
+                    Expanded(
+                      child: Text(suitcaseLevelName(l10n, p.level),
+                          textAlign: TextAlign.end,
+                          style: text.titleMedium?.copyWith(color: on)),
+                    ),
                   ],
                 ),
                 SizedBox(
@@ -127,11 +130,13 @@ class SuitcaseCard extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSizes.space8),
-                Row(
+                // Wraps under large text instead of running off the card.
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: AppSizes.space8,
                   children: [
                     Text(l10n.suitcaseMilesTotal(p.miles),
                         style: text.labelLarge?.copyWith(color: on)),
-                    const Spacer(),
                     Text(
                       nextAt == null
                           ? l10n.suitcaseAllExtras
