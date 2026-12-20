@@ -285,6 +285,13 @@ Dev-only shortcuts that must be reverted before release are listed in
 `POSSIBLE_ERRORS.md` section 9 (e.g. `AppConfig.useFixedDevLocation`).
 Add any new dev shortcut there too.
 
+## Changelog
+`CHANGELOG.md` has one short entry per pull request into `main`, newest
+first. Read its top entries before you start, to see what changed lately.
+Every PR adds its own entry at the top in the same PR: `## #<number> ·
+<title>`, then two or three sentences on what changed and why (never
+secrets or personal data). Merge conflicts there: keep both entries.
+
 ## Architecture map
 `docs/architecture-map.html` (open in a browser): every system as a station,
 every user journey (sign-up, new trip, invite, swipe, receipt scan, near-me,
