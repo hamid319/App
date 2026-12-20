@@ -1,3 +1,4 @@
+import '../common/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +10,7 @@ import '../common/widgets/app_icon.dart';
 import '../common/widgets/duck_moment.dart';
 import '../features/auth/ui/auth_screen.dart';
 import '../features/auth/widgets/auth_header.dart';
+import '../features/auth/widgets/auth_duck.dart';
 import 'theme.dart';
 
 /// Why a guest is asked to create an account. Each reason has its own full
@@ -66,10 +68,11 @@ class AccountGate extends ConsumerWidget {
             children: [
               AuthHeader(
                 title: _title(l10n),
-                subtitle: l10n.gateBody,
+                subtitle: reason == GateReason.profile
+                    ? l10n.gateProfileSubtitle
+                    : l10n.gateBody,
                 actions: guestActions,
-                mark: const DuckMoment(
-                    mood: DuckMood.idle, size: 96, onDark: true),
+                mark: const AuthDuck(mood: DuckMood.idle),
               ),
               AuthSheet(
                 child: Column(
@@ -93,9 +96,15 @@ class AccountGate extends ConsumerWidget {
                       body: l10n.gatePerkStampsBody,
                     ),
                     const SizedBox(height: AppSizes.space24),
-                    ElevatedButton(
+                    if (reason == GateReason.profile) ...[
+                      Text(l10n.guestFavoritesNote,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.bodyMedium),
+                      const SizedBox(height: AppSizes.space16),
+                    ],
+                    PrimaryButton(
                       onPressed: () => context.push('/register'),
-                      child: Text(l10n.gateCreateAccount),
+                      label: l10n.gateCreateAccount,
                     ),
                     const SizedBox(height: AppSizes.space8),
                     TextButton(
@@ -126,18 +135,21 @@ class _Perk extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppSizes.space12),
+      padding: EdgeInsets.symmetric(
+          vertical: MediaQuery.sizeOf(context).height >= 850
+              ? AppSizes.space16
+              : AppSizes.space12),
       child: Row(
         children: [
           Container(
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: context.pageFill,
+              color: scheme.primary.withValues(alpha: .09),
               borderRadius: BorderRadius.circular(AppSizes.radiusSm),
             ),
             alignment: Alignment.center,
-            child: AppIcon(icon, color: scheme.primary),
+            child: AppIcon(icon, size: 20, color: scheme.primary),
           ),
           const SizedBox(width: AppSizes.space16),
           Expanded(

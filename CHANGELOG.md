@@ -7,10 +7,10 @@ are in the PR on GitHub (`hamid319/App`).
 
 ## #41 · feat(auth): animated green head for login and register
 
-Login and register are now one screen with a forest-green head and waves
-that flow while you switch between the two, instead of two separate
-pages. The guest gate in the profile and the forgot-password screen use
-the same head, and login/register fade in when opened from the gate.
+Login and registration share an animated green header with the travel duck,
+side-by-side provider buttons on iOS and the app’s standard controls.
+Switching forms keeps the email address and clears the password. The guest
+profile explains what stays with the account, and password reset uses the same header style.
 
 ## #40 · fix(home): make the Discover interest chips act like tabs
 

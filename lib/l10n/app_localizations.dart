@@ -98,6 +98,30 @@ abstract class AppLocalizations {
     Locale('en')
   ];
 
+  /// No description provided for @authHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// No description provided for @guestFavoritesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll keep the favorites you saved as a guest.'**
+  String get guestFavoritesNote;
+
+  /// No description provided for @gateProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your favorite places, trips and friends. All in one place.'**
+  String get gateProfileSubtitle;
+
   /// No description provided for @dayPlanMoveTo.
   ///
   /// In en, this message translates to:
@@ -401,7 +425,7 @@ abstract class AppLocalizations {
   /// No description provided for @gateProfileTitle.
   ///
   /// In en, this message translates to:
-  /// **'Create an account to set up your profile'**
+  /// **'Make Out We Go yours.'**
   String get gateProfileTitle;
 
   /// No description provided for @gateFavoritesTitle.
@@ -425,37 +449,37 @@ abstract class AppLocalizations {
   /// No description provided for @gatePerkFavorites.
   ///
   /// In en, this message translates to:
-  /// **'Keep your favorites'**
+  /// **'Your favorites'**
   String get gatePerkFavorites;
 
   /// No description provided for @gatePerkFavoritesBody.
   ///
   /// In en, this message translates to:
-  /// **'On every device'**
+  /// **'With you on every device'**
   String get gatePerkFavoritesBody;
 
   /// No description provided for @gatePerkGroups.
   ///
   /// In en, this message translates to:
-  /// **'Plan with friends'**
+  /// **'Plan together'**
   String get gatePerkGroups;
 
   /// No description provided for @gatePerkGroupsBody.
   ///
   /// In en, this message translates to:
-  /// **'Trips, swipes and costs'**
+  /// **'Organize trips with friends'**
   String get gatePerkGroupsBody;
 
   /// No description provided for @gatePerkStamps.
   ///
   /// In en, this message translates to:
-  /// **'Collect stamps'**
+  /// **'Collect memories'**
   String get gatePerkStamps;
 
   /// No description provided for @gatePerkStampsBody.
   ///
   /// In en, this message translates to:
-  /// **'One for every city'**
+  /// **'Explore cities and collect stamps'**
   String get gatePerkStampsBody;
 
   /// No description provided for @gateHaveAccount.
@@ -545,7 +569,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerButton.
   ///
   /// In en, this message translates to:
-  /// **'Register'**
+  /// **'Create account'**
   String get registerButton;
 
   /// No description provided for @noAccountRegister.
@@ -557,7 +581,7 @@ abstract class AppLocalizations {
   /// No description provided for @haveAccountLogin.
   ///
   /// In en, this message translates to:
-  /// **'Already have an account? Login'**
+  /// **'Already a member? Sign in'**
   String get haveAccountLogin;
 
   /// No description provided for @continueAsGuest.
@@ -623,7 +647,7 @@ abstract class AppLocalizations {
   /// No description provided for @orDivider.
   ///
   /// In en, this message translates to:
-  /// **'or'**
+  /// **'or use email'**
   String get orDivider;
 
   /// No description provided for @authAccountExistsOtherMethod.
@@ -2087,25 +2111,25 @@ abstract class AppLocalizations {
   /// No description provided for @loginHeadline.
   ///
   /// In en, this message translates to:
-  /// **'Welcome back'**
+  /// **'Welcome back!'**
   String get loginHeadline;
 
   /// No description provided for @loginSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Log in to sync your favorites and groups.'**
+  /// **'Your favorite places are waiting.'**
   String get loginSubtitle;
 
   /// No description provided for @registerHeadline.
   ///
   /// In en, this message translates to:
-  /// **'Create your account'**
+  /// **'Your adventure starts here.'**
   String get registerHeadline;
 
   /// No description provided for @registerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Keep your favorites and plan trips with friends.'**
+  /// **'Save places and plan together.'**
   String get registerSubtitle;
 
   /// No description provided for @licenses.

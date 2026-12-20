@@ -9,6 +9,20 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get authHidePassword => 'Passwort ausblenden';
+
+  @override
+  String get authShowPassword => 'Passwort anzeigen';
+
+  @override
+  String get guestFavoritesNote =>
+      'Deine Favoriten aus dem Gastmodus bleiben dir erhalten.';
+
+  @override
+  String get gateProfileSubtitle =>
+      'Deine Lieblingsorte, deine Reisen und deine Freunde. Alles an einem Ort.';
+
+  @override
   String get dayPlanMoveTo => 'Auf anderen Tag verschieben';
 
   @override
@@ -179,8 +193,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Erstelle ein Konto, um eure Gruppen-Matches zu sehen';
 
   @override
-  String get gateProfileTitle =>
-      'Erstelle ein Konto, um dein Profil einzurichten';
+  String get gateProfileTitle => 'Mach Out We Go zu deinem.';
 
   @override
   String get gateFavoritesTitle =>
@@ -194,22 +207,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gateCreateAccount => 'Konto erstellen';
 
   @override
-  String get gatePerkFavorites => 'Favoriten behalten';
+  String get gatePerkFavorites => 'Deine Favoriten';
 
   @override
-  String get gatePerkFavoritesBody => 'Auf allen Geräten';
+  String get gatePerkFavoritesBody => 'Überall dabei, auf jedem Gerät';
 
   @override
-  String get gatePerkGroups => 'Mit Freunden planen';
+  String get gatePerkGroups => 'Gemeinsam planen';
 
   @override
-  String get gatePerkGroupsBody => 'Reisen, Swipes und Kosten';
+  String get gatePerkGroupsBody => 'Reisen mit Freunden organisieren';
 
   @override
-  String get gatePerkStamps => 'Stempel sammeln';
+  String get gatePerkStamps => 'Erinnerungen sammeln';
 
   @override
-  String get gatePerkStampsBody => 'Einen pro Stadt';
+  String get gatePerkStampsBody => 'Entdecke Städte und sammle Stempel';
 
   @override
   String get gateHaveAccount => 'Ich habe schon ein Konto';
@@ -255,13 +268,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get loginButton => 'Anmelden';
 
   @override
-  String get registerButton => 'Registrieren';
+  String get registerButton => 'Konto erstellen';
 
   @override
   String get noAccountRegister => 'Noch kein Konto? Registrieren';
 
   @override
-  String get haveAccountLogin => 'Schon ein Konto? Anmelden';
+  String get haveAccountLogin => 'Schon dabei? Anmelden';
 
   @override
   String get continueAsGuest => 'Ohne Konto weiter';
@@ -299,7 +312,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get orDivider => 'oder';
+  String get orDivider => 'oder mit E-Mail';
 
   @override
   String get authAccountExistsOtherMethod =>
@@ -1121,18 +1134,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get guestSubtitle => 'Nicht angemeldet';
 
   @override
-  String get loginHeadline => 'Willkommen zurück';
+  String get loginHeadline => 'Willkommen zurück!';
 
   @override
-  String get loginSubtitle =>
-      'Melde dich an, um Favoriten und Gruppen zu synchronisieren.';
+  String get loginSubtitle => 'Deine Lieblingsorte warten auf dich.';
 
   @override
-  String get registerHeadline => 'Erstelle dein Konto';
+  String get registerHeadline => 'Dein Abenteuer beginnt.';
 
   @override
-  String get registerSubtitle =>
-      'Behalte deine Favoriten und plane Reisen mit Freunden.';
+  String get registerSubtitle => 'Speichere Orte und plane gemeinsam.';
 
   @override
   String get licenses => 'Open-Source-Lizenzen';

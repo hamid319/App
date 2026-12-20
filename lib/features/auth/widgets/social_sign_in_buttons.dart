@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,13 +14,7 @@ import '../logic/auth_controller.dart';
 import 'link_account_dialog.dart';
 import '../../../common/widgets/app_icon.dart';
 
-/// "Continue with Apple" (iOS only) and "Continue with Google", then an
-/// "or" divider above the email form. Used on the login and register
-/// screens; one tap signs in or creates the account.
-///
-/// Styled after Apple's and Google's button guidelines: Apple black (white
-/// in dark mode) with the Apple logo, Google light with the full-colour G,
-/// both the same size, Apple first.
+/// Logo buttons with localized screen reader labels above the email form.
 class SocialSignInButtons extends ConsumerWidget {
   const SocialSignInButtons({super.key});
 
@@ -30,6 +26,7 @@ class SocialSignInButtons extends ConsumerWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
 
     Future<void> signIn(SocialProvider provider) async {
+      unawaited(HapticFeedback.selectionClick());
       final pending =
           await ref.read(authControllerProvider.notifier).signInWith(provider);
       if (pending != null && context.mounted) {
@@ -40,30 +37,41 @@ class SocialSignInButtons extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (showApple) ...[
-          _ProviderButton(
-            label: l10n.continueWithProvider(SocialProvider.apple.brandName),
-            icon: AppIcon(AppIcons.apple,
-                size: 22, color: dark ? Colors.black : Colors.white),
-            background: dark ? Colors.white : Colors.black,
-            foreground: dark ? Colors.black : Colors.white,
-            onPressed: busy ? null : () => signIn(SocialProvider.apple),
-          ),
-          const SizedBox(height: AppSizes.space12),
-        ],
-        _ProviderButton(
-          label: l10n.continueWithProvider(SocialProvider.google.brandName),
-          icon: SvgPicture.string(_googleG, width: 18, height: 18),
-          background: dark ? const Color(0xFF131314) : Colors.white,
-          foreground: dark ? const Color(0xFFE3E3E3) : const Color(0xFF1F1F1F),
-          border: dark ? const Color(0xFF8E918F) : const Color(0xFF747775),
-          onPressed: busy ? null : () => signIn(SocialProvider.google),
-        ),
+        Row(children: [
+          if (showApple) ...[
+            Expanded(
+                child: _ProviderButton(
+              label: l10n.continueWithProvider(SocialProvider.apple.brandName),
+              icon: AppIcon(AppIcons.apple,
+                  size: 20, color: dark ? Colors.black : Colors.white),
+              background: dark ? Colors.white : Colors.black,
+              foreground: dark ? Colors.black : Colors.white,
+              onPressed: busy ? null : () => signIn(SocialProvider.apple),
+            )),
+            const SizedBox(width: AppSizes.space12),
+          ],
+          Expanded(
+              child: _ProviderButton(
+            label: l10n.continueWithProvider(SocialProvider.google.brandName),
+            icon: SvgPicture.string(_googleG, width: 20, height: 20),
+            background: dark ? const Color(0xFF131314) : Colors.white,
+            foreground:
+                dark ? const Color(0xFFE3E3E3) : const Color(0xFF1F1F1F),
+            border: dark ? const Color(0xFF8E918F) : const Color(0xFF747775),
+            onPressed: busy ? null : () => signIn(SocialProvider.google),
+          )),
+        ]),
         const SizedBox(height: AppSizes.space24),
         Row(
           children: [
-            const Expanded(child: Divider()),
-            Padding(
+            Expanded(
+                child: Divider(
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: .14))),
+            Flexible(
+                child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSizes.space12),
               child: Text(
                 l10n.orDivider,
@@ -71,8 +79,13 @@ class SocialSignInButtons extends ConsumerWidget {
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
               ),
-            ),
-            const Expanded(child: Divider()),
+            )),
+            Expanded(
+                child: Divider(
+                    color: Theme.of(context)
+                        .colorScheme
+                        .onSurface
+                        .withValues(alpha: .14))),
           ],
         ),
       ],
@@ -134,37 +147,24 @@ class _ProviderButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Opacity(
       opacity: onPressed == null ? 0.6 : 1,
-      child: SizedBox(
-        height: 50,
-        child: TextButton(
-          onPressed: onPressed,
-          style: TextButton.styleFrom(
-            backgroundColor: background,
-            foregroundColor: foreground,
-            disabledBackgroundColor: background,
-            disabledForegroundColor: foreground,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-              side: border == null
-                  ? BorderSide.none
-                  : BorderSide(color: border!, width: 1),
-            ),
-            textStyle: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              icon,
-              const SizedBox(width: AppSizes.space12),
-              Flexible(
-                child: Text(label, overflow: TextOverflow.ellipsis),
-              ),
-            ],
-          ),
-        ),
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          backgroundColor: background,
+          foregroundColor: foreground,
+          disabledBackgroundColor: background,
+          disabledForegroundColor: foreground,
+          side: border == null
+              ? BorderSide.none
+              : BorderSide(color: border!, width: 1),
+        ).copyWith(
+            foregroundBuilder: (context, states, child) => AnimatedScale(
+                scale: states.contains(WidgetState.pressed) ? 0.89 : 1,
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 110),
+                child: child)),
+        child: Semantics(label: label, excludeSemantics: true, child: icon),
       ),
     );
   }

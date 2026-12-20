@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
@@ -34,10 +33,10 @@ class AuthHeader extends StatelessWidget {
   final List<Widget>? actions;
 
   /// Room under the text for the waves.
-  static const waveHeight = 64.0;
+  static const waveHeight = 60.0;
 
   /// One timing for the head, its waves and the form below.
-  static const duration = Duration(milliseconds: 650);
+  static const duration = Duration(milliseconds: 360);
   static const curve = Curves.easeInOutCubic;
 
   /// How far the form sheet reaches up over the waves.
@@ -49,9 +48,11 @@ class AuthHeader extends StatelessWidget {
     final reduce = MediaQuery.disableAnimationsOf(context);
     // At the largest text sizes a smaller style keeps words whole, as on
     // the Discover heading.
-    final titleStyle = MediaQuery.textScalerOf(context).scale(28) > 50
-        ? text.titleLarge
-        : text.headlineMedium;
+    final titleStyle =
+        MediaQuery.textScalerOf(context).scale(text.headlineMedium!.fontSize!) >
+                50
+            ? text.titleLarge
+            : text.headlineMedium;
     return TweenAnimationBuilder<double>(
       tween: Tween(end: side),
       duration: reduce ? Duration.zero : AuthHeader.duration,
@@ -68,8 +69,8 @@ class AuthHeader extends StatelessWidget {
       SafeArea(
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-              AppSizes.space24, AppSizes.space8, AppSizes.space24, waveHeight),
+          padding: const EdgeInsets.fromLTRB(AppSizes.screenEdge,
+              AppSizes.space8, AppSizes.screenEdge, waveHeight),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -98,52 +99,67 @@ class AuthHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              // The mark stays put and shrinks a little; the head as a
-              // whole slides up for register and down for login.
-              Align(
-                alignment: Alignment.centerRight,
-                child: ExcludeSemantics(
-                  child: mark ??
-                      SizedBox.square(
-                        dimension: lerpDouble(72, 52, t)!,
-                        child: const CustomPaint(painter: BrandMarkPainter()),
-                      ),
-                ),
-              ),
-              SizedBox(
-                  height: lerpDouble(AppSizes.space32 + AppSizes.space16,
-                      AppSizes.space8, t)!),
-              AnimatedSize(
-                duration: reduce ? Duration.zero : AuthHeader.duration,
-                curve: AuthHeader.curve,
-                alignment: Alignment.topLeft,
-                child: AnimatedSwitcher(
-                  duration: reduce ? Duration.zero : AuthHeader.duration,
-                  switchInCurve: const Interval(0.4, 1, curve: Curves.easeOut),
-                  switchOutCurve: const Interval(0.6, 1, curve: Curves.easeIn),
-                  layoutBuilder: (current, previous) => Stack(
-                    alignment: Alignment.topLeft,
-                    children: [...previous, if (current != null) current],
+              LayoutBuilder(builder: (context, constraints) {
+                final illustration = mark ??
+                    const SizedBox.square(
+                        dimension: 64,
+                        child: CustomPaint(painter: BrandMarkPainter()));
+                final copy = authResize(
+                  context,
+                  alignment: Alignment.topLeft,
+                  child: AnimatedSwitcher(
+                    duration: reduce ? Duration.zero : AuthHeader.duration,
+                    switchInCurve:
+                        const Interval(0.4, 1, curve: Curves.easeOut),
+                    switchOutCurve:
+                        const Interval(0.6, 1, curve: Curves.easeIn),
+                    layoutBuilder: (current, previous) => Stack(
+                      alignment: Alignment.topLeft,
+                      children: [...previous, if (current != null) current],
+                    ),
+                    child: Column(
+                      key: ValueKey(title),
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style:
+                              titleStyle?.copyWith(color: AppPalette.onTabPage),
+                        ),
+                        const SizedBox(height: AppSizes.space4),
+                        Text(
+                          subtitle,
+                          style: text.bodyMedium
+                              ?.copyWith(color: AppPalette.onTabPage),
+                        ),
+                      ],
+                    ),
                   ),
-                  child: Column(
-                    key: ValueKey(title),
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style:
-                            titleStyle?.copyWith(color: AppPalette.onTabPage),
-                      ),
-                      const SizedBox(height: AppSizes.space4),
-                      Text(
-                        subtitle,
-                        style: text.bodyMedium
-                            ?.copyWith(color: AppPalette.onTabPage),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+                );
+                if (constraints.maxWidth < 310 ||
+                    MediaQuery.textScalerOf(context)
+                            .scale(text.headlineMedium!.fontSize!) >
+                        34) {
+                  return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Align(
+                            alignment: Alignment.centerRight,
+                            child: SizedBox.square(
+                                dimension: 88, child: illustration)),
+                        copy
+                      ]);
+                }
+                return Row(children: [
+                  Expanded(child: copy),
+                  const SizedBox(width: AppSizes.space8),
+                  SizedBox.square(
+                      dimension: mark == null ? 64 : 116,
+                      child: mark == null
+                          ? illustration
+                          : Transform.scale(scale: 1.13, child: illustration))
+                ]);
+              }),
             ],
           ),
         ),
@@ -174,12 +190,24 @@ class _WavesPainter extends CustomPainter {
 
     final h = size.height;
     // Waves swell while the head moves, then settle.
-    final swell = 1 + math.sin(math.pi * t) * 0.8;
-    wave(BrandColors.forestLight, h - 48, 10 * swell, t * math.pi * 0.9);
+    final swell = 1 + math.sin(math.pi * t) * 0.45;
+    wave(BrandColors.forestLight, h - 43, 6 * swell, t * math.pi * 0.9);
     wave(
-        BrandColors.lime, h - 36, 8 * swell, math.pi * 0.6 - t * math.pi * 1.2);
+        BrandColors.lime, h - 32, 5 * swell, math.pi * 0.6 - t * math.pi * 1.2);
   }
 
   @override
   bool shouldRepaint(_WavesPainter old) => old.t != t;
+}
+
+/// Bypass AnimatedSize entirely when motion is disabled. A zero-duration
+/// controller can trigger another layout while processing field errors.
+Widget authResize(BuildContext context,
+    {required Alignment alignment, required Widget child}) {
+  if (MediaQuery.disableAnimationsOf(context)) return child;
+  return AnimatedSize(
+      duration: AuthHeader.duration,
+      curve: AuthHeader.curve,
+      alignment: alignment,
+      child: child);
 }
