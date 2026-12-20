@@ -923,8 +923,6 @@
   "suitcaseStillNeeded": "noch {missing}",
   "profileMapTab": "Karte",
   "travelMapEmpty": "Städte, in denen du warst, leuchten hier orange.",
-  "profileIdTitle": "Out We Go Reiseausweis",
-  "profileIdNumber": "Nr. {number}",
   "placeSearchTooltip": "Orte suchen",
   "placeSearchHint": "Orte suchen",
   "placeSearchHintCity": "In {city} suchen",
@@ -1130,5 +1128,9 @@
   "onb2InviteContinue": "Weiter mit Code",
   "onb2InviteOr": "oder",
   "onb2InviteCodeInvalid": "Einladungscodes haben 6 Buchstaben oder Zahlen.",
-  "onb2InvitePreviewNote": "Vorschau: Nichts gespeichert, keiner Reise beigetreten."
+  "onb2InvitePreviewNote": "Vorschau: Nichts gespeichert, keiner Reise beigetreten.",
+  "profileSince": "Reist seit {date}",
+  "profileCollection": "Deine Sammlung",
+  "profileFavoritesCount": "{count, plural, =0{Noch keine Orte gespeichert} =1{1 Ort gespeichert} other{{count} Orte gespeichert}}",
+  "profileMapSubtitle": "Wo du schon warst"
 }

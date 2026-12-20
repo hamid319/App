@@ -5636,18 +5636,6 @@ abstract class AppLocalizations {
   /// **'Cities you have been to light up in orange here.'**
   String get travelMapEmpty;
 
-  /// No description provided for @profileIdTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Out We Go travel ID'**
-  String get profileIdTitle;
-
-  /// Document number on the profile travel ID.
-  ///
-  /// In en, this message translates to:
-  /// **'No. {number}'**
-  String profileIdNumber(String number);
-
   /// No description provided for @placeSearchTooltip.
   ///
   /// In en, this message translates to:
@@ -6883,6 +6871,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preview: nothing was saved and no trip was joined.'**
   String get onb2InvitePreviewNote;
+
+  /// No description provided for @profileSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveling since {date}'**
+  String profileSince(String date);
+
+  /// No description provided for @profileCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your collection'**
+  String get profileCollection;
+
+  /// No description provided for @profileFavoritesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No saved places yet} =1{1 saved place} other{{count} saved places}}'**
+  String profileFavoritesCount(int count);
+
+  /// No description provided for @profileMapSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you\'ve been'**
+  String get profileMapSubtitle;
 }
 
 class _AppLocalizationsDelegate
