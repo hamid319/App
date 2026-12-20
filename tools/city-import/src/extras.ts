@@ -8,6 +8,7 @@ import { interestsFor } from "./mapping.js";
 import type { CityConfig, Localized, PlaceDraft } from "./model.js";
 import { isQid, osmAddress, osmUrl, safeWebsite } from "./osm.js";
 import { venuePopularity, type VenueCandidate } from "./venues.js";
+import { readableNames } from "./names.js";
 
 /** App type for a sight outside the catalog, or null. Small memorials (Stolpersteine, plaques) are skipped. */
 export function extraType(tags: Record<string, string>): string | null {
@@ -30,7 +31,7 @@ export function extraPopularity(score: number): number {
 export function extraDraft(city: CityConfig, candidate: VenueCandidate, rank: number): PlaceDraft {
   const { place, type } = candidate;
   const tags = place.tags;
-  const names: Localized = { en: tags["name:en"] ?? tags.name, de: tags["name:de"] ?? tags.name };
+  const names: Localized = readableNames(tags);
   const address = osmAddress(tags);
   const website = safeWebsite(tags.website ?? tags["contact:website"]);
   return {

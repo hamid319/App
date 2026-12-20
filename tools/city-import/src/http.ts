@@ -13,6 +13,9 @@ const METADATA_HOSTS = new Set([
   "en.wikipedia.org",
   "de.wikipedia.org",
   "overpass-api.de",
+  "overpass.kumi.systems",
+  "maps.mail.ru",
+  "overpass.private.coffee",
 ]);
 const MEDIA_HOSTS = new Set(["upload.wikimedia.org", "thumb.wikimedia.org"]);
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
