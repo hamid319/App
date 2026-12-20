@@ -5,6 +5,12 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
+## #34 · docs: location declared in both stores
+The group location feature stores a member's exact position under their
+user id, so App Store Connect now marks precise location as linked to the
+user; Play's Data safety already declared it. `POSSIBLE_ERRORS.md` 9.9 is
+done. Docs only.
+
 ## #33 · docs: iOS push tested on a real iPhone
 A test push from the Firebase console reached a real iPhone. It also
 needed Push Notifications on the App ID at Apple and a first signing in
