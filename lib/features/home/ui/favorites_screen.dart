@@ -208,12 +208,7 @@ class _Grid extends ConsumerWidget {
             AppSizes.space24,
           ),
           sliver: SliverGrid.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: AppSizes.space16,
-              crossAxisSpacing: AppSizes.space12,
-              childAspectRatio: 0.7,
-            ),
+            gridDelegate: placeTicketGrid(context),
             itemCount: shown.length,
             itemBuilder: (context, i) => _Tile(
               place: shown[i],
@@ -301,12 +296,7 @@ class _GridSkeleton extends StatelessWidget {
       child: GridView.builder(
         physics: const NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.all(AppSizes.screenEdge),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          mainAxisSpacing: AppSizes.space16,
-          crossAxisSpacing: AppSizes.space12,
-          childAspectRatio: 0.7,
-        ),
+        gridDelegate: placeTicketGrid(context),
         itemCount: 6,
         itemBuilder: (_, __) => const Column(
           crossAxisAlignment: CrossAxisAlignment.start,

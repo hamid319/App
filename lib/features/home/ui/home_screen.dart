@@ -131,6 +131,10 @@ class _Headline extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final city = ref.watch(discoverPreferencesProvider).value?.city;
+    final theme = Theme.of(context).textTheme;
+    final heading = MediaQuery.textScalerOf(context).scale(34) > 50
+        ? theme.headlineSmall
+        : theme.displaySmall;
     final text = city == null
         ? l10n.homeHeadlineNearby
         : l10n.homeHeadlineCity(
@@ -145,10 +149,7 @@ class _Headline extends ConsumerWidget {
       ),
       child: Text(
         text,
-        style: Theme.of(context)
-            .textTheme
-            .displaySmall
-            ?.copyWith(color: context.onBg),
+        style: heading?.copyWith(color: context.onBg),
       ),
     );
   }
@@ -175,68 +176,71 @@ class _StartSwipingTicket extends ConsumerWidget {
         : fallbackCount;
     final onAccent = scheme.onPrimary;
 
+    // Make room for the action before showing the decorative photo.
+    final largeText = MediaQuery.textScalerOf(context).scale(32) > 40;
     return Ticket(
       raised: true,
       color: scheme.primary,
       notchFromBottom: _stub,
       onTap: () => context.push('/discover'),
-      child: SizedBox(
-        height: 192,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSizes.space24,
-                  AppSizes.space16,
-                  AppSizes.space16,
-                  AppSizes.space12,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l10n.homeStartSwiping,
-                        style: AppTypography.display(size: 32, color: onAccent),
-                      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 140),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSizes.space24,
+                AppSizes.space16,
+                AppSizes.space16,
+                AppSizes.space12,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.homeStartSwiping,
+                      style: AppTypography.display(
+                          size: largeText ? 22 : 32, color: onAccent),
                     ),
-                    if (topPlace != null) ...[
-                      const SizedBox(width: AppSizes.space12),
-                      _TiltedPhoto(place: topPlace!),
-                    ],
+                  ),
+                  if (!largeText && topPlace != null) ...[
+                    const SizedBox(width: AppSizes.space12),
+                    _TiltedPhoto(place: topPlace!),
                   ],
-                ),
+                ],
               ),
             ),
-            SizedBox(
-              height: _stub,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSizes.space24,
-                ),
-                child: Row(
-                  children: [
+          ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: _stub),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSizes.space24,
+                vertical: AppSizes.space8,
+              ),
+              child: Row(
+                children: [
+                  if (!largeText) ...[
                     AppIcon(AppIcons.swipe, color: onAccent, size: 20),
                     const SizedBox(width: AppSizes.space8),
-                    Expanded(
-                      child: Text(
-                        l10n.homeStartSwipingCount(count),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context)
-                            .textTheme
-                            .labelLarge
-                            ?.copyWith(color: onAccent),
-                      ),
-                    ),
-                    AppIcon(AppIcons.arrowForward, color: onAccent),
                   ],
-                ),
+                  Expanded(
+                    child: Text(
+                      l10n.homeStartSwipingCount(count),
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelLarge
+                          ?.copyWith(color: onAccent),
+                    ),
+                  ),
+                  AppIcon(AppIcons.arrowForward, color: onAccent),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -291,24 +295,17 @@ class _Section extends StatelessWidget {
             padding: const EdgeInsets.symmetric(
               horizontal: AppSizes.screenEdge,
             ),
-            // Content shelf header as in the App Store: a bold title and a
-            // "See all" link of matching size on one baseline (a small
-            // uppercase label is for grouped lists, not for shelves).
             child: Padding(
               padding: const EdgeInsets.only(bottom: AppSizes.space8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
-                    child: Text(
-                      title,
+                  Text(title,
                       style: Theme.of(context)
                           .textTheme
                           .titleLarge
-                          ?.copyWith(color: context.onBg),
-                    ),
-                  ),
+                          ?.copyWith(color: context.onBg)),
                   if (onAll != null)
                     TextButton(
                       onPressed: onAll,
@@ -340,11 +337,15 @@ class _PlaceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shown = places.take(_rowLimit).toList();
+    final stub = placeTicketStubHeight(context);
+    final tileWidth = (_tileWidth + 3 * (stub - defaultStubHeight))
+        .clamp(0.0, MediaQuery.sizeOf(context).width - AppSizes.screenEdge * 2)
+        .toDouble();
     return _Section(
       title: homeCollectionTitle(context.l10n, collection),
       onAll: () => context.push('/collection/${collection.slug}'),
       child: SizedBox(
-        height: _rowHeight,
+        height: _rowHeight + stub - defaultStubHeight,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(
@@ -353,7 +354,7 @@ class _PlaceRow extends StatelessWidget {
           itemCount: shown.length,
           separatorBuilder: (_, __) => const SizedBox(width: AppSizes.space12),
           itemBuilder: (context, i) => SizedBox(
-            width: _tileWidth,
+            width: tileWidth,
             child: PlaceTicketTile(
               place: shown[i],
               subtitle: placeCategoryLabel(context, shown[i]),

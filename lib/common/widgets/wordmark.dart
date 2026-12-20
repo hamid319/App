@@ -21,19 +21,24 @@ class Wordmark extends StatelessWidget {
       label: 'Out We Go',
       header: true,
       child: ExcludeSemantics(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (showMark) ...[
-              BrandMark(size: size * 1.35),
-              SizedBox(width: size * 0.35),
-            ],
-            Text(
-              'Out.We.Go',
-              style: style.copyWith(color: context.pageTint),
-            ),
-          ],
-        ),
+        // Shrinks when the app bar's actions leave too little room.
+        child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (showMark) ...[
+                  BrandMark(size: size * 1.35),
+                  SizedBox(width: size * 0.35),
+                ],
+                Text(
+                  'Out.We.Go',
+                  style: style.copyWith(color: context.pageTint),
+                  // A logo keeps its size, like the duck mark beside it.
+                  textScaler: TextScaler.noScaling,
+                ),
+              ],
+            )),
       ),
     );
   }

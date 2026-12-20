@@ -50,9 +50,20 @@ class DiscoverLocationChip extends ConsumerWidget {
     final prefs = ref.watch(discoverPreferencesProvider).value ??
         const DiscoverPreferences();
     final scheme = Theme.of(context).colorScheme;
+    final label = '${context.l10n.locationTitle} ${placeLabel(context, prefs)}';
+    final icon = prefs.city == null ? AppIcons.nearMe : AppIcons.place;
+    // Keep the full location available to screen readers and on long press
+    // when the app bar can no longer fit a legible label.
+    if (MediaQuery.textScalerOf(context).scale(15) > 22) {
+      return IconButton(
+        tooltip: label,
+        icon: AppIcon(icon, color: scheme.primary),
+        onPressed: () => showLocationPicker(context, ref),
+      );
+    }
     return Semantics(
       button: true,
-      label: '${context.l10n.locationTitle} ${placeLabel(context, prefs)}',
+      label: label,
       child: Material(
         color: scheme.surface,
         shape: const StadiumBorder(),
@@ -67,7 +78,7 @@ class DiscoverLocationChip extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppIcon(
-                    prefs.city == null ? AppIcons.nearMe : AppIcons.place,
+                    icon,
                     size: 16,
                     color: scheme.primary,
                   ),

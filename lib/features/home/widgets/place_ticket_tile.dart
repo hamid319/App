@@ -9,8 +9,32 @@ import '../../../common/widgets/ticket.dart';
 import '../../../core/constants/sizes.dart';
 import '../../../l10n/l10n.dart';
 
-/// Height of the ticket stub under the photo (name + type).
-const double placeTicketStubHeight = 82;
+const double defaultStubHeight = 82;
+
+/// Two lines of body text and a one-line category chip, with fixed padding.
+/// iOS can scale the two font sizes differently.
+double placeTicketStubHeight(BuildContext context) {
+  final scaler = MediaQuery.textScalerOf(context);
+  final name = (scaler.scale(15) * 20 / 15).ceil();
+  final category = (scaler.scale(12) * 16 / 12).ceil();
+  return (26.0 + 2 * name + category)
+      .clamp(defaultStubHeight, double.infinity)
+      .toDouble();
+}
+
+SliverGridDelegate placeTicketGrid(BuildContext context) {
+  final stub = placeTicketStubHeight(context);
+  final width = MediaQuery.sizeOf(context).width;
+  final columnWidth = (width - 2 * AppSizes.screenEdge - AppSizes.space12) / 2;
+  final single = columnWidth < stub + 48;
+  return SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: single ? 1 : 2,
+    mainAxisSpacing: AppSizes.space16,
+    crossAxisSpacing: AppSizes.space12,
+    mainAxisExtent: stub > defaultStubHeight || single ? stub + 146 : null,
+    childAspectRatio: 0.7,
+  );
+}
 
 /// Pastel per category, cycled so neighbouring tiles differ.
 const placeTicketTones = [ChipTone.mint, ChipTone.sky, ChipTone.peach];
@@ -50,11 +74,12 @@ class PlaceTicketTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final name = place.nameFor(Localizations.localeOf(context).languageCode);
+    final stub = placeTicketStubHeight(context);
     final photo = PlacePhoto(place: place);
     return Ticket(
       onTap: () => context.push('/place/${place.id}', extra: place),
       onLongPress: () => showAddToTripSheet(context, place),
-      notchFromBottom: placeTicketStubHeight,
+      notchFromBottom: stub,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -78,7 +103,7 @@ class PlaceTicketTile extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: placeTicketStubHeight,
+            height: stub,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSizes.space12,
@@ -90,27 +115,10 @@ class PlaceTicketTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // One long word ("Reichstagsgebäude") would break inside
-                  // the word; shrink it to one line instead.
-                  if (name.trim().contains(' '))
-                    Text(
-                      name,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodyMedium
-                          ?.copyWith(fontWeight: FontWeight.w600),
-                    )
-                  else
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: Text(
-                        name,
-                        maxLines: 1,
-                        style: text.bodyMedium
-                            ?.copyWith(fontWeight: FontWeight.w600),
-                      ),
-                    ),
+                  _PlaceName(
+                      name: name,
+                      style: text.bodyMedium!
+                          .copyWith(fontWeight: FontWeight.w600)),
                   if (subtitle != null)
                     Flexible(child: TagChip(label: subtitle!, tone: tone)),
                 ],
@@ -120,5 +128,50 @@ class PlaceTicketTile extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+/// Keep words intact when a small reduction would avoid a mid-word break.
+/// Very long names still wrap rather than shrinking below the normal size.
+class _PlaceName extends StatelessWidget {
+  const _PlaceName({required this.name, required this.style});
+
+  final String name;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final size = style.fontSize!;
+    final scaled = scaler.scale(size);
+    if (scaled <= size && !name.trim().contains(' ')) {
+      return FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(name, maxLines: 1, style: style),
+      );
+    }
+    return LayoutBuilder(builder: (context, constraints) {
+      var effective = scaler;
+      if (scaled > size) {
+        final painter = TextPainter(
+          text: TextSpan(text: name, style: style),
+          textDirection: Directionality.of(context),
+          textScaler: scaler,
+          locale: Localizations.maybeLocaleOf(context),
+        )..layout();
+        final wordWidth = painter.minIntrinsicWidth.ceilToDouble();
+        painter.dispose();
+        if (wordWidth > constraints.maxWidth) {
+          final factor = scaled / size * constraints.maxWidth / wordWidth;
+          effective = TextScaler.linear(factor < 1 ? 1 : factor);
+        }
+      }
+      return Text(name,
+          style: style,
+          textScaler: effective,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis);
+    });
   }
 }
