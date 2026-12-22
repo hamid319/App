@@ -76,7 +76,7 @@
 		<key>NSPhotoLibraryAddUsageDescription</key>
 		<string>Out We Go saves pictures you create, such as your trip recap or a passport page, to your photos.</string>
 		<key>NSCameraUsageDescription</key>
-		<string>Out We Go uses the camera for your profile picture and for journal photos on your trips.</string>
+		<string>Out We Go uses the camera for your profile picture, for album photos on your trips and to scan receipts.</string>
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>Out We Go uses your location to show places near you and to check you in on site for your passport stamp. If you turn it on, your trip group sees where you are while the app is open.</string>
 		<key>LSApplicationQueriesSchemes</key>
