@@ -1,0 +1,27 @@
+# Run from ios/. The API key stays outside the repo, see .env.example.
+default_platform(:ios)
+skip_docs
+
+platform :ios do
+  before_all do
+    app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_filepath: File.expand_path(ENV.fetch("ASC_KEY_PATH"))
+    )
+  end
+
+  desc "Read only: checks the key and prints the newest TestFlight build number"
+  lane :status do
+    latest_testflight_build_number(initial_build_number: 0)
+  end
+
+  desc "Builds the app and uploads it to TestFlight (does not submit it for review)"
+  lane :beta do
+    root = File.expand_path("../..", __dir__)
+    sh("cd #{root.shellescape} && flutter build ipa --release")
+    ipas = Dir[File.join(root, "build/ios/ipa/*.ipa")]
+    UI.user_error!("Expected one .ipa in build/ios/ipa, found #{ipas.length}") unless ipas.one?
+    upload_to_testflight(ipa: ipas.first, skip_waiting_for_build_processing: true)
+  end
+end

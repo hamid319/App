@@ -250,6 +250,11 @@ Not started or open:
   Add a test with every rule change. CI (`.github/workflows/ci.yml`) runs
   them with Flutter analyze/test, functions and city-import tests.
 - iOS: run `pod install` with `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8`.
+- **TestFlight:** in `ios/`, `fastlane status` shows the newest build and
+  `fastlane beta` builds and uploads one. It needs `ios/fastlane/.env`
+  (git-ignored, see `.env.example`) and local signing in Xcode.
+- The app is **iPhone only** for the first release (`TARGETED_DEVICE_FAMILY`
+  in `ios/Flutter/*.xcconfig`, which overrides `project.pbxproj`).
 - **Place data:** OpenStreetMap, Wikidata, Wikipedia, Wikimedia Commons via
   `tools/city-import` (Node 22, `npm run check`; collect → report → review →
   publish), plus Overture Maps for more venues (`scripts/overture.sh`). **No Google Places content in the database** (Google's terms

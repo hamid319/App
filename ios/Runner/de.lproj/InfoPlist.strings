@@ -1,7 +1,7 @@
 /* German texts for the iOS permission prompts (English: Info.plist). */
 "NSPhotoLibraryUsageDescription" = "Out We Go nutzt deine Fotos für dein Profilbild und für das Album deiner Reisen.";
 "NSPhotoLibraryAddUsageDescription" = "Out We Go speichert Bilder, die du erstellst, zum Beispiel deinen Reiserückblick oder eine Seite aus deinem Reiseausweis, in deinen Fotos.";
-"NSCameraUsageDescription" = "Out We Go nutzt die Kamera für dein Profilbild und für Fotos im Album deiner Reisen.";
+"NSCameraUsageDescription" = "Out We Go nutzt die Kamera für dein Profilbild, für Fotos im Album deiner Reisen und zum Scannen von Belegen.";
 "NSLocationWhenInUseUsageDescription" = "Out We Go nutzt deinen Standort, um dir Orte in deiner Nähe zu zeigen und dich vor Ort für deinen Stempel im Stempelheft einzuchecken. Wenn du es einschaltest, sieht deine Reisegruppe, wo du bist, solange die App geöffnet ist.";
 "NSCalendarsUsageDescription" = "Out We Go liest den Kalendertermin, den du auswählst, und bereitet daraus eine Reisegruppe mit Titel, Ort und Datum vor.";
 "NSCalendarsFullAccessUsageDescription" = "Out We Go liest den Kalendertermin, den du auswählst, und bereitet daraus eine Reisegruppe mit Titel, Ort und Datum vor.";

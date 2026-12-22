@@ -1,3 +1,6 @@
 #include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"
 #include "Generated.xcconfig"
 #include? "Secrets.xcconfig"
+
+// iPhone only for the first App Store release; overrides "1,2" in project.pbxproj.
+TARGETED_DEVICE_FAMILY = 1

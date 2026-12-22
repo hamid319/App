@@ -88,3 +88,7 @@ ios/Flutter/Secrets.xcconfig
 
 # Firebase CLI deploy cache
 .firebase/
+
+# fastlane: API key and run report (see ios/fastlane/.env.example)
+*.p8
+ios/fastlane/report.xml

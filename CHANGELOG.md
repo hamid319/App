@@ -5,6 +5,14 @@ in two or three sentences. Every PR adds its own entry at the top of the
 list in the same PR (the number is known once the PR is open). Details
 are in the PR on GitHub (`hamid319/App`).
 
+## #42 · chore(ios): prepare build 4 and TestFlight uploads with fastlane
+
+The first App Store release is iPhone only: the xcconfig files set the
+device family, so nobody's local signing in `project.pbxproj` is touched.
+The camera prompt now also names receipt scanning, and the build number is 4.
+`fastlane beta` (in `ios/`) builds and uploads to TestFlight with an App Store
+Connect API key that stays outside the repo.
+
 ## #41 · feat(auth): animated green head for login and register
 
 Login and registration share an animated green header with the travel duck,
